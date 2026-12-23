@@ -1,0 +1,36 @@
+{
+  "name": "o-ly",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "vite build && node server/main.ts",
+    "serve": "node server/main.ts",
+    "dev": "node scripts/dev.mjs",
+    "test": "node --test server/*.test.ts",
+    "check": "node scripts/check.ts && tsc --noEmit && node --test server/*.test.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource/andika": "^5.3.1",
+    "@hono/node-server": "^2.1.13",
+    "hono": "^5.0.5",
+    "katex": "^0.18.10",
+    "marked": "^18.4.4",
+    "marked-katex-extension": "^5.1.13",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

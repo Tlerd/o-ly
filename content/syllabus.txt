@@ -1,0 +1,171 @@
+@ giai-tich | Giải tích | OpenStax Calculus, tập 1 và 2 (CC BY-NC-SA)
+# Hàm số
+ham-so | Hàm số và các họ hàm quen thuộc | T1: 1.1, 1.2
+luong-giac | Hàm lượng giác | T1: 1.3
+mu-log | Hàm ngược, hàm mũ, logarit | T1: 1.4, 1.5
+# Giới hạn
+gioi-han | Ý tưởng giới hạn | T1: 2.1, 2.2
+quy-tac-gioi-han | Các quy tắc tính giới hạn | T1: 2.3
+lien-tuc | Hàm liên tục | T1: 2.4
+epsilon-delta | Định nghĩa chặt chẽ epsilon và delta | T1: 2.5
+# Đạo hàm
+dao-ham | Đạo hàm là gì | T1: 3.1, 3.2
+quy-tac-dao-ham | Quy tắc đạo hàm và hàm lượng giác | T1: 3.3, 3.5
+toc-do | Đạo hàm là tốc độ thay đổi | T1: 3.4
+quy-tac-xich | Quy tắc hàm hợp (chain rule) | T1: 3.6
+dao-ham-an | Đạo hàm hàm ngược và hàm ẩn | T1: 3.7, 3.8
+dao-ham-mu-log | Đạo hàm hàm mũ và logarit | T1: 3.9
+# Ứng dụng đạo hàm
+toc-do-lien-quan | Các tốc độ liên quan | T1: 4.1
+xap-xi-newton | Xấp xỉ tuyến tính và phương pháp Newton | T1: 4.2, 4.9
+cuc-tri | Cực trị và định lý giá trị trung bình | T1: 4.3, 4.4
+hinh-dang-do-thi | Hình dạng đồ thị và tiệm cận | T1: 4.5, 4.6
+toi-uu | Bài toán tối ưu | T1: 4.7
+lhopital | Quy tắc L'Hôpital | T1: 4.8
+nguyen-ham | Nguyên hàm | T1: 4.10
+# Tích phân
+tich-phan | Từ tổng Riemann đến tích phân xác định | T1: 5.1, 5.2; T2: 1.1, 1.2
+dinh-ly-co-ban | Định lý cơ bản của giải tích | T1: 5.3, 5.4; T2: 1.3, 1.4
+doi-bien | Phương pháp đổi biến | T1: 5.5; T2: 1.5
+tich-phan-mu-arctan | Tích phân ra logarit, mũ, lượng giác ngược | T1: 5.6, 5.7; T2: 1.6, 1.7
+# Ứng dụng tích phân
+dien-tich | Diện tích giữa hai đường cong | T1: 6.1; T2: 2.1
+the-tich-lat-cat | Thể tích bằng lát cắt | T1: 6.2; T2: 2.2
+the-tich-vo-tru | Thể tích bằng vỏ trụ | T1: 6.3; T2: 2.3
+do-dai-cung | Độ dài cung và diện tích mặt tròn xoay | T1: 6.4; T2: 2.4
+ung-dung-vat-ly | Khối lượng, công và áp lực nước | T1: 6.5; T2: 2.5
+trong-tam | Mômen và trọng tâm | T1: 6.6; T2: 2.6
+tang-truong | Tăng trưởng, phân rã và hàm hyperbolic | T1: 6.7, 6.8, 6.9; T2: 2.7, 2.8, 2.9
+# Kỹ thuật tính tích phân
+tung-phan | Tích phân từng phần | T2: 3.1
+tich-phan-luong-giac | Tích phân lượng giác và thế lượng giác | T2: 3.2, 3.3
+phan-thuc | Phân thức đơn giản và các chiến lược khác | T2: 3.4, 3.5
+tich-phan-so | Tính tích phân bằng số | T2: 3.6
+tich-phan-suy-rong | Tích phân suy rộng | T2: 3.7
+# Phương trình vi phân
+truong-huong | Phương trình vi phân, trường hướng, Euler | T2: 4.1, 4.2
+tach-bien | Phương trình tách biến | T2: 4.3
+logistic | Phương trình logistic | T2: 4.4
+tuyen-tinh-cap-1 | Phương trình tuyến tính cấp một | T2: 4.5
+# Dãy và chuỗi
+day-so | Dãy số | T2: 5.1
+chuoi-so | Chuỗi số và chuỗi hình học | T2: 5.2
+kiem-tra-hoi-tu | Kiểm tra phân kỳ, tích phân, so sánh | T2: 5.3, 5.4
+dan-dau-ti-so | Chuỗi đan dấu, tiêu chuẩn tỉ số và căn | T2: 5.5, 5.6
+# Chuỗi lũy thừa
+chuoi-luy-thua | Chuỗi lũy thừa | T2: 6.1, 6.2
+taylor | Chuỗi Taylor và Maclaurin | T2: 6.3, 6.4
+# Tham số và tọa độ cực
+tham-so | Đường cong tham số | T2: 7.1, 7.2
+toa-do-cuc | Tọa độ cực | T2: 7.3, 7.4
+conic | Các đường conic | T2: 7.5
+
+@ dai-so | Đại số tuyến tính | Nicholson, Linear Algebra with Applications (CC BY-NC-SA)
+# Hệ phương trình tuyến tính
+khu-gauss | Hệ phương trình và khử Gauss | 1.1, 1.2
+thuan-nhat | Hệ thuần nhất | 1.3
+ung-dung-he | Mạng giao thông, mạch điện, phản ứng hóa học | 1.4, 1.5, 1.6
+# Đại số ma trận
+ma-tran | Ma trận và tích ma trận với vectơ | 2.1, 2.2
+nhan-ma-tran | Nhân hai ma trận | 2.3
+nghich-dao | Ma trận nghịch đảo và ma trận sơ cấp | 2.4, 2.5
+bien-doi-tuyen-tinh | Biến đổi tuyến tính | 2.6
+lu | Phân tích LU | 2.7
+leontief-markov | Mô hình kinh tế Leontief và xích Markov | 2.8, 2.9
+# Định thức và chéo hóa
+dinh-thuc | Định thức | 3.1, 3.2, 3.6
+tri-rieng | Trị riêng, vectơ riêng và chéo hóa | 3.3
+truy-hoi | Dãy truy hồi và hệ phương trình vi phân | 3.4, 3.5
+# Hình học vectơ
+vecto-duong-thang | Vectơ và đường thẳng | 4.1
+mat-phang | Phép chiếu, mặt phẳng và tích có hướng | 4.2, 4.3
+do-hoa | Toán tử trên không gian và đồ họa máy tính | 4.4, 4.5
+# Không gian Rn
+khong-gian-con | Không gian con, độc lập và số chiều | 5.1, 5.2
+hang | Trực giao và hạng của ma trận | 5.3, 5.4
+dong-dang | Đồng dạng và chéo hóa | 5.5
+binh-phuong-toi-thieu | Bình phương tối thiểu và tương quan | 5.6, 5.7
+# Không gian vectơ
+khong-gian-vecto | Không gian vectơ tổng quát | 6.1, 6.2
+co-so | Cơ sở và số chiều | 6.3, 6.4
+da-thuc | Đa thức và phương trình vi phân | 6.5, 6.6
+# Ánh xạ tuyến tính
+nhan-anh | Nhân và ảnh | 7.1, 7.2
+dang-cau | Đẳng cấu và hợp ánh xạ | 7.3
+anh-xa-vi-phan | Ánh xạ tuyến tính trong ODE và truy hồi | 7.4, 7.5
+# Trực giao
+chieu-truc-giao | Phần bù trực giao và Gram-Schmidt | 8.1
+cheo-hoa-truc-giao | Chéo hóa trực giao, ma trận xác định dương | 8.2, 8.3
+qr | Phân tích QR và tính trị riêng | 8.4, 8.5
+svd | SVD và phân tích thành phần chính | 8.6, 8.11
+ma-phuc | Ma trận phức và mã sửa lỗi | 8.7, 8.8
+toan-phuong | Dạng toàn phương và tối ưu có ràng buộc | 8.9, 8.10
+# Đổi cơ sở
+ma-tran-anh-xa | Ma trận của ánh xạ và phép đồng dạng | 9.1, 9.2
+bat-bien | Không gian con bất biến và tổng trực tiếp | 9.3
+# Không gian tích trong
+tich-trong | Tích trong, chuẩn và hệ trực giao | 10.1, 10.2
+dang-cu | Chéo hóa trực giao và phép đẳng cự | 10.3, 10.4
+fourier | Xấp xỉ Fourier | 10.5
+# Dạng chính tắc
+jordan | Dạng tam giác khối và dạng Jordan | 11.1, 11.2
+
+@ xac-suat | Xác suất và thống kê | Theo trình tự chủ đề của Montgomery và Runger, Applied Statistics and Probability for Engineers
+# Thống kê để làm gì
+vai-tro-thong-ke | Tư duy thống kê và thu thập dữ liệu | 1.1-1.4
+# Xác suất
+bien-co | Biến cố, đếm và quy tắc cộng | 2.1, 2.2, 2.3
+co-dieu-kien | Xác suất có điều kiện và độc lập | 2.4, 2.5, 2.6
+bayes | Định lý Bayes và biến ngẫu nhiên | 2.7, 2.8
+# Biến ngẫu nhiên rời rạc
+bien-roi-rac | Phân phối, kỳ vọng và phương sai | 3.1-3.4
+nhi-thuc | Phân phối đều rời rạc và nhị thức | 3.5, 3.6
+hinh-hoc-sieu-boi | Phân phối hình học, nhị thức âm, siêu bội | 3.7, 3.8
+poisson | Phân phối Poisson | 3.9
+# Biến ngẫu nhiên liên tục
+bien-lien-tuc | Mật độ, phân phối tích lũy và phân phối đều | 4.1-4.5
+chuan | Phân phối chuẩn và xấp xỉ chuẩn | 4.6, 4.7
+mu-gamma | Phân phối mũ, Erlang và Gamma | 4.8, 4.9
+weibull | Weibull, lognormal và Beta | 4.10, 4.11, 4.12
+# Phân phối đồng thời
+dong-thoi | Phân phối đồng thời, hiệp phương sai, tương quan | 5.1, 5.2
+to-hop-bien | Phân phối đa thức, chuẩn hai chiều, tổ hợp tuyến tính | 5.3, 5.4
+ham-cua-bien | Hàm của biến ngẫu nhiên và hàm sinh mômen | 5.5, 5.6
+# Thống kê mô tả
+mo-ta | Tóm tắt số liệu và biểu đồ | 6.1-6.4
+bieu-do-khac | Chuỗi thời gian, phân tán và đồ thị xác suất | 6.5, 6.6, 6.7
+# Ước lượng điểm
+clt | Phân phối mẫu và định lý giới hạn trung tâm | 7.1, 7.2
+uoc-luong | Chất lượng ước lượng, hợp lý cực đại | 7.3, 7.4
+# Khoảng tin cậy
+khoang-tin-cay | Khoảng tin cậy cho trung bình | 8.1, 8.2
+ktc-phuong-sai | Khoảng tin cậy cho phương sai và tỉ lệ | 8.3, 8.4, 8.5
+bootstrap | Bootstrap, khoảng dự đoán và dung sai | 8.6, 8.7
+# Kiểm định một mẫu
+kiem-dinh | Logic của kiểm định giả thuyết | 9.1
+kiem-dinh-trung-binh | Kiểm định z, t và kiểm định tương đương | 9.2, 9.3, 9.10, 9.11
+kiem-dinh-phuong-sai | Kiểm định phương sai và tỉ lệ | 9.4, 9.5, 9.6
+khi-binh-phuong | Kiểm định phù hợp và bảng ngẫu nhiên | 9.7, 9.8
+phi-tham-so | Kiểm định phi tham số | 9.9
+# So sánh hai mẫu
+hai-trung-binh | So sánh hai trung bình | 10.1, 10.2, 10.3
+cap-doi | Kiểm định t theo cặp | 10.4
+hai-phuong-sai | So sánh hai phương sai và hai tỉ lệ | 10.5, 10.6, 10.7
+# Hồi quy đơn
+hoi-quy | Hồi quy tuyến tính đơn | 11.1, 11.2, 11.3
+suy-dien-hoi-quy | Kiểm định và dự đoán trong hồi quy | 11.4-11.7
+tuong-quan-logistic | Tương quan, biến đổi và hồi quy logistic | 11.8, 11.9, 11.10
+# Hồi quy bội
+hoi-quy-boi | Hồi quy bội | 12.1-12.4
+chan-doan-hoi-quy | Kiểm tra và xây dựng mô hình | 12.5, 12.6
+# Thí nghiệm một yếu tố
+anova | Phân tích phương sai một yếu tố | 13.1, 13.2
+khoi-ngau-nhien | Hiệu ứng ngẫu nhiên và khối ngẫu nhiên | 13.3, 13.4
+# Thí nghiệm nhiều yếu tố
+hai-yeu-to | Thí nghiệm hai yếu tố và tương tác | 14.1-14.4
+giai-thua-2k | Thiết kế 2^k, khối và thiết kế phân số | 14.5, 14.6, 14.7
+mat-dap-ung | Phương pháp mặt đáp ứng | 14.8
+# Kiểm soát chất lượng
+bieu-do-kiem-soat | Biểu đồ kiểm soát | 15.1-15.4
+nang-luc-quy-trinh | Năng lực quy trình và biểu đồ thuộc tính | 15.5, 15.6, 15.7
+cusum-ewma | CUSUM, EWMA và lý thuyết quyết định | 15.8-15.11
