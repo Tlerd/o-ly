@@ -18,9 +18,34 @@ Tăng $n$ gấp đôi: hình thang và điểm giữa sai ít đi 4 lần, Simps
 Dùng công thức chặn sai số, giải ra $n$, làm tròn lên (Simpson thì làm tròn lên số chẵn).
 # Công thức
 - **Hình thang**: $T_n=\dfrac{\Delta x}2[f_0+2f_1+\dots+2f_{n-1}+f_n]$.
+  ~ Đo diện tích ao bằng cách cứ cách một đoạn thì đo bề rộng, rồi nối các đỉnh bằng dây thẳng. Mỗi khúc là một hình thang.
+  > \dfrac{\Delta x}2 | nửa bề ngang một khúc
+  > f_0 | mép đầu, chỉ thuộc một khúc
+  > 2f_1 | mép giữa thuộc hai khúc nên tính hai lần
+  + n=4[1..20]
+  = T_{[[n]]}=[[2/(2*n)*range(1,n).reduce((s,i)=>s+(2*(i-1)/n)**2+(2*i/n)**2,0)]] | với $\int_0^2x^2dx\approx2.6667$
+  # -0.3..2.4 -0.4..4.5 [x|]: param (floor(t*n)+(t*n)%1)/n*2, (floor(t*n)/n*2)**2*(1-(t*n)%1)+((floor(t*n)+1)/n*2)**2*((t*n)%1), 0, 0.9999 @1; curve x*x @2
 - **Simpson**: $S_n=\dfrac{\Delta x}3[f_0+4f_1+2f_2+\dots+4f_{n-1}+f_n]$.
+  ~ Thay dây thẳng bằng thước cong mềm. Thước cong qua ba điểm ôm bờ ao sát hơn hẳn.
+  > 4f_1 | điểm giữa của mỗi thước nặng nhất
+  > 2f_2 | chỗ hai thước nối nhau
+  > \dfrac{\Delta x}3 | bề ngang chia 3
+  + n=4[2..12/2]
+  = S_{[[n]]}=[[1/(3*n)*(1+exp(1)+range(1,n-1).reduce((s,i)=>s+(i%2?4:2)*exp(i/n),0))]] | $\int_0^1e^xdx$
+  = e-1=[[exp(1)-1]] | số thật
 - **Sai số**: $|E_T|\le\dfrac{M(b-a)^3}{12n^2}$, $|E_M|\le\dfrac{M(b-a)^3}{24n^2}$ với $M\ge|f''|$.
+  ~ Khúc càng ngắn sai càng ít: chia gấp đôi thì sai giảm 4 lần. Đường càng cong thì dây thẳng càng hở.
+  > M | đường cong nhất cỡ nào
+  > n^2 | gấp đôi số khúc, sai còn $\frac14$
+  > 24 | điểm giữa chỉ sai một nửa so với hình thang
+  + n=10[1..50]
+  = \frac{1\cdot1^3}{12\cdot[[n]]^2}=[[1/(12*n*n)]] | với $M=1$, đoạn dài 1
 - **Simpson**: $|E_S|\le\dfrac{M(b-a)^5}{180n^4}$ với $M\ge|f^{(4)}|$.
+  ~ Thước cong khớp tốt nên chia gấp đôi thì sai giảm tới 16 lần.
+  > n^4 | gấp đôi số khúc, sai còn $\frac1{16}$
+  > M | đo độ cong thay đổi thất thường cỡ nào
+  + n=10[2..50/2]
+  = \frac1{180\cdot[[n]]^4}=[[1/(180*n**4)]] | với $M=1$, đoạn dài 1
 # Ví dụ
 **Đề.** Tính gần đúng $\displaystyle\int_0^2x^4dx$ (đúng là 6.4) với $n=2$.
 

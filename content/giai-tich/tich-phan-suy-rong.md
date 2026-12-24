@@ -20,9 +20,36 @@ Không tính được thì so: $0\le f\le g$ và $\int g$ hội tụ thì $\int 
 $\displaystyle\int_{-1}^1\frac{dx}{x^2}$ trông vô hại, nhưng nổ tại 0. Phải tách tại 0. Nó phân kỳ, không phải $-2$.
 # Công thức
 - $\displaystyle\int_1^\infty\frac{dx}{x^p}=\frac1{p-1}$ khi $p>1$, phân kỳ khi $p\le1$.
+  ~ Dải đất dài vô tận mà hẹp dần. Hẹp đủ nhanh thì tổng diện tích vẫn hữu hạn, như uống nửa ly, rồi nửa của phần còn lại, mãi mãi.
+  > \infty | dải kéo dài mãi
+  > x^p | $p$ lớn thì hẹp nhanh
+  > p>1 | phải hẹp nhanh hơn $\frac1x$
+  + p=2[1.1..4/0.1] b=5[2..100]
+  = \int_1^{[[b]]}=[[(1-b**(1-p))/(p-1)]] | tới $b=[[b]]$
+  = \frac1{[[p]]-1}=[[1/(p-1)]] | đi tới vô tận
+  # 0..10 0..1.4 [x|]: area x**(-p), 1, Math.min(b,10) @1; curve x**(-p), 0.7, 10
 - $\displaystyle\int_0^1\frac{dx}{x^p}=\frac1{1-p}$ khi $p<1$, phân kỳ khi $p\ge1$.
+  ~ Cột cao vô tận nhưng mảnh. Mảnh đủ nhanh thì sơn vẫn đủ.
+  > x^p | gần 0 thì cột vọt lên
+  > p<1 | vọt lên vừa phải
+  + p=0.5[0..0.9/0.1]
+  = \frac1{1-[[p]]}=[[1/(1-p)]] | diện tích từ 0 tới 1
+  # 0..1.4 0..6 [x|]: area x**(-p), 0.002, 1 @1; curve x**(-p), 0.002, 1.4
 - $\displaystyle\int_0^\infty e^{-ax}dx=\frac1a$, $a>0$.
+  ~ Bóng đèn hỏng ngẫu nhiên. Trung bình nó sống $\frac1a$ năm nếu mỗi năm hỏng với tốc độ $a$.
+  > e^{-ax} | phần còn lại, giảm dần
+  > \frac1a | giảm càng nhanh thì diện tích càng nhỏ
+  + a=1[0.5..3/0.5]
+  = \int_0^\infty e^{-[[a]]x}dx=[[1/a]] | cả dải đất
+  # 0..6 0..1.1 [x|]: area exp(-a*x), 0, 6 @1; curve exp(-a*x)
 - $\displaystyle\int_{-\infty}^\infty\frac{dx}{1+x^2}=\pi$; $\displaystyle\int_{-\infty}^\infty e^{-x^2}dx=\sqrt\pi$.
+  ~ Hai quả đồi trải ra hai phía vô tận mà diện tích vẫn đẹp. Quả thứ hai là hình chuông của thống kê.
+  > \pi | góc từ $-90^\circ$ tới $90^\circ$
+  > \sqrt\pi | diện tích hình chuông
+  + b=2[0.5..6/0.5]
+  = \int_{-[[b]]}^{[[b]]}\frac{dx}{1+x^2}=[[2*atan(b)]] | tiến tới $\pi\approx3.1416$
+  = \int_{-[[b]]}^{[[b]]}e^{-x^2}dx=[[I((x)=>exp(-x*x),-b,b)]] | tiến tới $\sqrt\pi\approx1.7725$
+  # -6..6 -0.1..1.2 [x|]: area exp(-x*x), -b, b @1; curve 1/(1+x*x) @2; curve exp(-x*x) @1
 # Ví dụ
 **Đề.** Tính $\displaystyle\int_0^\infty xe^{-2x}dx$.
 

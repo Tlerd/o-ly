@@ -26,8 +26,28 @@ Có giai thừa hoặc $c^n$ thì nghĩ tới tỉ số ngay. Có $(\dots)^n$ th
 5. Phân thức: so sánh giới hạn.
 # Công thức
 - **Đan dấu**: $b_n\downarrow0\Rightarrow\sum(-1)^nb_n$ hội tụ, $|R_N|\le b_{N+1}$.
+  ~ Tiến một bước, lùi một bước ngắn hơn, tiến ngắn hơn nữa. Bạn dao động quanh một chỗ, và chỗ đó cách bạn không quá một bước.
+  > b_n\downarrow0 | bước ngắn dần về 0
+  > (-1)^n | đổi chiều mỗi bước
+  > b_{N+1} | sai số không quá bước kế tiếp
+  + N=6[1..30]
+  = S_{[[N]]}=[[range(1,N).reduce((s,k)=>s+(k%2?1:-1)/k,0)]] | $1-\frac12+\frac13-\dots$, tới $\ln2\approx0.6931$
+  = |R|\le\frac1{[[N+1]]}=[[1/(N+1)]] | sai không quá số này
+  # 0..30.5 0.4..1.05 [N|tổng]: dots range(1,k).reduce((s,i)=>s+(i%2?1:-1)/i,0), 1, 30 @1; dash 0,0.6931,30.5,0.6931 @2
 - **Tỉ số**: $\rho=\lim\left|\dfrac{a_{n+1}}{a_n}\right|$; **căn**: $\rho=\lim\sqrt[n]{|a_n|}$.
+  ~ Nhìn xem số sau bằng mấy phần số trước. Về lâu dài mà dưới 1 thì giống ăn bánh từng nửa, tổng dừng lại.
+  > \dfrac{a_{n+1}}{a_n} | số sau so với số trước
+  > \sqrt[n]{|a_n|} | trung bình mỗi bước nhân mấy
+  > \rho | dưới 1 hội tụ, trên 1 phân kỳ, bằng 1 chưa biết
+  + x=2[1..5] n=10[1..50]
+  = \frac{[[x]]^{n+1}/(n+1)!}{[[x]]^n/n!}=\frac{[[x]]}{[[n+1]]}=[[x/(n+1)]] | với $\frac{[[x]]^n}{n!}$, về 0
 - **Tuyệt đối kéo theo hội tụ**: $\sum|a_n|<\infty\Rightarrow\sum a_n$ hội tụ.
+  ~ Ví dù chỉ toàn chi, không thu, mà tổng vẫn hữu hạn thì khi có thu bù vào lại càng ổn.
+  > |a_n| | bỏ dấu, tính mọi khoản là dương
+  > \sum|a_n|<\infty | trường hợp xấu nhất vẫn hữu hạn
+  + N=20[1..100]
+  = \sum\frac1{n^2}=[[range(1,N).reduce((s,k)=>s+1/k**2,0)]] | bỏ dấu, $[[N]]$ số đầu
+  = \sum\frac{(-1)^{n+1}}{n^2}=[[range(1,N).reduce((s,k)=>s+(k%2?1:-1)/k**2,0)]] | có dấu
 # Ví dụ
 **Đề.** Xét $\displaystyle\sum\frac{2^n}{n!}$.
 

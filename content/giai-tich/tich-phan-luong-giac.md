@@ -26,9 +26,34 @@ Căn biến mất, còn lại tích phân lượng giác. Xong thì vẽ tam gi�
 $\int x\sqrt{4-x^2}\,dx$ chỉ cần $u=4-x^2$. Đừng dùng búa tạ đập ruồi.
 # Công thức
 - **Hạ bậc**: $\sin^2x=\frac12(1-\cos2x)$, $\cos^2x=\frac12(1+\cos2x)$.
+  ~ $\sin^2x$ nhấp nhô giữa 0 và 1, trung bình đúng một nửa. Nó là sóng $\cos$ chạy nhanh gấp đôi, dời lên nửa đơn vị.
+  > \frac12 | mức trung bình
+  > \cos2x | sóng nhanh gấp đôi
+  + x=1[0..6.2/0.1]
+  = \sin^2[[x]]=[[sin(x)**2]] | tính thẳng
+  = \frac12(1-\cos[[2*x]])=[[(1-cos(2*x))/2]] | hạ bậc
+  # 0..6.3 -0.2..1.3 [x|]: curve sin(x)**2 @1; dash 0,0.5,6.3,0.5; dot x,sin(x)**2 @2
 - $\displaystyle\int\sec x\,dx=\ln|\sec x+\tan x|+C$; $\displaystyle\int\sec^3x\,dx=\frac12(\sec x\tan x+\ln|\sec x+\tan x|)+C$.
+  ~ Bản đồ hàng hải Mercator cần đúng tích phân này để biết kéo giãn vĩ độ bao nhiêu.
+  > \sec x+\tan x | cụm mà đạo hàm lại chứa chính nó
+  > \sec x\tan x | từ tích phân từng phần
+  + d=45[0..80/5]
+  = \ln|\sec[[d]]^\circ+\tan[[d]]^\circ|=[[ln(1/cos(d*pi/180)+tan(d*pi/180))]] | vĩ độ $[[d]]^\circ$ nằm cao từng này trên bản đồ, tính theo bán kính Trái Đất
+  # 0..85 0..3.3 [vĩ độ|trên bản đồ]: curve ln(1/cos(x*pi/180)+tan(x*pi/180)) @1; dash 0,0,85,1.4835; dot d,ln(1/cos(d*pi/180)+tan(d*pi/180)) @2
 - **Tích thành tổng**: $\sin a\cos b=\frac12[\sin(a+b)+\sin(a-b)]$.
+  ~ Hai nốt nhạc nhân nhau nghe thành hai nốt khác: một cao bằng tổng, một thấp bằng hiệu. Đài radio dùng đúng mẹo này.
+  > \sin(a+b) | nốt cao
+  > \sin(a-b) | nốt thấp
+  + m=5[2..8] n=3[1..7]
+  = \sin[[m]]x\cos[[n]]x=\frac12[\sin[[m+n]]x+\sin([[m-n]]x)] | tổng thì dễ lấy tích phân
+  # 0..6.3 -1.3..1.3 [x|]: curve sin(m*x)*cos(n*x) @1
 - **Rút gọn**: $\displaystyle\int\sin^nx\,dx=-\frac{\sin^{n-1}x\cos x}n+\frac{n-1}n\int\sin^{n-2}x\,dx$.
+  ~ Cầu thang: muốn tính tầng $n$ thì cần tầng $n-2$. Đi xuống tới tầng 0 hoặc 1 là xong.
+  > \frac{\sin^{n-1}x\cos x}n | phần tách ra được
+  > \int\sin^{n-2}x\,dx | cùng dạng, thấp hơn hai bậc
+  > \frac{n-1}n | hệ số mỗi lần xuống
+  + n=4[2..8]
+  = \int_0^{\pi/2}\sin^{[[n]]}x\,dx=\frac{[[n-1]]}{[[n]]}\cdot[[I((x)=>sin(x)**(n-2),0,pi/2)]]=[[I((x)=>sin(x)**n,0,pi/2)]] | từ bậc $[[n-2]]$ lên bậc $[[n]]$
 # Ví dụ
 **Đề.** Tính $\displaystyle\int_0^3\sqrt{9-x^2}\,dx$ bằng thế lượng giác.
 

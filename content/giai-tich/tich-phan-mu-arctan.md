@@ -19,10 +19,38 @@ $x^2+4x+13=(x+2)^2+9$. Vậy $\displaystyle\int\dfrac{dx}{x^2+4x+13}=\dfrac13\ar
 Tách đôi. $\dfrac{2x+3}{x^2+9}=\dfrac{2x}{x^2+9}+\dfrac3{x^2+9}$: phần đầu ra logarit, phần sau ra arctan.
 # Công thức
 - $\displaystyle\int e^{ax}\,dx=\dfrac{e^{ax}}a+C$; $\displaystyle\int b^x\,dx=\dfrac{b^x}{\ln b}+C$.
+  ~ Đạo hàm nhân thêm $a$ ra ngoài, nên đi ngược phải chia cho $a$.
+  > \dfrac{e^{ax}}a | chia cho hệ số trong mũ
+  > \ln b | với cơ số $b$ thì $a=\ln b$
+  + a=1[0.5..2/0.5] b=1[0..2/0.5]
+  = \int_0^{[[b]]}e^{[[a]]x}dx=\frac{e^{[[a*b]]}-1}{[[a]]}=[[(exp(a*b)-1)/a]] | diện tích phần tô
+  # -0.5..2.2 -0.5..9 [x|]: area exp(a*x), 0, b @1; curve exp(a*x)
 - $\displaystyle\int\dfrac{u'}u\,dx=\ln|u|+C$.
+  ~ Tử đúng là tốc độ của mẫu. Vậy đây là "tăng bao nhiêu phần của chính nó", cộng dồn thì ra $\ln$.
+  > u' | tốc độ của mẫu
+  > u | mẫu
+  + b=2[0..4]
+  = \int_0^{[[b]]}\frac{2x}{x^2+1}dx=\ln[[b*b+1]]=[[ln(b*b+1)]] | $u=x^2+1$
 - $\displaystyle\int\dfrac{dx}{a^2+x^2}=\dfrac1a\arctan\dfrac xa+C$.
+  ~ Đường cong hình quả đồi này phóng to $a$ lần thì nguyên hàm vẫn là một góc.
+  > \dfrac1a | bù lại khi phóng to
+  > \dfrac xa | đo theo đơn vị $a$
+  + a=2[1..4] b=2[0..6]
+  = \frac1{[[a]]}\arctan\frac{[[b]]}{[[a]]}=[[atan(b/a)/a]] | diện tích từ 0 tới $[[b]]$
+  # -1..6 -0.1..1.1 [x|]: area 1/(a*a+x*x), 0, b @1; curve 1/(a*a+x*x)
 - $\displaystyle\int\dfrac{dx}{\sqrt{a^2-x^2}}=\arcsin\dfrac xa+C$.
+  ~ Trên vòng tròn bán kính $a$, đây là góc ứng với độ cao $x$.
+  > \sqrt{a^2-x^2} | cạnh còn lại của tam giác
+  > \dfrac xa | độ cao so với bán kính
+  + a=2[1..3] x=1[0..1]
+  = \arcsin\frac{[[x]]}{[[a]]}=[[asin(x/a)]] | rad
+  # -3.4..3.4 -0.3..4.2 bare: param a*cos(t), a*sin(t), 0, pi; line -a,0,a,0; line 0,0,sqrt(a*a-x*x),x @1; line sqrt(a*a-x*x),0,sqrt(a*a-x*x),x @2
 - $\displaystyle\int\dfrac{dx}{x\sqrt{x^2-a^2}}=\dfrac1a\operatorname{arcsec}\dfrac{|x|}a+C$.
+  ~ Cùng họ với hai cái trên: cũng là một góc, lần này $x$ là cạnh huyền và $a$ là cạnh kề.
+  > \sqrt{x^2-a^2} | cạnh đối của tam giác
+  > \dfrac{|x|}a | cạnh huyền chia cạnh kề
+  + a=1[1..3] x=4[3..8]
+  = \frac1{[[a]]}\arccos\frac{[[a]]}{[[x]]}=[[acos(a/x)/a]] | arcsec là arccos của số lật ngược
 # Ví dụ
 **Đề.** Tính $\displaystyle\int_0^3\frac{2x+3}{x^2+9}\,dx$.
 

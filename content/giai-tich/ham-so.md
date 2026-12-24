@@ -33,10 +33,46 @@ Vì sao $x-h$ lại sang phải? Máy mới phải chờ $x$ lớn thêm $h$ th�
 Hàm **chẵn** có $f(-x)=f(x)$, đồ thị soi gương qua trục $y$. Hàm **lẻ** có $f(-x)=-f(x)$, đồ thị xoay nửa vòng quanh gốc thì trùng lại.
 # Công thức
 - **Độ dốc**: $m=\dfrac{y_2-y_1}{x_2-x_1}$. Đi lên bao nhiêu khi đi ngang một đơn vị.
+  ~ Dốc cầu ghi 8% nghĩa là đi ngang 100 m thì lên 8 m. Độ dốc của đường thẳng cũng tính y như vậy.
+  > y_2-y_1 | lên cao bao nhiêu
+  > x_2-x_1 | đi ngang bao nhiêu
+  > m | độ dốc
+  + a=4[1..6] b=2[-3..5]
+  = m=\frac{[[b]]}{[[a]]}=[[b/a]] | đi ngang $[[a]]$, lên $[[b]]$
+  # -1..7 -4..6 [x|y]: dash 0,0,a,0 @2; dash a,0,a,b @1; line 0,0,a,b @3; dot 0,0,a,b
 - **Đường thẳng qua một điểm**: $y-y_1=m(x-x_1)$.
+  ~ Taxi: biết đi 2 km hết 30 nghìn, mỗi km thêm 12 nghìn. Vậy tính được giá cho mọi quãng đường.
+  > x_1 | điểm đã biết, theo chiều ngang
+  > y_1 | điểm đã biết, theo chiều cao
+  > m | mỗi bước ngang thì cao thêm bao nhiêu
+  + m=2[-3..3/0.5]
+  = y-3=[[m]](x-2) | đường qua điểm $(2;3)$
+  # -1..6 -3..8 [x|y]: line -1,3-3*m,6,3+4*m @3; dot 2,3 @1
 - **Đỉnh parabol** $ax^2+bx+c$: $x=-\dfrac{b}{2a}$.
+  ~ Quả bóng ném lên cao nhất ở đúng giữa hai lúc nó đi qua cùng một độ cao. Đỉnh parabol nằm trên trục đối xứng đó.
+  > -\dfrac{b}{2a} | vị trí của trục đối xứng
+  > a | âm thì úp xuống, dương thì ngửa lên
+  + b=4[0..6]
+  = x=-\frac{[[b]]}{2\cdot(-1)}=[[b/2]] | với $y=-x^2[[+b]]x$
+  # -1..7 -2..10 [x|y]: curve b*x-x*x; dash b/2,-2,b/2,10 @1; dot b/2,b*b/4 @1
 - **Nghiệm bậc hai**: $x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$.
+  ~ Bóng chạm đất lúc nào? Đó là nghiệm của phương trình bậc hai. Hai nghiệm cách đều trục đối xứng, một bên trái, một bên phải.
+  > -b | cho biết trục đối xứng
+  > \pm | đi sang trái và sang phải
+  > \sqrt{b^2-4ac} | quyết định đi xa bao nhiêu; âm thì không chạm đất
+  > 2a | thu nhỏ theo độ cong
+  + c=3[-3..4]
+  = b^2-4ac=16-4\cdot[[c]]=[[16-4*c]] | với $x^2-4x[[+c]]$
+  = x=2\pm[[sqrt(4-c)]] | hai chỗ đồ thị cắt trục ngang
+  # -1..5 -5..7 [x|y]: curve x*x-4*x+c; dot 2-sqrt(4-c),0,2+sqrt(4-c),0 @2; dash 2,-5,2,7 @1
 - **Hàm hợp**: $(f\circ g)(x)=f(g(x))$. Làm trong trước, ngoài sau.
+  ~ Mặc tất rồi mới đi giày. Đổi thứ tự thì ra chuyện khác hẳn.
+  > g(x) | việc làm trước, ở trong
+  > f | việc làm sau, ở ngoài
+  + x=3[-3..5]
+  = g([[x]])=[[x]]+1=[[x+1]] | trước: cộng 1
+  = f([[x+1]])=[[x+1]]^2=[[(x+1)**2]] | sau: bình phương
+  = [[x]]^2+1=[[x*x+1]] | làm ngược thứ tự thì ra số khác
 # Ví dụ
 **Đề.** Taxi thu 12 nghìn đồng khi mở cửa và 15 nghìn đồng mỗi km. Có 162 nghìn thì đi được bao xa?
 

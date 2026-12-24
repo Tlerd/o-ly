@@ -24,10 +24,43 @@ Khi đã gần nghiệm, số chữ số đúng **gấp đôi** sau mỗi bướ
 Kéo điểm bắt đầu trong mô phỏng về gần 0 để thấy cú ném đó.
 # Công thức
 - **Tuyến tính hóa**: $L(x)=f(a)+f'(a)(x-a)$.
+  ~ Bản đồ thành phố vẽ phẳng dù Trái Đất cong. Trong khoảng gần, đường thẳng thay đường cong vẫn dùng tốt.
+  > f(a) | giá trị ở chỗ dễ tính
+  > f'(a) | độ dốc ở đó
+  > (x-a) | đi xa chỗ đó bao nhiêu
+  + x=4.4[1..8/0.1]
+  = 2+\frac14([[x]]-4)=[[2+(x-4)/4]] | đoán $\sqrt{[[x]]}$ từ $\sqrt4=2$
+  = \sqrt{[[x]]}=[[sqrt(x)]] | số thật; càng gần 4 càng đúng
+  # 0..9 0..3.6 [x|căn]: curve sqrt(x); line 0,1,9,3.25 @2; dot 4,2 @1; dot x,2+(x-4)/4 @3
 - **Vi phân**: $dy=f'(x)\,dx$.
+  ~ Đo cạnh gạch lệch một chút thì diện tích lệch bao nhiêu? Lấy độ dốc nhân với phần lệch.
+  > f'(x) | phóng to sai số bao nhiêu lần
+  > dx | đo lệch bao nhiêu
+  > dy | kết quả lệch bao nhiêu
+  + x=30[10..60/5] d=0.1[0.1..1/0.1]
+  = dy=2\cdot[[x]]\cdot[[d]]=[[2*x*d]] | cm², gạch vuông cạnh $[[x]]$ cm đo lệch $[[d]]$ cm
 - **Sai số tương đối**: $\dfrac{\Delta y}{y}\approx\dfrac{f'(x)\,\Delta x}{f(x)}$.
+  ~ Lệch 1 cm khi đo bàn thì nhiều, khi đo sân bóng thì chẳng là gì. Vì vậy so phần lệch với chính số đo.
+  > \Delta y | lệch bao nhiêu
+  > y | trên tổng bao nhiêu
+  + p=1[0.5..5/0.5] n=3[1..4]
+  = [[n]]\cdot[[p]]\%=[[n*p]]\% | cạnh lệch $[[p]]\%$ thì $x^{[[n]]}$ lệch từng này
 - **Newton**: $x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}$.
+  ~ Dò đường xuống trục ngang: đứng ở đâu thì trượt theo tiếp tuyến ở đó, chạm trục thì đứng lại trượt tiếp. Vài lần là tới nghiệm.
+  > x_n | chỗ đang đứng
+  > f(x_n) | còn cao bao nhiêu
+  > f'(x_n) | dốc cỡ nào
+  + x=3[1..4/0.1]
+  = [[x]]-\frac{[[x*x-2]]}{[[2*x]]}=[[x-(x*x-2)/(2*x)]] | một lần trượt, tìm $\sqrt2\approx1.4142$
+  # -0.5..4.5 -3..14 [x|y]: curve x*x-2; line x-(x*x-2)/(2*x),0,x,x*x-2 @1; dash x,0,x,x*x-2 @2; dot x,x*x-2 @2; dot x-(x*x-2)/(2*x),0 @3
 - **Căn bậc hai**: với $f=x^2-c$, $x_{n+1}=\dfrac12\left(x_n+\dfrac c{x_n}\right)$.
+  ~ Muốn hình vuông có diện tích 2. Đoán cạnh $x$, cạnh kia phải là $2/x$. Một cạnh dài, một cạnh ngắn, nên lấy trung bình.
+  > x_n | cạnh đang đoán
+  > \dfrac c{x_n} | cạnh kia để đủ diện tích
+  > \dfrac12 | lấy trung bình hai cạnh
+  + c=2[1..20] x=3[1..6/0.5]
+  = \frac12([[x]]+[[c/x]])=[[(x+c/x)/2]] | lần 1
+  = [[((x+c/x)/2+c/((x+c/x)/2))/2]]\approx[[sqrt(c)]] | lần 2, so với căn thật
 # Ví dụ
 **Đề.** Tìm $\sqrt2$ bằng Newton, bắt đầu từ $x_0=1.5$, làm hai bước.
 

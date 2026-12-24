@@ -21,11 +21,52 @@ $\log_b x$ là số mũ cần đặt lên $b$ để được $x$. Viết $\ln x=
 Logarit biến nhân thành cộng, và kéo số mũ xuống đất. Đó là lý do ta dùng nó để giải phương trình có ẩn trên mũ.
 # Công thức
 - **Mũ**: $b^{x+y}=b^xb^y$; $(b^x)^y=b^{xy}$; $b^{-x}=\dfrac1{b^x}$.
+  ~ Vi khuẩn gấp đôi mỗi giờ. Sau 2 giờ rồi thêm 3 giờ nữa là nhân $2^2$ rồi nhân $2^3$. Thời gian cộng, số lượng nhân.
+  > b^{x+y} | tổng thời gian
+  > b^xb^y | nhân hai lần tăng
+  > \dfrac1{b^x} | lùi thời gian thì chia
+  + x=2[0..5] y=3[0..5]
+  = 2^{[[x]]}\cdot2^{[[y]]}=[[2**x]]\cdot[[2**y]]=[[2**(x+y)]] | nhân hai lần tăng
+  = 2^{[[x]]+[[y]]}=[[2**(x+y)]] | cộng thời gian trước
 - **Định nghĩa log**: $\log_bx=y\iff b^y=x$.
+  ~ Vi khuẩn gấp đôi mỗi giờ, bao giờ thành 8 con? Log hỏi đúng câu đó: cần mũ mấy.
+  > b | cơ số, mỗi bước nhân bao nhiêu
+  > x | số muốn đạt
+  > y | cần mấy bước
+  + y=3[0..6]
+  = 2^{[[y]]}=[[2**y]] | mũ: từ số bước ra kết quả
+  = \log_2[[2**y]]=[[y]] | log: từ kết quả ra số bước
+  # 0..9 -1..4 [x|]: curve ln(x)/ln(2), 0.05, 9; dot 2**y,y @1
 - **Luật log**: $\ln(xy)=\ln x+\ln y$; $\ln\dfrac xy=\ln x-\ln y$; $\ln x^r=r\ln x$.
+  ~ Thước loga của ngày xưa: nhân hai số bằng cách đặt hai đoạn thước nối nhau. Log biến nhân thành cộng.
+  > \ln x+\ln y | nhân thành cộng
+  > \ln x-\ln y | chia thành trừ
+  > r\ln x | mũ thành nhân
+  + x=2[1..9] y=3[1..9]
+  = \ln([[x]]\cdot[[y]])=[[ln(x*y)]] | nhân trước, lấy log sau
+  = [[ln(x)]]+[[ln(y)]]=[[ln(x*y)]] | lấy log trước, cộng sau
 - **Đổi cơ số**: $\log_bx=\dfrac{\ln x}{\ln b}$.
+  ~ Máy tính chỉ có phím $\ln$. Muốn log cơ số khác thì chia, giống đổi đô la sang đồng.
+  > \ln x | log của số cần tính
+  > \ln b | log của cơ số, dùng làm đơn vị đo
+  + x=8[1..64] b=2[2..10]
+  = \frac{\ln[[x]]}{\ln[[b]]}=\frac{[[ln(x)]]}{[[ln(b)]]}=[[ln(x)/ln(b)]] | số bước nhân $[[b]]$ để từ 1 thành $[[x]]$
 - **Triệt nhau**: $e^{\ln x}=x$ với $x>0$; $\ln e^x=x$.
+  ~ Khóa cửa rồi mở khóa thì cửa như cũ. $e$ mũ và $\ln$ là cặp khóa và mở.
+  > e^{\ln x} | lấy log rồi lấy mũ
+  > \ln e^x | lấy mũ rồi lấy log
+  + x=3[1..9]
+  = \ln[[x]]=[[ln(x)]],\quad e^{[[ln(x)]]}=[[x]] | quay về số ban đầu
+  # -3..5 -3..5 [x|]: curve exp(x) @1; curve ln(x), 0.03, 5 @2; dash -3,-3,5,5
 - **Lãi liên tục**: $A=Pe^{rt}$.
+  ~ Gửi 100 triệu, lãi nhập vào gốc liên tục từng giây. Tiền sinh ra tiền, nên tăng theo hàm mũ.
+  > P | tiền gốc
+  > r | lãi mỗi năm
+  > t | số năm
+  > A | tiền nhận được
+  + r=6[1..12] t=10[0..30]
+  = 100\cdot e^{[[r/100]]\cdot[[t]]}=[[100*exp(r*t/100)]] | triệu đồng sau $[[t]]$ năm, lãi $[[r]]\%$
+  # 0..30 0..800 [năm|triệu]: curve 100*exp(r*x/100) @1; dot t,100*exp(r*t/100) @3
 # Ví dụ
 **Đề.** Gửi 100 triệu, lãi 6% mỗi năm, nhập lãi hằng năm. Bao lâu thì thành 200 triệu?
 

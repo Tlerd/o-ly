@@ -21,8 +21,28 @@ Phần có $C$ là phản ứng **tạm thời**, thường tắt dần. Phần 
 Tách biến được thì tách, nhanh hơn. Không tách được mà $y$ và $y'$ chỉ xuất hiện bậc nhất thì dùng cách này. Ví dụ bể pha trộn có thể tích **thay đổi**.
 # Công thức
 - **Thừa số tích phân**: $\mu(x)=e^{\int p(x)dx}$.
+  ~ Hai vế đang rời rạc. Nhân cả hai với một "keo dán" $\mu$ thì vế trái dính lại thành đúng một đạo hàm.
+  > p(x) | hệ số đứng trước $y$
+  > \mu(x) | keo dán
+  + p=2[1..4]
+  = \mu=e^{\int[[p]]dx}=e^{[[p]]x} | với $y'+[[p]]y=q$
+  = (e^{[[p]]x}y)'=e^{[[p]]x}y'+[[p]]e^{[[p]]x}y | dính thành một cục
 - **Nghiệm**: $y=\dfrac1{\mu}\left(\displaystyle\int\mu q\,dx+C\right)$.
+  ~ Dán xong thì cộng dồn hai vế, rồi gỡ keo ra bằng cách chia lại cho $\mu$.
+  > \int\mu q\,dx | cộng dồn vế phải
+  > \dfrac1{\mu} | gỡ keo
+  > C | tùy lúc bắt đầu
+  + C=3[-4..4]
+  = y=e^{-2x}(\int6e^{2x}dx+C)=3[[+C]]e^{-2x} | với $y'+2y=6$; đường nào rồi cũng về 3
+  # 0..3 -2..8 [x|y]: curve 3+C*exp(-2*x) @1; dash 0,3,3,3
 - **Mạch RL**: $LI'+RI=E\Rightarrow I=\dfrac ER\left(1-e^{-Rt/L}\right)$ nếu $I(0)=0$.
+  ~ Bật quạt: dòng điện không lên ngay mà tăng dần, vì cuộn dây "lì". Sau một lúc thì đạt mức ổn định.
+  > \dfrac ER | mức ổn định
+  > e^{-Rt/L} | phần còn thiếu
+  > LI' | cuộn dây chống lại thay đổi
+  + L=2[1..5] t=1[0..5/0.5]
+  = I=\frac{12}4(1-e^{-4\cdot[[t]]/[[L]]})=[[3*(1-exp(-4*t/L))]] | ampe, $E=12$, $R=4$
+  # 0..5 0..3.5 [giây|ampe]: curve 3*(1-exp(-4*x/L)); dash 0,3,5,3 @1; dot t,3*(1-exp(-4*t/L)) @2
 # Ví dụ
 **Đề.** Giải $xy'+2y=4x^2$ với $y(1)=3$, $x>0$.
 

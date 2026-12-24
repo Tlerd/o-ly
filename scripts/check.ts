@@ -6,14 +6,15 @@ import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads';
 import { loadContent, ROOT, type Course, type Lesson } from '../server/content.ts';
-import { answers, evaluate, grade, instantiate, show } from '../server/quiz.ts';
+import { figure, paint, parseFormulas, segments } from '../server/explain.ts';
+import { fill, answers, evaluate, grade, instantiate, show } from '../server/quiz.ts';
 const katex = createRequire(import.meta.url)('katex');
 console.warn = () => {}; // KaTeX reports missing width metrics for Vietnamese letters; they still render.
 
 const simFile = join(ROOT, 'web/src/sims/index.tsx');
 const sims = existsSync(simFile) ? new Set([...readFileSync(simFile, 'utf8').matchAll(/^  '?([\w-]+)'?: \{/gm)].map((m) => m[1])) : null;
 const errors: string[] = [];
-let questions = 0;
+let questions = 0, formulas = 0;
 
 const math = (where: string, text: string) => {
   const t = text.replace(/^@(sim|video|story) .*$/gm, '').replace(/`[^`]*`/g, '');
@@ -29,7 +30,7 @@ function checkLesson(l: Lesson) {
   if (l.questions.length < 6) errors.push(`${l.id}: chỉ có ${l.questions.length} câu`);
   if (!l.parts.some((p) => p.body.includes('@sim '))) errors.push(`${l.id}: chưa có mô phỏng`);
   for (const p of l.parts) {
-    math(`${l.id}/${p.title}`, p.body);
+    math(`${l.id}/${p.title}`, p.title === 'Công thức' ? p.body.replace(/^  [~>+=#] .*$/gm, '') : p.body);
     for (const m of p.body.matchAll(/^@(sim|video|story) (\S+) ?(.*)$/gm)) {
       if (m[1] === 'sim' && sims && !sims.has(m[2])) errors.push(`${l.id}: không có sim ${m[2]}`);
       if (m[1] === 'story' && !STORIES[m[2]]) errors.push(`${l.id}: không có phim ${m[2]}`);
@@ -37,6 +38,20 @@ function checkLesson(l: Lesson) {
       if (m[3]) try { JSON.parse(m[3]); } catch { errors.push(`${l.id}: JSON sai: ${m[0].slice(0, 80)}`); }
     }
   }
+  try { for (const f of parseFormulas(l.parts.find((p) => p.title === 'Công thức')?.body ?? '')) {
+    const at = `${l.id} công thức "${f.head.slice(0, 40)}"`, n = f.note; formulas++;
+    if (!n) { errors.push(`${at}: chưa có giải thích`); continue; }
+    if (!n.say || !n.parts.length) errors.push(`${at}: thiếu ~ hoặc >`);
+    const heads = segments(f.head), used = new Set<number>(), pieces = n.parts.map((p) => p[0]);
+    for (const h of heads) math(at, `$${paint(h, pieces, ['#fff'], used)}$`);
+    if (heads.length) pieces.forEach((p, i) => { if (!used.has(i)) errors.push(`${at}: không thấy mẩu ${p}`); else math(at, `$${p}$`); });
+    math(at, n.say); n.parts.forEach((p) => math(at, p[1]));
+    const env0 = Object.fromEntries(n.sliders.map((s) => [s.name, s.value]));
+    for (const env of [env0, ...n.sliders.flatMap((s) => [{ ...env0, [s.name]: s.lo }, { ...env0, [s.name]: s.hi }])]) {
+      for (const [t, w] of n.steps) { const x = fill(t, env); math(at, `$${x}$`); math(at, fill(w, env)); if (/NaN|Infinity|undefined/.test(x)) errors.push(`${at}: ${x} với ${JSON.stringify(env)}`); }
+      if (n.fig && !figure(n.fig, env).shapes.some((s) => s.pts.some((q) => q.every(Number.isFinite)))) errors.push(`${at}: hình trống`);
+    }
+  } } catch (e: any) { errors.push(`${l.id} công thức: ${e.message}`); }
   l.questions.forEach((q, i) => {
     const at = `${l.id} câu ${i + 1}`;
     questions++;

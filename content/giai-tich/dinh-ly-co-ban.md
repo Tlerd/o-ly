@@ -23,9 +23,35 @@ $\displaystyle\int_a^bF'(x)\,dx=F(b)-F(a)$: cộng dồn mọi thay đổi nhỏ
 Trên $[-a,a]$: hàm lẻ có hai nửa triệt tiêu nhau, tích phân bằng 0. Hàm chẵn thì lấy gấp đôi nửa bên phải.
 # Công thức
 - **Phần 1**: $\dfrac d{dx}\displaystyle\int_a^xf(t)\,dt=f(x)$.
+  ~ Vòi nước đổ vào bể. Nước trong bể tăng nhanh cỡ nào ngay lúc này? Đúng bằng vòi đang chảy mạnh cỡ nào.
+  > \int_a^xf(t)\,dt | nước đã có trong bể
+  > f(x) | vòi đang chảy mạnh cỡ nào
+  > \dfrac d{dx} | nước tăng nhanh cỡ nào
+  + x=2[0.2..4/0.1]
+  = A([[x]])=[[x+x*x/4]] | diện tích đã tô
+  = A'([[x]])=1+\frac{[[x]]}2=[[1+x/2]] | bằng chiều cao mép phải
+  # -0.3..4.5 -0.3..3.6 [t|f]: area 1+x/2, 0, x @2; curve 1+x/2; line x,0,x,1+x/2 @1
 - **Phần 2**: $\displaystyle\int_a^bf(x)\,dx=F(b)-F(a)$ với $F'=f$.
+  ~ Đồng hồ xe lúc đi chỉ 1200 km, lúc về chỉ 1500 km. Quãng đường là hiệu hai số, không cần cộng từng mét.
+  > F(b) | đồng hồ lúc cuối
+  > F(a) | đồng hồ lúc đầu
+  > f(x) | tốc độ ở từng lúc
+  + a=1[0..2/0.5] b=3[2..4/0.5]
+  = [[b]]^2-[[a]]^2=[[b*b-a*a]] | với $f=2x$, $F=x^2$
+  # -0.3..4.5 -0.5..9 [x|f]: area 2*x, a, b @1; curve 2*x
 - **Cận là hàm**: $\dfrac d{dx}\displaystyle\int_a^{u(x)}f(t)\,dt=f(u)\,u'$.
+  ~ Vẫn là bể nước, nhưng kim thời gian chạy nhanh gấp $u'$ lần. Nước cũng lên nhanh gấp chừng đó.
+  > f(u) | vòi mạnh cỡ nào tại mép
+  > u' | mép chạy nhanh cỡ nào
+  + x=1.2[0.5..2/0.1]
+  = \cos([[x]]^2)\cdot2\cdot[[x]]=[[cos(x*x)*2*x]] | với $f=\cos t$, $u=x^2$
 - **Thay đổi tổng cộng**: $F(b)=F(a)+\displaystyle\int_a^bF'(x)\,dx$.
+  ~ Đầu tháng có 5 triệu. Cộng mọi khoản thu chi trong tháng thì ra số cuối tháng.
+  > F(a) | số lúc đầu
+  > \int_a^bF'(x)\,dx | cộng dồn mọi thay đổi
+  + b=4[0..10]
+  = 5+\int_0^{[[b]]}2\,dx=5+[[2*b]]=[[5+2*b]] | mỗi tháng để dành 2 triệu
+  # 0..10 0..27 [tháng|triệu]: curve 5+2*x; dash 0,5,10,5 @1; line b,5,b,5+2*b @2; dot b,5+2*b @2
 # Ví dụ
 **Đề.** Tính $\displaystyle\int_1^4\left(3\sqrt x-\frac2x\right)dx$.
 

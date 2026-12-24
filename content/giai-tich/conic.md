@@ -21,10 +21,43 @@ Tia từ tiêu điểm này của elip dội tới tiêu điểm kia. Tia song s
 $Ax^2+Bxy+Cy^2+\dots=0$: hình bị xoay. Dấu của $B^2-4AC$ quyết định loại: âm là elip, 0 là parabol, dương là hyperbol.
 # Công thức
 - **Parabol**: $x^2=4py$, tiêu điểm $(0;p)$, đường chuẩn $y=-p$.
+  ~ Chảo ăng-ten: sóng từ trời rơi vào chỗ nào trên chảo cũng dội về một điểm. Điểm đó là tiêu điểm.
+  > p | tiêu điểm cách đáy chảo bao xa
+  > (0;p) | đặt đầu thu ở đây
+  > y=-p | mọi điểm cách đường này bằng cách tiêu điểm
+  + p=1[0.5..2/0.5] x=2[-4..4/0.5]
+  = y=\frac{[[x]]^2}{4\cdot[[p]]}=[[x*x/(4*p)]] | điểm trên chảo
+  = [[sqrt(x*x+(x*x/(4*p)-p)**2)]]=[[x*x/(4*p)+p]] | tới tiêu điểm bằng tới đường chuẩn
+  # -5..5 -2.4..5 [x|y]: curve x*x/(4*p); dash -5,0-p,5,0-p @3; dot 0,p @1; line x,5,x,x*x/(4*p) @2; line x,x*x/(4*p),0,p @1
 - **Elip**: $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$, $c^2=a^2-b^2$, tổng khoảng cách $2a$.
+  ~ Đóng hai cây đinh, buộc sợi dây, kéo căng bút rồi vẽ. Dây dài không đổi nên tổng hai khoảng cách không đổi.
+  > a^2 | nửa trục dài, bình phương
+  > b^2 | nửa trục ngắn, bình phương
+  > 2a | chiều dài sợi dây
+  + b=3[1..4/0.5] d=50[0..360/10]
+  = c=\sqrt{25-[[b*b]]}=[[sqrt(25-b*b)]] | mỗi cây đinh cách tâm, $a=5$
+  = [[Math.hypot(5*cos(d*pi/180)+sqrt(25-b*b),b*sin(d*pi/180))]]+[[Math.hypot(5*cos(d*pi/180)-sqrt(25-b*b),b*sin(d*pi/180))]]=10 | hai đoạn dây
+  # -6.4..6.4 -4.6..4.6 bare: param 5*cos(t), b*sin(t), 0, 6.283; line 0-sqrt(25-b*b),0,5*cos(d*pi/180),b*sin(d*pi/180) @1; line sqrt(25-b*b),0,5*cos(d*pi/180),b*sin(d*pi/180) @2; dot sqrt(25-b*b),0,0-sqrt(25-b*b),0 @3
 - **Hyperbol**: $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$, $c^2=a^2+b^2$, tiệm cận $y=\pm\dfrac bax$.
+  ~ Hai trạm phát cùng lúc, bạn nghe lệch nhau một chút. Mọi chỗ nghe lệch y như vậy nằm trên một hyperbol. Tàu biển từng định vị bằng cách này.
+  > c^2=a^2+b^2 | tiêu điểm nằm ngoài, nên cộng
+  > \pm\dfrac bax | hai đường mà nhánh áp sát khi ra xa
+  + a=2[1..4/0.5] b=1.5[0.5..3/0.5]
+  = c=\sqrt{[[a*a]]+[[b*b]]}=[[sqrt(a*a+b*b)]] | hai trạm cách tâm
+  # -8..8 -5.7..5.7 [x|y]: param a*cosh(t), b*sinh(t), -3, 3 @1; param 0-a*cosh(t), b*sinh(t), -3, 3 @1; dash -8,-8*b/a,8,8*b/a; dash -8,8*b/a,8,-8*b/a; dot sqrt(a*a+b*b),0,0-sqrt(a*a+b*b),0 @2
 - **Cực**: $r=\dfrac{ep}{1+e\cos\theta}$.
+  ~ Mặt Trời ở tiêu điểm. Hành tinh, sao chổi, tàu thăm dò đều đi theo đúng công thức này, chỉ khác số $e$.
+  > e | dưới 1 là elip, bằng 1 là parabol, trên 1 là hyperbol
+  > ep | quỹ đạo to cỡ nào
+  > 1+e\cos\theta | gần nhất khi $\theta=0$
+  + e=0.6[0..0.9/0.1]
+  = r_{\min}=\frac{2}{1+[[e]]}=[[2/(1+e)]],\ r_{\max}=\frac2{1-[[e]]}=[[2/(1-e)]] | với $ep=2$
+  # -10..6 -5.7..5.7 bare: param 2/(1+e*cos(t))*cos(t), 2/(1+e*cos(t))*sin(t), 0, 6.283 @1; dot 0,0 @1
 - **Phân loại**: $B^2-4AC$ âm, 0, dương.
+  ~ Cắt cái nón bằng dao: cắt xiên ít ra elip, cắt song song sườn ra parabol, cắt dốc hơn ra hyperbol. Dấu của số này cho biết bạn cắt kiểu nào.
+  > B^2-4AC | âm là elip, 0 là parabol, dương là hyperbol
+  + B=1[-4..4]
+  = [[B]]^2-4\cdot1\cdot1=[[B*B-4]] | với $x^2[[+B]]xy+y^2=1$
 # Ví dụ
 **Đề.** Tìm tâm, bán trục và tiêu điểm của $4x^2+9y^2-16x+18y-11=0$.
 

@@ -25,9 +25,34 @@ Giữa hai đường: $\dfrac12\displaystyle\int(r_{ngoài}^2-r_{trong}^2)d\thet
 $L=\displaystyle\int\sqrt{r^2+r'^2}\,d\theta$: đi vòng một đoạn $r\,d\theta$ và đi ra một đoạn $dr$, rồi Pythagore.
 # Công thức
 - **Đổi**: $x=r\cos\theta$, $y=r\sin\theta$, $r^2=x^2+y^2$.
+  ~ Chỉ đường kiểu ra-đa: quay về hướng này, đi thẳng từng này mét. Đổi sang bản đồ ô vuông bằng cos và sin.
+  > r | đi bao xa
+  > \theta | quay bao nhiêu
+  > x^2+y^2 | Pythagoras để đổi ngược lại
+  + r=3[0..4/0.5] d=50[0..360/10]
+  = x=[[r]]\cos[[d]]^\circ=[[r*cos(d*pi/180)]],\ y=[[r]]\sin[[d]]^\circ=[[r*sin(d*pi/180)]] | đổi sang ô vuông
+  # -6..6 -4.3..4.3 [x|y]: circle 0,0,r; vec 0,0,r*cos(d*pi/180),r*sin(d*pi/180) @1; dash r*cos(d*pi/180),0,r*cos(d*pi/180),r*sin(d*pi/180) @2
 - **Diện tích**: $A=\dfrac12\displaystyle\int_\alpha^\beta r^2\,d\theta$.
+  ~ Cắt bánh pizza: mỗi miếng nhọn gần như tam giác, đáy là $r\,d\theta$, cao là $r$. Diện tích là nửa đáy nhân cao.
+  > \dfrac12 | miếng nhọn như tam giác
+  > r^2\,d\theta | đáy $r\,d\theta$ nhân cao $r$
+  + d=90[0..360/15]
+  = \frac12\int_0^{[[d]]^\circ}(1+\cos\theta)^2d\theta=[[I((t)=>(1+cos(t))**2,0,d*pi/180)/2]] | phần hình tim đã quét
+  # -2.4..3.2 -2..2 bare: param (1+cos(t))*cos(t), (1+cos(t))*sin(t), 0, 6.283; param (1+cos(t))*cos(t), (1+cos(t))*sin(t), 0, d*pi/180 @1; line 0,0,(1+cos(d*pi/180))*cos(d*pi/180),(1+cos(d*pi/180))*sin(d*pi/180) @2
 - **Độ dài**: $L=\displaystyle\int_\alpha^\beta\sqrt{r^2+(r')^2}\,d\theta$.
+  ~ Vừa quay vừa đi ra xa như đường ốc sên. Mỗi bước có phần quay ngang và phần đi ra, ghép bằng Pythagoras.
+  > r^2 | phần quay ngang
+  > (r')^2 | phần đi ra xa
+  + n=2[0.5..3/0.5]
+  = L=\int_0^{[[n*2*pi]]}\sqrt{\theta^2+1}\,d\theta=[[I((t)=>sqrt(t*t+1),0,n*2*pi)]] | đường xoắn $r=\theta$, $[[n]]$ vòng
+  # -28..28 -20..20 bare: param t*cos(t), t*sin(t), 0, n*2*pi @1
 - **Độ dốc**: coi $x=r\cos\theta$, $y=r\sin\theta$ là tham số theo $\theta$.
+  ~ Quên $r$ đi một lát, đổi về $x$ và $y$. Kiến lại bò theo thời gian $\theta$, và ta chia hai tốc độ như cũ.
+  > x=r\cos\theta | vị trí ngang theo $\theta$
+  > y=r\sin\theta | vị trí dọc theo $\theta$
+  + d=60[10..80/10]
+  = \frac{dy}{dx}=[[(cos(d*pi/180)+cos(2*d*pi/180))/(0-sin(d*pi/180)-sin(2*d*pi/180))]] | hình tim $r=1+\cos\theta$ tại $[[d]]^\circ$
+  # -1.4..3.2 -1.6..1.7 bare: param (1+cos(t))*cos(t), (1+cos(t))*sin(t), 0, 6.283; dot (1+cos(d*pi/180))*cos(d*pi/180),(1+cos(d*pi/180))*sin(d*pi/180) @1
 # Ví dụ
 **Đề.** Tính diện tích trong hình trái tim $r=1+\cos\theta$.
 

@@ -22,9 +22,32 @@ Ví dụ $\dfrac{3n+1}{n^3-5}$ giống $\dfrac3{n^2}$: hội tụ.
 Dừng ở $N$ thì còn thiếu $R_N$ bao nhiêu? $\displaystyle\int_{N+1}^\infty f\le R_N\le\int_N^\infty f$.
 # Công thức
 - **Chuỗi p**: $\sum\dfrac1{n^p}$ hội tụ $\iff p>1$.
+  ~ $\frac1n$ là vạch ranh giới. Nhỏ nhanh hơn vạch đó thì tổng dừng lại, chậm hơn hoặc bằng thì tổng chạy mãi.
+  > n^p | $p$ lớn thì số hạng nhỏ nhanh
+  > p>1 | phải vượt ranh giới
+  + p=2[0.5..4/0.1] N=20[1..200]
+  = S_{[[N]]}=[[range(1,N).reduce((s,k)=>s+k**(-p),0)]] | cộng $[[N]]$ số đầu
+  # 0..40.5 0..8 [N|tổng]: dots range(1,k).reduce((s,i)=>s+i**(-p),0), 1, 40 @1
 - **Tích phân**: $\sum f(n)$ và $\displaystyle\int_1^\infty f$ cùng số phận.
+  ~ Hàng cột bề ngang 1 đứng cạnh một con dốc. Cột và dốc cao như nhau, nên dốc hữu hạn thì cột cũng hữu hạn.
+  > \sum f(n) | tổng các cột
+  > \int_1^\infty f | diện tích dưới dốc
+  + p=2[1.1..3/0.1]
+  = \int_1^\infty x^{-[[p]]}dx=[[1/(p-1)]] | hữu hạn nên chuỗi cũng hội tụ
+  # 0..10 0..1.3 [x|]: sum x**(-p), 1, 10, 9, 0 @1; curve x**(-p), 0.8, 10 @2
 - **So sánh giới hạn**: $\lim\dfrac{a_n}{b_n}=L\in(0,\infty)$ thì cùng số phận.
+  ~ Hai người chạy đường dài mà về sau luôn đi song song thì cùng tới đích hoặc cùng đi mãi.
+  > \dfrac{a_n}{b_n} | so hai người ở bước thứ $n$
+  > (0,\infty) | tỉ lệ ổn định, không ai bỏ rơi ai
+  + n=10[1..200]
+  = \frac{1/(2n^2-1)}{1/n^2}=[[n*n/(2*n*n-1)]] | tiến tới $\frac12$, nên cùng số phận với $\sum\frac1{n^2}$
 - **Phần dư**: $R_N\le\displaystyle\int_N^\infty f(x)\,dx$.
+  ~ Đếm tiền tới tờ thứ $N$ rồi nghỉ. Phần chưa đếm không lớn hơn diện tích dưới dốc từ $N$ trở đi.
+  > R_N | phần chưa cộng
+  > \int_N^\infty f(x)\,dx | chặn trên cho phần đó
+  + N=10[1..50]
+  = R_{[[N]]}\le\frac1{[[N]]}=[[1/N]] | với $\sum\frac1{n^2}$
+  = \frac{\pi^2}6-S_{[[N]]}=[[pi*pi/6-range(1,N).reduce((s,k)=>s+1/(k*k),0)]] | sai số thật
 # Ví dụ
 **Đề.** Xét $\displaystyle\sum\frac{\sqrt n}{n^2+3}$.
 

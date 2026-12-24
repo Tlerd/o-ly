@@ -31,9 +31,33 @@ Với $x^2$ tại $a=2$: $|x^2-4|=|x-2||x+2|$. Thừa số $|x+2|$ không cố �
 Chỉ cần **một** $\varepsilon$ làm bạn thua mãi. Với hàm nhảy từ 0 lên 1, chọn $\varepsilon=\frac14$: dải vàng hẹp đến đâu cũng chứa cả hai mức.
 # Công thức
 - **Định nghĩa**: $\forall\varepsilon>0\ \exists\delta>0:\ 0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon$.
+  ~ Khách đặt ống dài 20 cm, cho sai tối đa $\varepsilon$. Thợ phải chỉnh máy lệch dưới mức nào ($\delta$) thì ống luôn đạt? Lần nào khách khó hơn, thợ cũng chỉnh được thì đó là giới hạn.
+  > \varepsilon | sai số khách cho phép
+  > \delta | độ lệch máy cho phép
+  > |f(x)-L|<\varepsilon | sản phẩm đạt yêu cầu
+  + e=1[0.2..2/0.2]
+  = \delta=\frac{[[e]]}{2}=[[e/2]] | với $f=2x$ tại $x=1$
+  # -0.5..2.5 -1..5 [x|f]: poly 1-e/2,-1,1-e/2,5,1+e/2,5,1+e/2,-1 @2; dash -0.5,2-e,2.5,2-e @1; dash -0.5,2+e,2.5,2+e @1; curve 2*x; dot 1,2 @3
 - **Hàm bậc nhất** $mx+b$: $\delta=\dfrac{\varepsilon}{|m|}$.
+  ~ Vòi nước nhạy gấp 3 thì tay phải vặn nhẹ gấp 3. Hàm dốc bao nhiêu thì $\delta$ phải nhỏ đi bấy nhiêu.
+  > \varepsilon | sai số cho phép ở đầu ra
+  > |m| | hàm phóng to sai số bao nhiêu lần
+  > \delta | sai số cho phép ở đầu vào
+  + m=3[1..6] e=0.6[0.1..2/0.1]
+  = \delta=\frac{[[e]]}{[[m]]}=[[e/m]] | lệch dưới mức này thì đầu ra đạt
 - **Hàm cong**: chọn $\delta=\min\left(1,\dfrac\varepsilon M\right)$, với $M$ chặn thừa số còn lại.
+  ~ Đường cong có chỗ dốc, chỗ thoải. Trước hết đứng trong khoảng 1 bước quanh $a$, xem chỗ dốc nhất là $M$, rồi chọn theo chỗ đó cho chắc.
+  > 1 | không đi quá xa điểm $a$
+  > \dfrac\varepsilon M | đủ nhỏ cho chỗ dốc nhất
+  > \min | lấy số nhỏ hơn để thỏa cả hai
+  + e=2[0.5..10/0.5]
+  = \delta=\min(1,\tfrac{[[e]]}{7})=[[Math.min(1,e/7)]] | với $x^2$ tại 3: khi $|x-3|<1$ thì $|x+3|<7$
 - **Bất đẳng thức tam giác**: $|u+v|\le|u|+|v|$.
+  ~ Đi từ nhà tới chợ rồi tới trường không bao giờ ngắn hơn đi thẳng từ nhà tới trường.
+  > |u+v| | đi thẳng
+  > |u|+|v| | đi vòng qua chợ
+  + u=3[-5..5] v=-2[-5..5]
+  = |[[u+v]]|=[[abs(u+v)]]\le[[abs(u)]]+[[abs(v)]]=[[abs(u)+abs(v)]] | cùng dấu thì bằng nhau
 # Ví dụ
 **Đề.** Chứng minh $\displaystyle\lim_{x\to1}(5x-2)=3$.
 

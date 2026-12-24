@@ -19,9 +19,33 @@ $1+\dfrac12+\dfrac13+\dots$ có số hạng về 0 nhưng tổng **vô hạn**. 
 Số hạng không về 0 thì chuỗi chắc chắn phân kỳ. Số hạng về 0 thì **chưa kết luận được gì**.
 # Công thức
 - **Hình học**: $\displaystyle\sum_{n=0}^\infty ar^n=\frac a{1-r}$ khi $|r|<1$.
+  ~ Ăn nửa cái bánh, rồi nửa phần còn lại, rồi nửa nữa. Ăn mãi mà tổng chỉ đúng một cái.
+  > a | miếng đầu tiên
+  > r | miếng sau bằng mấy phần miếng trước
+  > 1-r | phần hụt đi mỗi lần
+  + r=0.5[-0.9..0.9/0.1] N=5[1..30]
+  = S_{[[N]]}=[[(1-r**N)/(1-r)]] | cộng $[[N]]$ số đầu, $a=1$
+  = \frac1{1-[[r]]}=[[1/(1-r)]] | cộng mãi mãi
+  # 0..30.5 0..11 [N|tổng]: dots (1-r**k)/(1-r), 1, 30 @1; dash 0,1/(1-r),30.5,1/(1-r) @2
 - **Tổng hữu hạn**: $S_N=a\dfrac{1-r^N}{1-r}$.
+  ~ Gửi tiết kiệm đều mỗi tháng: khoản gửi sớm sinh lãi nhiều hơn. Nhân cả tổng với $r$ rồi trừ thì chỉ còn hai số ở hai đầu.
+  > 1-r^N | hai số còn sót lại sau khi trừ
+  > 1-r | từ $S-rS$
+  + N=12[1..36]
+  = \frac{1-1.005^{[[N]]}}{1-1.005}=[[(1-1.005**N)/(1-1.005)]] | triệu, gửi 1 triệu mỗi tháng, lãi 0.5% một tháng
 - **Kiểm tra phân kỳ**: $a_n\not\to0\Rightarrow\sum a_n$ phân kỳ.
+  ~ Đổ nước vào ly, mỗi lần một thìa đầy như nhau, mãi mãi thì tràn. Mỗi lần phải ít dần về 0 mới có cơ hội không tràn.
+  > a_n\not\to0 | mỗi lần vẫn đổ một lượng đáng kể
+  > \sum a_n | tổng nước đã đổ
+  + N=20[1..100]
+  = \sum_{n=1}^{[[N]]}\frac n{n+1}=[[range(1,N).reduce((s,k)=>s+k/(k+1),0)]] | mỗi số gần 1 nên tổng lớn mãi
 - **Điều hòa**: $\sum\dfrac1n=\infty$.
+  ~ Xếp gạch nhô ra mép bàn: mỗi viên nhô thêm một chút, và nhô xa tùy ý. Số thêm về 0 nhưng chậm quá nên tổng vẫn vô hạn.
+  > \dfrac1n | nhỏ dần nhưng không đủ nhanh
+  > \infty | tổng vượt mọi con số
+  + N=10[1..1000]
+  = 1+\frac12+\dots+\frac1{[[N]]}=[[range(1,N).reduce((s,k)=>s+1/k,0)]] | tăng rất chậm, nhưng không dừng
+  # 0..40.5 0..5 [N|tổng]: dots range(1,k).reduce((s,i)=>s+1/i,0), 1, 40 @1; curve ln(x), 1, 40 @2
 # Ví dụ
 **Đề.** Viết $0.272727\dots$ thành phân số.
 

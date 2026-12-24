@@ -20,9 +20,34 @@ $\int e^x\sin x\,dx$: làm hai lần thì tích phân ban đầu **xuất hiện
 $\int\ln x\,dx$: lấy $dv=dx$. Được $x\ln x-x+C$. $\int\arctan x\,dx$ cũng vậy.
 # Công thức
 - **Từng phần**: $\displaystyle\int u\,dv=uv-\int v\,du$.
+  ~ Hình chữ nhật $u\times v$ bị một đường cong chia làm hai miếng. Biết cả hình và một miếng thì suy ra miếng kia.
+  > uv | cả hình chữ nhật
+  > \int v\,du | miếng dễ tính
+  > \int u\,dv | miếng cần tìm
+  + x=2[0.5..3/0.5]
+  = \int_0^{[[x]]}xe^xdx=[[x]]e^{[[x]]}-(e^{[[x]]}-1)=[[x*exp(x)-exp(x)+1]] | $u=x$, $dv=e^xdx$
+  # -0.3..3.3 -0.4..4.4 [v|u]: poly 0,0,x,0,x,x*x/3+0.5,0,x*x/3+0.5 @2; curve x*x/3+0.5, 0, 3 @1
 - **Có cận**: $\displaystyle\int_a^bu\,dv=\Big[uv\Big]_a^b-\int_a^bv\,du$.
+  ~ Vẫn là hai miếng trong một hình chữ nhật, nhưng có điểm đầu và điểm cuối nên phải trừ góc đầu.
+  > \Big[uv\Big]_a^b | hình chữ nhật cuối trừ hình chữ nhật đầu
+  > \int_a^bv\,du | miếng dễ tính
+  + b=3[1..5]
+  = \Big[x\ln x\Big]_1^{[[b]]}-\int_1^{[[b]]}1\,dx=[[b*ln(b)]]-[[b-1]]=[[b*ln(b)-b+1]] | tích phân của $\ln x$
 - $\displaystyle\int\ln x\,dx=x\ln x-x+C$.
+  ~ $\ln x$ đứng một mình thì coi như nhân với 1. Lấy đạo hàm $\ln x$ cho nó biến mất, còn 1 thì thành $x$.
+  > x\ln x | hình chữ nhật $u\times v$
+  > -x | miếng dễ: $\int x\cdot\frac1x\,dx$
+  + b=3[1..5/0.5]
+  = \int_1^{[[b]]}\ln x\,dx=[[b*ln(b)-b+1]] | diện tích phần tô
+  # 0..5.4 -1.5..2 [x|]: area ln(x), 1, b @1; curve ln(x), 0.1, 5.4
 - $\displaystyle\int xe^{ax}dx=\dfrac{e^{ax}}{a^2}(ax-1)+C$.
+  ~ $x$ lấy đạo hàm một lần là hết, còn $e^{ax}$ thì mãi vẫn thế. Vậy cho $x$ làm $u$.
+  > e^{ax} | không đổi dạng
+  > a^2 | chia cho $a$ hai lần
+  > ax-1 | phần còn lại của $x$
+  + a=-1[-3..-1/0.5] b=3[1..6]
+  = \int_0^{[[b]]}xe^{[[a]]x}dx=[[(exp(a*b)*(a*b-1)+1)/(a*a)]] | diện tích phần tô
+  # -0.3..6.3 -0.05..0.42 [x|]: area x*exp(a*x), 0, b @1; curve x*exp(a*x), 0, 6.3
 # Ví dụ
 **Đề.** Tính $\displaystyle\int_0^{\pi}x\sin x\,dx$.
 

@@ -27,9 +27,37 @@ Khó hình dung vì cần ba chiều: trục $\theta$, phần thực, phần ả
 @video euler
 # Công thức
 - **Taylor**: $f(x)=\displaystyle\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n$.
+  ~ Bắt chước giọng một người: trước hết đúng cao độ, rồi đúng nhịp, rồi đúng cách luyến. Mỗi số hạng làm đa thức giống hàm thêm một nét.
+  > f^{(n)}(a) | nét thứ $n$ của hàm tại $a$
+  > n! | bù lại vì lấy đạo hàm $n$ lần nhân ra $n!$
+  > (x-a)^n | càng xa $a$ càng có tiếng nói
+  + N=3[0..12]
+  = P_{[[N]]}(2)=[[range(0,N).reduce((s,k)=>s+2**k/fact(k),0)]] | đa thức bậc $[[N]]$ của $e^x$ tại 2; số đúng 7.3891
+  # -3..3 -2..10 [x|]: curve exp(x) @2; curve range(0,N).reduce((s,k)=>s+x**k/fact(k),0) @1; dot 0,1 @3
 - $e^x=\sum\dfrac{x^n}{n!}$; $\sin x=\sum\dfrac{(-1)^nx^{2n+1}}{(2n+1)!}$; $\cos x=\sum\dfrac{(-1)^nx^{2n}}{(2n)!}$.
+  ~ $\sin$ là hàm lẻ nên chỉ dùng mũ lẻ, $\cos$ là hàm chẵn nên chỉ dùng mũ chẵn. Gộp cả hai thì ra $e^x$, chỉ khác dấu.
+  > \dfrac{x^n}{n!} | mọi bậc
+  > \dfrac{(-1)^nx^{2n+1}}{(2n+1)!} | chỉ bậc lẻ, xen dấu
+  > \dfrac{(-1)^nx^{2n}}{(2n)!} | chỉ bậc chẵn, xen dấu
+  + N=2[0..8] x=1.5[0..6/0.5]
+  = \text{tổng}=[[range(0,N).reduce((s,k)=>s+(k%2?-1:1)*x**(2*k+1)/fact(2*k+1),0)]] | $\sin$ với $[[N+1]]$ số hạng
+  = \sin[[x]]=[[sin(x)]] | số đúng
+  # -7..7 -2.5..2.5 [x|]: curve sin(x) @2; curve range(0,N).reduce((s,k)=>s+(k%2?-1:1)*x**(2*k+1)/fact(2*k+1),0) @1; dot x,sin(x) @3
 - **Nhị thức**: $(1+x)^r=1+rx+\dfrac{r(r-1)}{2!}x^2+\dots$, $|x|<1$.
+  ~ Nhẩm $\sqrt{1.02}$: lấy một nửa của 0.02 rồi cộng 1, được 1.01. Số hạng $rx$ chính là mẹo nhẩm đó.
+  > rx | phần thêm chính
+  > \dfrac{r(r-1)}{2!}x^2 | chỉnh thêm một chút
+  + x=0.2[-0.9..0.9/0.1]
+  = 1+\frac{[[x]]}2=[[1+x/2]] | nhẩm $\sqrt{[[1+x]]}$
+  = [[1+x/2]]-\frac{[[x]]^2}8=[[1+x/2-x*x/8]] | chỉnh thêm
+  = \sqrt{[[1+x]]}=[[sqrt(1+x)]] | số đúng
 - **Sai số**: $|R_n|\le\dfrac{M|x-a|^{n+1}}{(n+1)!}$.
+  ~ Bạn dừng ở nét thứ $n$. Sai số không lớn hơn nét kế tiếp, tính ở mức to nhất có thể.
+  > M | nét kế tiếp to nhất cỡ nào
+  > |x-a|^{n+1} | càng xa càng sai
+  > (n+1)! | thêm một bậc là sai giảm rất mạnh
+  + n=5[1..12]
+  = \frac{1\cdot1^{[[n+1]]}}{[[n+1]]!}=[[1/fact(n+1)]] | $\sin1$ với $M=1$
 # Ví dụ
 **Đề.** Tính $\displaystyle\int_0^1e^{-x^2}dx$ gần đúng bằng bốn số hạng.
 

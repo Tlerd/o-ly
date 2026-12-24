@@ -20,9 +20,34 @@ Bán kính là khoảng cách tới **trục quay**. Quay quanh $y=-1$ thì bán
 Kim tự tháp có mặt cắt vuông. Tính cạnh theo chiều cao bằng tam giác đồng dạng, bình phương, rồi tích phân.
 # Công thức
 - **Lát cắt**: $V=\displaystyle\int_a^bA(x)\,dx$.
+  ~ Ổ bánh mì: biết diện tích từng lát thì cộng lại ra cả ổ.
+  > A(x) | diện tích một lát
+  > dx | bề dày một lát
+  > \int_a^b | cộng từ đầu tới cuối ổ
+  + n=6[2..40]
+  = V\approx[[range(1,n).reduce((s,i)=>s+pi*((i-0.5)/n*3)**2/9*3/n,0)]] | cắt nón cao 3, bán kính 1 thành $[[n]]$ lát; số đúng là $\pi$
+  # -0.3..3.3 -1.2..1.2 bare: sum x/3, 0, 3, n @2; sum -x/3, 0, 3, n @2; line 0,0,3,1; line 0,0,3,-1
 - **Đĩa**: $V=\pi\displaystyle\int_a^bf(x)^2\,dx$.
+  ~ Thợ gốm xoay bàn: mỗi lát là một cái đĩa tròn, bán kính là khoảng từ trục ra thành.
+  > f(x) | bán kính của đĩa
+  > \pi | diện tích đĩa là $\pi\times$ bán kính bình phương
+  + x=2[0.2..4/0.2]
+  = \pi\cdot(\sqrt{[[x]]})^2=[[pi*x]] | diện tích đĩa tại $x=[[x]]$
+  = V=\pi\int_0^4x\,dx=8\pi\approx25.13 | cả bình
+  # -0.5..4.7 -2.6..2.6 [x|]: area sqrt(x), 0, 4, -sqrt(x) @2; curve sqrt(x), 0, 4; curve -sqrt(x), 0, 4; param x+0.18*cos(t), sqrt(x)*sin(t), 0, 6.283 @1
 - **Vòng đệm**: $V=\pi\displaystyle\int_a^b[R(x)^2-r(x)^2]\,dx$.
+  ~ Cuộn giấy vệ sinh có lỗ ở giữa. Diện tích giấy bằng vòng ngoài trừ lỗ.
+  > R(x)^2 | vòng ngoài
+  > r(x)^2 | cái lỗ
+  + R=3[2..4/0.5] r=1[0..2/0.5]
+  = \pi([[R]]^2-[[r]]^2)=[[pi*(R*R-r*r)]] | diện tích một lát. Không phải $\pi([[R]]-[[r]])^2$
+  # -6..6 -4.3..4.3 bare: poly 0,0,0,0; circle 0,0,R @1; circle 0,0,r @2; line 0,0,R,0 @1; line 0,0,0,r @2
 - **Quanh $y=k$**: thay bán kính bằng $|f(x)-k|$.
+  ~ Trục xoay dời lên cao $k$ thì bán kính đo từ trục mới, không phải từ mặt đất.
+  > |f(x)-k| | khoảng cách từ đường tới trục mới
+  + k=1[-1..3/0.5] x=3[0.5..4/0.5]
+  = |\sqrt{[[x]]}-([[k]])|=[[abs(sqrt(x)-k)]] | bán kính tại $x=[[x]]$
+  # -0.4..4.6 -1.5..3.5 [x|y]: curve sqrt(x); dash -0.4,k,4.6,k @1; line x,k,x,sqrt(x) @2
 # Ví dụ
 **Đề.** Quay miền giữa $y=x$ và $y=x^2$ quanh trục hoành.
 

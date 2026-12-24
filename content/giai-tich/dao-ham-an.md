@@ -22,10 +22,41 @@ $$(f^{-1})'(b)=\frac1{f'(a)}\quad\text{với } f(a)=b$$
 $y=\arcsin x$ nghĩa là $\sin y=x$. Lấy đạo hàm ẩn: $\cos y\cdot y'=1$. Vì $\cos y=\sqrt{1-x^2}$ nên $y'=\dfrac1{\sqrt{1-x^2}}$.
 # Công thức
 - **Quy tắc hàm ẩn**: $\dfrac{d}{dx}y^n=ny^{n-1}\dfrac{dy}{dx}$.
+  ~ $y$ đang ngầm thay đổi theo $x$, như người đi trong xe kín. Cứ đụng tới $y$ thì phải nhân thêm tốc độ của nó.
+  > ny^{n-1} | đạo hàm lũy thừa như thường
+  > \dfrac{dy}{dx} | $y$ cũng đang đổi theo $x$
+  + x=3[-4..4]
+  = 2\cdot[[x]]+2y\,y'=0 | lấy đạo hàm hai vế của $x^2+y^2=25$
+  = y'=-\frac{[[x]]}{[[sqrt(25-x*x)]]}=[[-x/sqrt(25-x*x)]] | độ dốc tiếp tuyến của đường tròn
+  # -8..8 -5.6..5.6 [x|y]: circle 0,0,5; dot x,sqrt(25-x*x) @1; line x-3,sqrt(25-x*x)+3*x/sqrt(25-x*x),x+3,sqrt(25-x*x)-3*x/sqrt(25-x*x) @2
 - **Hàm ngược**: $(f^{-1})'(b)=\dfrac1{f'(f^{-1}(b))}$, cần $f'\ne0$.
+  ~ Đi 1 giờ được 50 km. Hỏi ngược: 1 km mất bao lâu? Mất $1/50$ giờ. Hàm ngược thì tốc độ lật ngược.
+  > f^{-1}(b) | chỗ mà $f$ cho ra $b$
+  > f' | tốc độ của $f$ tại đó
+  + a=1[0.5..2/0.1]
+  = f'([[a]])=2\cdot[[a]]=[[2*a]] | với $f=x^2$
+  = (f^{-1})'([[a*a]])=\frac1{[[2*a]]}=[[1/(2*a)]] | lật ngược
+  # -0.5..5.5 -0.2..4.2 [x|y]: curve x*x, 0, 2.1 @1; curve sqrt(x), 0, 5.5 @2; dash 0,0,4.2,4.2; dot a,a*a @1; dot a*a,a @2
 - **arcsin**: $(\arcsin x)'=\dfrac1{\sqrt{1-x^2}}$.
+  ~ Biết độ cao trên vòng tròn, hỏi góc. Gần đỉnh, nhích độ cao một chút thì góc phải quay rất nhiều.
+  > \sqrt{1-x^2} | cạnh ngang còn lại của tam giác
+  > 1 | cạnh huyền
+  + x=0.6[-0.9..0.9/0.1]
+  = \frac1{\sqrt{1-[[x**2]]}}=[[1/sqrt(1-x*x)]] | càng gần 1 càng lớn
+  # -1.2..1.2 -1.7..1.7 [x|góc]: curve asin(x), -1, 1; dot x,asin(x) @1; line x-0.3,asin(x)-0.3/sqrt(1-x*x),x+0.3,asin(x)+0.3/sqrt(1-x*x) @2
 - **arccos**: $(\arccos x)'=-\dfrac1{\sqrt{1-x^2}}$.
+  ~ $\arcsin$ và $\arccos$ là hai góc nhọn của một tam giác vuông, cộng lại luôn $90^\circ$. Góc này tăng bao nhiêu thì góc kia giảm bấy nhiêu.
+  > - | góc kia giảm
+  > \sqrt{1-x^2} | cùng mẫu với $\arcsin$
+  + x=0.5[-0.9..0.9/0.1]
+  = [[asin(x)]]+[[acos(x)]]=[[pi/2]] | tổng không đổi nên hai độ dốc trái dấu
+  # -1.2..1.2 -1.7..3.3 [x|góc]: curve asin(x), -1, 1 @2; curve acos(x), -1, 1 @1; dot x,acos(x) @1; dot x,asin(x) @2
 - **arctan**: $(\arctan x)'=\dfrac1{1+x^2}$.
+  ~ Ngước nhìn máy bay từ xa: nó bay cao thêm mãi thì góc nhìn cũng chỉ tiến gần $90^\circ$, thêm rất chậm.
+  > 1+x^2 | bình phương khoảng cách từ mắt tới máy bay
+  + x=1[-4..4/0.5]
+  = \frac1{1+[[x**2]]}=[[1/(1+x*x)]] | góc nhìn thêm chậm dần
+  # -5..5 -1.8..1.8 [x|góc]: curve atan(x); dash -5,1.5708,5,1.5708; dot x,atan(x) @1; line x-1,atan(x)-1/(1+x*x),x+1,atan(x)+1/(1+x*x) @2
 # Ví dụ
 **Đề.** Tìm độ dốc của đường cong $x^3+y^3-9xy+9=0$ tại điểm $(1;2)$.
 

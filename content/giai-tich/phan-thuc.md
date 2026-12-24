@@ -22,8 +22,24 @@ Logarit, lũy thừa âm, arctan. Vì vậy **mọi** phân thức đều tích 
 Bảng tích phân và phần mềm đại số là công cụ hợp lệ. Nhưng phải biết biến đổi bài toán về đúng dạng trong bảng, và phải thử lại bằng đạo hàm. Một số hàm như $e^{-x^2}$ **không có** nguyên hàm viết bằng hàm quen thuộc. Không phải bạn dở.
 # Công thức
 - $\displaystyle\int\frac{dx}{x-a}=\ln|x-a|+C$; $\displaystyle\int\frac{dx}{(x-a)^2}=-\frac1{x-a}+C$.
+  ~ Hai viên gạch cơ bản. Mọi phân thức đều tháo được thành các viên này rồi tính từng viên.
+  > \ln|x-a| | mẫu bậc 1 thì ra $\ln$
+  > \frac1{x-a} | mẫu bậc 2 thì ra phân số
+  + a=1[-2..2]
+  = \Big[\ln|x[[+(-a)]]|\Big]_3^5=[[ln((5-a)/(3-a))]] | từ 3 tới 5
 - **Che tay**: $\dfrac{p(x)}{(x-a)(x-b)}$ có $A=\dfrac{p(a)}{a-b}$, $B=\dfrac{p(b)}{b-a}$.
+  ~ Trộn hai loại sơn ra màu này, hỏi mỗi loại bao nhiêu. Thay $x=a$ thì loại kia biến mất, chỉ còn loại cần tìm.
+  > \dfrac{p(a)}{a-b} | che $(x-a)$ rồi thay $x=a$
+  > \dfrac{p(b)}{b-a} | che $(x-b)$ rồi thay $x=b$
+  + a=1[-3..3] b=4[4..6]
+  = A=\frac{[[a+5]]}{[[a-b]]}=[[(a+5)/(a-b)]],\ B=\frac{[[b+5]]}{[[b-a]]}=[[(b+5)/(b-a)]] | với $p(x)=x+5$
+  = A+B=[[(a+5)/(a-b)+(b+5)/(b-a)]] | phải bằng hệ số của $x$ là 1
 - $\displaystyle\int\frac{dx}{x^2-a^2}=\frac1{2a}\ln\left|\frac{x-a}{x+a}\right|+C$.
+  ~ Mẫu này tách thành hai viên gạch bằng nhau và trái dấu, nên hai $\ln$ trừ nhau.
+  > \frac1{2a} | mỗi viên góp bấy nhiêu
+  > \frac{x-a}{x+a} | hai $\ln$ trừ nhau thành chia
+  + a=2[1..3]
+  = \frac1{x^2-[[a*a]]}=\frac1{[[2*a]]}\left(\frac1{x-[[a]]}-\frac1{x+[[a]]}\right) | tách trước, tích phân sau
 # Ví dụ
 **Đề.** Tính $\displaystyle\int\frac{3x+1}{(x-1)(x+3)}\,dx$.
 

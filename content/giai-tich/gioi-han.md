@@ -27,9 +27,36 @@ $\displaystyle\lim_{x\to0}\frac1{x^2}=\infty$ nghĩa là hàm lớn vượt mọ
 $\sin\frac1x$ gần 0 nhảy giữa $-1$ và $1$ vô số lần. Nó không đi về đâu, nên không có giới hạn.
 # Công thức
 - **Giới hạn**: $\displaystyle\lim_{x\to a}f(x)=L$. $f(x)$ gần $L$ tùy ý khi $x$ đủ gần $a$, $x\neq a$.
+  ~ Đi về phía cánh cửa. Giới hạn hỏi bạn đang tiến tới đâu, không hỏi cửa có mở không.
+  > x\to a | $x$ lại gần $a$, không cần bằng $a$
+  > f(x) | giá trị đang đo
+  > L | con số mà nó tiến tới
+  + h=0.5[0.01..1/0.01]
+  = \frac{[[1+h]]^2-1}{[[1+h]]-1}=[[2+h]] | với $f=\frac{x^2-1}{x-1}$, tại $x=1$ không tính được
+  = \to2 | kéo $h$ về 0
+  # -1..3 0..4 [x|f]: curve x+1; circle 1,2,0.07 @3; dot 1+h,2+h @1; dot 1-h,2-h @2
 - **Hai phía**: $\displaystyle\lim_{x\to a}f=L\iff\lim_{x\to a^-}f=\lim_{x\to a^+}f=L$.
+  ~ Hai người đi từ hai đầu đường. Họ gặp nhau thì mới có điểm hẹn. Mỗi người tới một chỗ khác thì không có giới hạn.
+  > \lim_{x\to a^-}f | đi từ bên trái
+  > \lim_{x\to a^+}f | đi từ bên phải
+  > L | cả hai phải tới cùng một số
+  + g=0[0..2/0.5]
+  = \text{trái}=1,\ \text{phải}=[[1+g]] | bằng nhau thì mới có giới hạn
+  # -1..3 -1..4 [x|f]: line -1,0,1,1 @1; line 1,1+g,3,2+g @2; dot 1,1 @1; dot 1,1+g @2
 - **Tốc độ tức thời**: $\displaystyle\lim_{h\to0}\frac{s(t+h)-s(t)}{h}$.
+  ~ Camera chụp xe hai lần cách nhau một chút rồi chia. Hai lần chụp càng sát, tốc độ càng đúng với ngay lúc đó.
+  > s(t+h)-s(t) | quãng đi được giữa hai lần chụp
+  > \lim_{h\to0} | hai lần chụp sát nhau
+  + h=1[0.01..2/0.01]
+  = \frac{s(1+[[h]])-s(1)}{[[h]]}=[[5*(2+h)]] | với $s=5t^2$, kéo $h$ về 0 thì ra 10 m/s
+  # 0..3 -5..45 [giây|mét]: curve 5*x*x; line 0,5-5*(2+h),3,5+10*(2+h) @3; dot 1,5,1+h,5*(1+h)**2 @1
 - **Tiệm cận đứng** $x=a$: khi một phía có giới hạn $\pm\infty$.
+  ~ Chia một cái bánh cho gần như không ai cả thì mỗi phần lớn vô cùng. Đồ thị dựng đứng lên sát một đường thẳng.
+  > x=a | vạch mà đồ thị không chạm tới
+  > \pm\infty | lớn mãi, không dừng ở số nào
+  + h=0.5[0.05..1/0.05]
+  = \frac{1}{[[h]]}=[[1/h]] | với $f=\frac1{x-1}$, đứng cách vạch $[[h]]$
+  # -1..3 -10..10 [x|f]: curve 1/(x-1); dash 1,-10,1,10 @1; dot 1+h,1/h @2
 # Ví dụ
 **Đề.** Vật rơi được $s(t)=5t^2$ mét sau $t$ giây. Tìm tốc độ đúng lúc $t=2$.
 

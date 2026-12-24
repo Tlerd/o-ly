@@ -19,10 +19,43 @@ $\ln x=\displaystyle\int_1^x\frac{dt}t$. Từ định nghĩa này mọi tính ch
 $\cosh x=\dfrac{e^x+e^{-x}}2$ là dáng dây xích treo. $\sinh x=\dfrac{e^x-e^{-x}}2$. Chúng giống sin và cos, chỉ khác vài dấu: $\cosh^2-\sinh^2=1$, $(\cosh x)'=\sinh x$ **không** có dấu trừ.
 # Công thức
 - **Tăng, giảm mũ**: $y=y_0e^{kt}$; gấp đôi hoặc bán rã: $\dfrac{\ln2}{|k|}$.
+  ~ Pin điện thoại, thuốc trong máu, vi khuẩn: cái gì đổi theo tỉ lệ của chính nó thì đều đi theo $e^{kt}$.
+  > y_0 | số lúc đầu
+  > k | dương thì lớn lên, âm thì teo đi
+  > \ln2 | mũ cần để thành gấp đôi
+  + k=-0.3[-1..0.5/0.1] t=3[0..10]
+  = 100e^{[[k]]\cdot[[t]]}=[[100*exp(k*t)]] | còn lại sau $[[t]]$ giờ
+  # 0..10 0..200 [giờ|]: curve 100*exp(k*x); dot t,100*exp(k*t) @1; dash 0,50,10,50 @2
 - **Lãi kép liên tục**: $A=Pe^{rt}$.
+  ~ Tiền lãi nhập vào gốc từng giây, rồi chính nó lại sinh lãi.
+  > P | tiền gốc
+  > r | lãi mỗi năm
+  > t | số năm
+  + r=7[1..12]
+  = t_2=\frac{\ln2}{[[r/100]]}=[[ln(2)/(r/100)]] | số năm để tiền gấp đôi, lãi $[[r]]\%$
+  # 0..30 0..5 [năm|gốc × ]: curve exp(r/100*x); dash 0,2,30,2 @2; dot ln(2)/(r/100),2 @1
 - **Newton**: $T=T_p+(T_0-T_p)e^{-kt}$.
+  ~ Cà phê nóng 90 độ để trong phòng 25 độ. Càng nóng càng nguội nhanh, gần bằng phòng thì nguội chậm lại.
+  > T_p | nhiệt độ phòng
+  > T_0-T_p | lúc đầu nóng hơn phòng bao nhiêu
+  > e^{-kt} | phần chênh còn lại
+  + t=10[0..60/5]
+  = 25+65e^{-0.05\cdot[[t]]}=[[25+65*exp(-0.05*t)]] | độ C sau $[[t]]$ phút
+  # 0..60 0..100 [phút|°C]: curve 25+65*exp(-0.05*x); dash 0,25,60,25 @1; line t,25,t,25+65*exp(-0.05*t) @2
 - **Hyperbolic**: $\cosh^2x-\sinh^2x=1$; $(\sinh x)'=\cosh x$; $(\cosh x)'=\sinh x$; $(\tanh x)'=\operatorname{sech}^2x$.
+  ~ Sợi dây treo võng xuống đúng theo $\cosh$, không phải parabol. $\cosh$ và $\sinh$ là họ hàng của cos và sin, nhưng trên hyperbol.
+  > \cosh^2x-\sinh^2x=1 | giống Pythagoras nhưng dấu trừ
+  > \sinh x | trung bình của $e^x$ và $-e^{-x}$
+  > \cosh x | trung bình của $e^x$ và $e^{-x}$
+  + x=1[-2..2/0.1]
+  = [[cosh(x)**2]]-[[sinh(x)**2]]=[[Math.round((cosh(x)**2-sinh(x)**2)*1e6)/1e6]] | luôn bằng 1
+  # -2.2..2.2 -4..4.5 [x|]: curve cosh(x) @1; curve sinh(x) @2; dot x,cosh(x) @1; dot x,sinh(x) @2
 - **Ngược**: $\sinh^{-1}x=\ln(x+\sqrt{x^2+1})$.
+  ~ Hỏi ngược: $\sinh$ của số nào ra $x$? Vì $\sinh$ làm từ $e$ mũ, nên hỏi ngược phải ra $\ln$.
+  > x+\sqrt{x^2+1} | đây chính là $e$ mũ đáp số
+  > \ln | lấy số mũ ra
+  + x=2[-5..5]
+  = \ln([[x]]+[[sqrt(x*x+1)]])=[[Math.asinh(x)]] | lấy $\sinh$ lại thì về $[[x]]$
 # Ví dụ
 **Đề.** Cà phê 90 °C để trong phòng 25 °C. Sau 5 phút còn 70 °C. Khi nào còn 50 °C?
 

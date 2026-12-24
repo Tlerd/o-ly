@@ -22,8 +22,26 @@ $\int x\cos(x^2)dx$: $du=2x\,dx$, nên $x\,dx=\dfrac{du}2$. Hằng số thì chu
 $\int x\sqrt{x+1}\,dx$: đặt $u=x+1$ thì $x=u-1$. Thay nốt.
 # Công thức
 - **Đổi biến**: $\displaystyle\int f(g(x))g'(x)\,dx=\int f(u)\,du$.
+  ~ Đổi tiền đô sang đồng rồi mới cộng. Cộng xong ra cùng giá trị, miễn là đổi luôn cả đơn vị từng tờ.
+  > g(x) | cụm rối, đặt tên lại là $u$
+  > g'(x)\,dx | tỉ giá, biến thành $du$
+  + k=2[1..5]
+  = u=x^2+[[k]],\ du=2x\,dx | với $\int2x(x^2+[[k]])^3dx$
+  = \int u^3du=\frac{(x^2+[[k]])^4}4+C | thay lại $u$
 - **Đổi cận**: $\displaystyle\int_a^bf(g(x))g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du$.
+  ~ Đổi sang đồng thì mức đầu và mức cuối cũng phải ghi bằng đồng.
+  > g(a) | mức đầu theo đơn vị mới
+  > g(b) | mức cuối theo đơn vị mới
+  + b=2[1..3/0.5]
+  = u=x^2:\ 0\to[[b*b]] | với $\int_0^{[[b]]}2xe^{x^2}dx$
+  = \int_0^{[[b*b]]}e^udu=[[exp(b*b)-1]] | không cần đổi về $x$
 - **Trong là $ax+b$**: $\displaystyle\int f(ax+b)\,dx=\dfrac1aF(ax+b)+C$.
+  ~ Nén đồ thị theo chiều ngang $a$ lần thì diện tích cũng nhỏ đi $a$ lần.
+  > ax+b | trong là đường thẳng
+  > \dfrac1a | bù lại phần bị nén
+  + a=2[1..5]
+  = \int\cos([[a]]x)dx=\frac1{[[a]]}\sin([[a]]x)+C | thử lại bằng đạo hàm
+  # 0..3.3 -1.3..1.3 [x|]: area cos(x), 0, 1.5708 @2; area cos(a*x), 0, 1.5708/a @1; curve cos(a*x)
 # Ví dụ
 **Đề.** Tính $\displaystyle\int_0^2x\sqrt{2x^2+1}\,dx$.
 

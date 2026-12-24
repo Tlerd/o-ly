@@ -23,10 +23,41 @@ Với phân thức, chỉ số hạng bậc cao nhất đáng kể khi $x$ rất
 Tập xác định, giao với trục, tiệm cận, bảng dấu $f'$, bảng dấu $f''$, rồi nối các điểm chính.
 # Công thức
 - **Tăng, giảm**: $f'>0$ tăng, $f'<0$ giảm.
+  ~ Đi từ trái sang phải. Đường lên dốc là tăng, xuống dốc là giảm.
+  > f'>0 | đang lên dốc
+  > f'<0 | đang xuống dốc
+  + x=2[-2..2/0.1]
+  = f'([[x]])=[[3*x*x-3]] | với $f=x^3-3x$; dương là đang lên
+  # -2.4..2.4 -4..4 [x|y]: curve x**3-3*x; line x-0.6,x**3-3*x-0.6*(3*x*x-3),x+0.6,x**3-3*x+0.6*(3*x*x-3) @1; dot x,x**3-3*x @1
 - **Lõm lên, lõm xuống**: $f''>0$, $f''<0$. Điểm uốn: $f''$ đổi dấu.
+  ~ Đường cong như cái bát thì đựng được nước, như cái ô thì nước chảy đi. Điểm uốn là chỗ từ ô chuyển sang bát, như lúc tay lái đổi chiều đánh.
+  > f''>0 | cái bát, độ dốc đang tăng
+  > f''<0 | cái ô, độ dốc đang giảm
+  + x=1[-2..2/0.1]
+  = f''([[x]])=6\cdot[[x]]=[[6*x]] | với $f=x^3-3x$; đổi dấu tại 0
+  # -2.4..2.4 -4..4 [x|y]: curve x**3-3*x, -2.4, 0 @3; curve x**3-3*x, 0, 2.4 @1; dot x,x**3-3*x @2
 - **Kiểm tra bậc hai**: $f'(c)=0,\ f''(c)>0$ là cực tiểu; $f''(c)<0$ là cực đại.
+  ~ Đứng ở chỗ phẳng. Nếu xung quanh là cái bát thì bạn ở đáy. Nếu là cái ô thì bạn ở đỉnh.
+  > f'(c)=0 | đang đứng chỗ phẳng
+  > f''(c)>0 | xung quanh cong lên, ta ở đáy
+  > f''(c)<0 | xung quanh cong xuống, ta ở đỉnh
+  + a=1[-2..2/0.5]
+  = f''=2\cdot[[a]]=[[2*a]] | với $f=[[a]]x^2$ tại 0
+  # -2..2 -5..5 [x|y]: curve a*x*x; dot 0,0 @1
 - **Tiệm cận ngang**: $\lim\limits_{x\to\pm\infty}f(x)=L$.
+  ~ Ly trà nóng để lâu sẽ nguội về nhiệt độ phòng, càng lâu càng sát nhưng không vượt qua.
+  > x\to\pm\infty | đi mãi về một phía
+  > L | mức mà đồ thị áp sát
+  + x=5[0..20]
+  = f([[x]])=[[25+60*exp(-0.3*x)]] | nhiệt độ ly trà, phòng $25^\circ$C
+  # 0..20 0..90 [phút|°C]: curve 25+60*exp(-0.3*x); dash 0,25,20,25 @1; dot x,25+60*exp(-0.3*x) @2
 - **Tiệm cận đứng**: $\lim\limits_{x\to a}|f(x)|=\infty$.
+  ~ Chia tiền cho số người gần bằng 0 thì mỗi người nhận con số khổng lồ. Đồ thị dựng đứng sát vạch.
+  > x\to a | tiến sát vạch
+  > \infty | vọt lên hoặc tụt xuống mãi
+  + h=0.5[0.1..1/0.1]
+  = \frac1{[[h]]^2}=[[1/(h*h)]] | với $f=\frac1{(x-2)^2}$, cách vạch $[[h]]$
+  # 0..4 0..20 [x|y]: curve 1/(x-2)**2; dash 2,0,2,20 @1; dot 2+h,1/(h*h) @2
 # Ví dụ
 **Đề.** Khảo sát $f(x)=x^3-6x^2+9x$.
 

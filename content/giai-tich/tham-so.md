@@ -21,9 +21,35 @@ Tốc độ $\sqrt{x'^2+y'^2}$. Độ dài là tích phân của tốc độ. Di
 Điểm sơn trên vành bánh xe lăn: $x=r(t-\sin t)$, $y=r(1-\cos t)$. Một nhịp dài đúng $8r$, diện tích $3\pi r^2$, gấp ba diện tích bánh xe.
 # Công thức
 - **Độ dốc**: $\dfrac{dy}{dx}=\dfrac{y'(t)}{x'(t)}$; **bậc hai**: $\dfrac{d^2y}{dx^2}=\dfrac{\frac d{dt}(dy/dx)}{x'(t)}$.
+  ~ Kiến bò trên giấy: mỗi giây sang ngang bao nhiêu, lên cao bao nhiêu. Chia hai tốc độ thì ra độ dốc đường nó bò.
+  > y'(t) | mỗi giây lên bao nhiêu
+  > x'(t) | mỗi giây sang ngang bao nhiêu
+  > \frac d{dt}(dy/dx) | độ dốc đổi nhanh cỡ nào theo thời gian
+  + t=0.8[0.1..3/0.1]
+  = \frac{dy}{dx}=\frac{2\cos[[t]]}{-3\sin[[t]]}=[[0-2*cos(t)/(3*sin(t))]] | với $x=3\cos t$, $y=2\sin t$
+  # -4.4..4.4 -3.1..3.1 [x|y]: param 3*cos(t), 2*sin(t), 0, 6.283; vec 3*cos(t),2*sin(t),3*cos(t)-3*sin(t),2*sin(t) @2; vec 3*cos(t)-3*sin(t),2*sin(t),3*cos(t)-3*sin(t),2*sin(t)+2*cos(t) @1; line 3*cos(t),2*sin(t),3*cos(t)-3*sin(t),2*sin(t)+2*cos(t) @3
 - **Độ dài**: $L=\displaystyle\int_{t_1}^{t_2}\sqrt{x'^2+y'^2}\,dt$.
+  ~ Đồng hồ công tơ mét của con kiến: cộng dồn tốc độ. Tốc độ lấy từ hai hướng bằng Pythagoras.
+  > x'^2 | tốc độ ngang, bình phương
+  > y'^2 | tốc độ dọc, bình phương
+  > dt | một khoảnh khắc
+  + r=2[1..3/0.5] t=3[0..6.2/0.2]
+  = \sqrt{[[r]]^2}\cdot[[t]]=[[r*t]] | trên đường tròn bán kính $[[r]]$, tốc độ luôn là $[[r]]$
+  # -4.4..4.4 -3.2..3.2 bare: circle 0,0,r; dot r*cos(t),r*sin(t) @1
 - **Diện tích**: $A=\displaystyle\int y\,x'\,dt$.
+  ~ Quét chổi dọc theo đường: mỗi bước quét một dải cao $y$, rộng bằng bước ngang.
+  > y | chiều cao dải
+  > x'\,dt | bề rộng dải
+  + r=1[0.5..1.5/0.5]
+  = A=3\pi\cdot[[r]]^2=[[3*pi*r*r]] | dưới một nhịp của điểm trên vành bánh xe bán kính $[[r]]$
+  # -0.5..9.9 -0.5..3.6 bare: param r*(t-sin(t)), r*(1-cos(t)), 0, 6.283 @1; circle pi*r,r,r; line 0,0,9.6,0
 - **Mặt tròn xoay quanh trục hoành**: $S=2\pi\displaystyle\int y\sqrt{x'^2+y'^2}\,dt$.
+  ~ Xoay con đường của kiến quanh trục nằm ngang, dán giấy lên. Mỗi vòng giấy bán kính $y$.
+  > 2\pi | cùng $y$ thành chu vi
+  > \sqrt{x'^2+y'^2}\,dt | bề rộng vòng giấy
+  + r=1[1..3/0.5]
+  = S=4\pi\cdot[[r]]^2=[[4*pi*r*r]] | xoay nửa đường tròn thì ra mặt cầu
+  # -4.4..4.4 -3.2..3.2 bare: param r*cos(t), r*sin(t), 0, pi; param r*cos(t), 0-r*sin(t), 0, pi; param 0.5*r+0.2*r*cos(t), 0.866*r*sin(t), 0, 6.283 @1
 # Ví dụ
 **Đề.** $x=t^2$, $y=t^3-3t$. Tìm tiếp tuyến ngang và độ dốc tại $t=2$.
 

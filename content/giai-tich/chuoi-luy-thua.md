@@ -23,9 +23,35 @@ Từ nó suy ra rất nhiều chuỗi khác:
 Một hàm chỉ có **một** chuỗi lũy thừa tại mỗi tâm. Tìm bằng cách nào cũng ra cùng kết quả, nên hãy chọn cách nhanh nhất.
 # Công thức
 - **Bán kính**: $R=\lim\left|\dfrac{c_n}{c_{n+1}}\right|$.
+  ~ Sóng điện thoại chỉ phủ trong một bán kính quanh trạm. Chuỗi cũng vậy: đứng gần tâm thì dùng được, ra ngoài thì mất sóng.
+  > R | phủ xa bao nhiêu
+  > \dfrac{c_n}{c_{n+1}} | hệ số trước chia hệ số sau
+  + a=2[1..5]
+  = R=\frac{[[a]]^n}{[[a]]^{n+1}}=[[1/a]] | với $\sum[[a]]^nx^n$
+  # -1.3..1.3 -0.6..0.6 bare: line -1.3,0,1.3,0; line -1/a,0,1/a,0 @1; dot 0,0 @2; dash 1/a,-0.4,1/a,0.4 @1; dash -1/a,-0.4,-1/a,0.4 @1
 - $\dfrac1{1-x}=\sum x^n$; $\dfrac1{(1-x)^2}=\sum_{n\ge1}nx^{n-1}$.
+  ~ Đây chính là chuỗi ăn bánh, viết ngược lại. Lấy đạo hàm từng số hạng thì được dòng thứ hai.
+  > \dfrac1{1-x} | công thức gọn
+  > \sum x^n | cộng mãi $1+x+x^2+\dots$
+  > nx^{n-1} | đạo hàm từng số hạng
+  + x=0.5[-0.9..0.9/0.1] N=4[1..20]
+  = 1+x+\dots+x^{[[N]]}=[[(1-x**(N+1))/(1-x)]] | cộng tới bậc $[[N]]$
+  = \frac1{1-([[x]])}=[[1/(1-x)]] | số đúng
+  # -1..1 -0.5..6 [x|]: curve 1/(1-x) @2; curve (1-x**(N+1))/(1-x) @1; dot x,1/(1-x) @3
 - $\ln(1+x)=\sum_{n\ge1}\dfrac{(-1)^{n+1}x^n}n$, $-1<x\le1$.
+  ~ Máy tính bấm $\ln$ thế nào khi nó chỉ biết cộng và nhân? Nó dùng tổng kiểu này.
+  > (-1)^{n+1} | cộng rồi trừ xen kẽ
+  > \dfrac{(-1)^{n+1}x^n}n | số hạng thứ $n$
+  + x=0.5[-0.9..1/0.1] N=4[1..20]
+  = \text{tổng}=[[range(1,N).reduce((s,k)=>s+(k%2?1:-1)*x**k/k,0)]] | $[[N]]$ số hạng
+  = \ln([[1+x]])=[[ln(1+x)]] | số đúng
+  # -0.95..2 -3..2 [x|]: curve ln(1+x) @2; curve range(1,N).reduce((s,k)=>s+(k%2?1:-1)*x**k/k,0) @1; dot x,ln(1+x) @3
 - $\arctan x=\sum_{n\ge0}\dfrac{(-1)^nx^{2n+1}}{2n+1}$, $|x|\le1$.
+  ~ Thay $x=1$ thì ra $\frac\pi4=1-\frac13+\frac15-\dots$. Số $\pi$ của hình tròn hiện ra từ các số lẻ.
+  > (-1)^n | xen kẽ cộng và trừ
+  > 2n+1 | chỉ dùng số lẻ
+  + N=10[1..200]
+  = 4\left(1-\tfrac13+\tfrac15-\dots\right)=[[4*range(0,N-1).reduce((s,k)=>s+(k%2?-1:1)/(2*k+1),0)]] | $[[N]]$ số hạng, tiến tới $\pi$
 # Ví dụ
 **Đề.** Tìm khoảng hội tụ của $\displaystyle\sum\frac{(x-2)^n}{n\,3^n}$.
 

@@ -18,8 +18,28 @@ Không cần biết hai đường nằm trên hay dưới trục hoành. Khoản
 Đôi khi đường biên trái phải đơn giản hơn trên dưới. Khi đó tính theo $y$: $A=\displaystyle\int_c^d[\text{phải}-\text{trái}]\,dy$. Chọn hướng nào khỏi phải tách miền.
 # Công thức
 - **Theo $x$**: $A=\displaystyle\int_a^b[f(x)-g(x)]\,dx$ với $f\ge g$.
+  ~ Tính đất giữa hai con đường: cắt thành dải dọc, mỗi dải cao bằng đường trên trừ đường dưới.
+  > f(x)-g(x) | chiều cao một dải
+  > dx | bề ngang một dải
+  > \int_a^b | cộng mọi dải từ trái sang phải
+  + x=1[0.1..1.9/0.1]
+  = 2\cdot[[x]]-[[x]]^2=[[2*x-x*x]] | chiều cao dải tại $x=[[x]]$
+  = A=\int_0^2(2x-x^2)dx=\frac43 | cả miếng đất
+  # -0.4..2.4 -0.4..4.4 [x|y]: area 2*x, 0, 2, x*x @2; curve 2*x; curve x*x; line x,x*x,x,2*x @1
 - **Đường đổi chỗ**: $A=\displaystyle\int_a^b|f(x)-g(x)|\,dx$.
+  ~ Hai đường vặn nhau như thừng thì chỗ này đường kia ở trên, chỗ khác ngược lại. Dấu trị tuyệt đối giữ cho dải nào cũng dương.
+  > |f(x)-g(x)| | khoảng cách, không cần biết ai ở trên
+  + b=4[0.5..6/0.1]
+  = \int_0^{[[b]]}|\sin x-\cos x|dx=[[I((x)=>abs(sin(x)-cos(x)),0,b)]] | cộng tất cả phần dương
+  # 0..6.3 -1.4..1.4 [x|]: area sin(x), 0, b, cos(x) @1; curve sin(x) @2; curve cos(x) @3
 - **Theo $y$**: $A=\displaystyle\int_c^d[u(y)-v(y)]\,dy$ với $u$ ở bên phải.
+  ~ Có miếng đất cắt dọc thì rối, cắt ngang lại gọn. Khi đó dải nằm ngang, dài bằng bên phải trừ bên trái.
+  > u(y)-v(y) | chiều dài dải ngang
+  > dy | bề dày một dải
+  + y=1[-0.9..1.9/0.1]
+  = ([[y]]+2)-[[y]]^2=[[y+2-y*y]] | dải ngang giữa $x=y^2$ và $x=y+2$
+  = A=\int_{-1}^2(y+2-y^2)dy=4.5 | cả miếng
+  # -0.5..4.6 -1.6..2.6 [x|y]: param t*t, t, -1.5, 2.1 @3; param t+2, t, -1.5, 2.1 @2; line y*y,y,y+2,y @1
 # Ví dụ
 **Đề.** Tính diện tích giữa $y^2=x$ và $y=x-2$.
 

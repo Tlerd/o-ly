@@ -22,9 +22,37 @@ Muối ra $=\dfrac{S}{\text{thể tích}}\times\text{tốc độ ra}$. Thể tí
 $mv'=mg-kv$. Tốc độ tăng dần tới **vận tốc giới hạn** $\dfrac{mg}k$, nơi lực cản cân bằng trọng lực.
 # Công thức
 - **Tách biến**: $\displaystyle\int\frac{dy}{g(y)}=\int f(x)\,dx+C$.
+  ~ Dọn phòng: đồ của $y$ sang một bên, đồ của $x$ sang bên kia. Xong rồi thì cộng dồn từng bên.
+  > \frac{dy}{g(y)} | mọi thứ có $y$
+  > f(x)\,dx | mọi thứ có $x$
+  > C | gộp hằng số về một bên
+  + C=1[-3..3]
+  = y'=xy\Rightarrow\frac{dy}y=x\,dx\Rightarrow\ln|y|=\frac{x^2}2+c | dọn rồi cộng dồn
+  = y=[[C]]e^{x^2/2} | một đường trong cả họ
+  # -2.2..2.2 -9..9 [x|y]: curve C*exp(x*x/2) @1; curve exp(x*x/2); curve 0-exp(x*x/2)
 - **Dạng tiến về cân bằng**: $y'=k(L-y)\Rightarrow y=L-(L-y_0)e^{-kt}$.
+  ~ Tủ lạnh, ly trà, cục pin sạc: càng gần đích càng đi chậm. Phần còn thiếu co lại theo $e^{-kt}$.
+  > L | đích đến
+  > L-y_0 | lúc đầu còn thiếu bao nhiêu
+  > e^{-kt} | phần thiếu còn lại
+  + k=0.5[0.1..2/0.1] t=2[0..10/0.5]
+  = 100-(100-20)e^{-[[k*t]]}=[[100-80*exp(-k*t)]] | pin $20\%$, sau $[[t]]$ giờ sạc
+  # 0..10 0..110 [giờ|%]: curve 100-80*exp(-k*x); dash 0,100,10,100 @1; line t,100-80*exp(-k*t),t,100 @2; dot t,100-80*exp(-k*t) @3
 - **Pha trộn, thể tích $V$, dòng $r$, nồng độ vào $c$**: $S=cV+(S_0-cV)e^{-rt/V}$.
+  ~ Pha nước chanh: rót nước ngọt vào bình, vòi bên dưới chảy ra. Lâu dần cả bình ngọt y như nước rót vào.
+  > cV | lượng đường khi đã đều như nước vào
+  > S_0-cV | lúc đầu lệch bao nhiêu
+  > e^{-rt/V} | phần nước cũ còn lại
+  + t=20[0..100/5]
+  = S=20-20e^{-[[t/20]]}=[[20-20*exp(-t/20)]] | gam; bình 100 lít nước lã, vào 5 lít mỗi phút, 0.2 g mỗi lít
+  # 0..100 0..23 [phút|gam]: curve 20-20*exp(-x/20); dash 0,20,100,20 @1; dot t,20-20*exp(-t/20) @2
 - **Vận tốc giới hạn**: $v_\infty=\dfrac{mg}k$.
+  ~ Nhảy dù: rơi càng nhanh, gió cản càng mạnh. Tới lúc gió cản bằng trọng lượng thì tốc độ đứng yên.
+  > mg | trọng lượng kéo xuống
+  > k | sức cản của gió
+  + m=70[40..100/5] k=14[10..140/2]
+  = v_\infty=\frac{[[m]]\cdot9.8}{[[k]]}=[[m*9.8/k]] | m/s; mở dù thì $k$ lớn, rơi chậm
+  # 0..30 0..70 [giây|m/s]: curve m*9.8/k*(1-exp(-k*x/m)); dash 0,m*9.8/k,30,m*9.8/k @1
 # Ví dụ
 **Đề.** Bể 100 lít nước ngọt. Nước muối 0.3 kg/lít chảy vào 5 lít/phút, hỗn hợp chảy ra 5 lít/phút. Sau 20 phút có bao nhiêu muối?
 

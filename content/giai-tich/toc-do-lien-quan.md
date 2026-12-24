@@ -22,9 +22,38 @@ Thay $x=3$ ngay từ đầu nghĩa là bảo $x$ đứng yên ở 3. Đạo hàm
 - Thể tích: bong bóng, bể nước.
 # Công thức
 - **Pythagore**: $x^2+y^2=L^2\Rightarrow x\dfrac{dx}{dt}+y\dfrac{dy}{dt}=L\dfrac{dL}{dt}$.
+  ~ Thang trượt khỏi tường. Chân thang chạy ra bao nhanh thì đầu thang tụt xuống bấy nhiêu? Pythagoras buộc hai tốc độ vào nhau.
+  > x\dfrac{dx}{dt} | chân thang chạy ra
+  > y\dfrac{dy}{dt} | đầu thang tụt xuống
+  > L\dfrac{dL}{dt} | thang không dài thêm thì bằng 0
+  + x=3[1..4.8/0.1]
+  = y=\sqrt{25-[[x]]^2}=[[sqrt(25-x*x)]] | thang dài 5 m
+  = \frac{dy}{dt}=-\frac{[[x]]}{[[sqrt(25-x*x)]]}=[[-x/sqrt(25-x*x)]] | m/s khi chân chạy ra 1 m/s; gần đất thì tụt rất nhanh
+  # -1..8 0..5.6 bare: line 0,0,0,5.6; line 0,0,7,0; line x,0,0,sqrt(25-x*x) @1; vec x,0.15,x+1,0.15 @2; vec -0.2,sqrt(25-x*x),-0.2,sqrt(25-x*x)-Math.min(2,x/sqrt(25-x*x)) @3
 - **Cầu**: $V=\frac43\pi r^3\Rightarrow\dfrac{dV}{dt}=4\pi r^2\dfrac{dr}{dt}$.
+  ~ Bóng bay to rồi thì thổi mãi mới to thêm chút xíu. Hơi mới phải trải đều lên cả mặt bóng.
+  > 4\pi r^2 | diện tích mặt bóng
+  > \dfrac{dr}{dt} | mỗi giây dày thêm bao nhiêu
+  > \dfrac{dV}{dt} | mỗi giây thổi vào bao nhiêu
+  + r=5[1..12]
+  = \frac{dr}{dt}=\frac{100}{4\pi\cdot[[r*r]]}=[[100/(4*pi*r*r)]] | cm/s khi thổi 100 cm³ mỗi giây
+  # 0..12 0..9 [r|dr/dt]: curve 100/(4*pi*x*x), 0.8, 12; dot r,100/(4*pi*r*r) @1
 - **Nón**: $V=\frac13\pi r^2h$. Dùng tam giác đồng dạng để bỏ bớt $r$ trước khi lấy đạo hàm.
+  ~ Rót nước vào ly hình nón. Mực nước cao bao nhiêu thì mặt nước rộng theo đúng tỉ lệ. Biết tỉ lệ đó thì chỉ còn một ẩn.
+  > \frac13 | nón bằng một phần ba hình trụ
+  > \pi r^2 | diện tích mặt nước
+  > h | mực nước
+  + h=4[1..8]
+  = r=\frac{[[h]]}2=[[h/2]] | ly cao 8, miệng bán kính 4
+  = V=\frac13\pi\cdot[[h*h/4]]\cdot[[h]]=[[pi*h**3/12]] | chỉ còn theo $h$
+  # -7..7 -0.5..9 bare: line 0,0,4,8; line 0,0,-4,8; line -4,8,4,8; poly 0,0,h/2,h,-h/2,h @2
 - **Diện tích tròn**: $\dfrac{dA}{dt}=2\pi r\dfrac{dr}{dt}$.
+  ~ Ném đá xuống hồ, vòng sóng lan ra. Diện tích thêm là một vành mỏng, dài bằng chu vi.
+  > 2\pi r | chu vi, chiều dài của vành
+  > \dfrac{dr}{dt} | vành dày thêm mỗi giây
+  + r=3[1..5/0.5]
+  = 2\pi\cdot[[r]]\cdot0.5=[[pi*r]] | m²/s khi sóng lan 0.5 m/s
+  # -8..8 -5.7..5.7 bare: circle 0,0,r; circle 0,0,r+0.5 @1; line 0,0,r,0 @2
 # Ví dụ
 **Đề.** Phễu nón cao 12 cm, miệng rộng bán kính 6 cm. Nước chảy vào 8 cm³/s. Khi nước sâu 4 cm, mực nước dâng nhanh cỡ nào?
 

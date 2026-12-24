@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource/andika/400.css';
 import '@fontsource/andika/700.css';
@@ -9,6 +9,7 @@ import './style.css';
 import { api, type Course, type Dashboard, type Lesson, type LessonRef, type Question, type Test } from './api';
 import { Answer, Practice, Result } from './Quiz';
 import { A, Body, go, Status, Text, useApi, usePath, useTitle } from './ui';
+import { FormulaList, FormulaPopup } from './formulas';
 
 const lessonsOf = (c: Course) => c.chapters.flatMap((h) => h.lessons);
 const score = (x: number | null) => (x == null ? null : String(x).replace('.', ','));
@@ -57,7 +58,7 @@ function TestMaker({ scope, label, count }: { scope: string; label: string; coun
 const slug = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase().replace(/\W+/g, '-');
 function LessonPage({ id, course, refresh }: { id: string; course?: Course; refresh: () => void }) {
   const { data: l, error, reload } = useApi<Lesson>(`/lessons/${id}`), { data: qs, error: qe, reload: again } = useApi<Question[]>(`/lessons/${id}/practice`);
-  const [read, setRead] = useState(false);
+  const [read, setRead] = useState(false), page = useRef<HTMLElement>(null);
   useTitle(l?.title);
   useEffect(() => setRead(!!l?.progress?.readAt), [l]);
   if (!l) return <div className="page"><Status error={error} retry={reload} /></div>;
@@ -68,9 +69,10 @@ function LessonPage({ id, course, refresh }: { id: string; course?: Course; refr
       {chapter && <details><summary>Chương {l.chapter}. {chapter.title}</summary><ul>{chapter.lessons.map((x) => <li key={x.id}>{x.id === l.id ? <b>{x.title}</b> : x.ready ? <A href={`/bai/${x.id}`}>{x.title}</A> : <span className="soon">{x.title}</span>}</li>)}</ul></details>}
       <ul className="here">{[...l.parts.map((p) => p.title), 'Bài tập'].map((t) => <li key={t}><a href={'#' + slug(t)}>{t}</a></li>)}</ul>
     </nav>
-    <article>
+    <article ref={page}>
       <h1>{l.title}</h1><p className="source">Khoảng {l.minutes} phút. Ứng với mục {l.sections}.</p>
-      {l.parts.map((p) => <section key={p.title} id={slug(p.title)} className={'part ' + slug(p.title)}><h2>{p.title}</h2><Body>{p.body}</Body></section>)}
+      {l.parts.map((p) => <section key={p.title} id={slug(p.title)} className={'part ' + slug(p.title)}><h2>{p.title}</h2>{p.title === 'Công thức' ? <><p className="tip">Bấm vào một công thức để xem giải thích.</p><FormulaList>{p.body}</FormulaList></> : <Body>{p.body}</Body>}</section>)}
+      <FormulaPopup key={l.id} source={l.parts.find((p) => p.title === 'Công thức')?.body ?? ''} root={page} />
       <div className="row"><button className="main" disabled={read} onClick={async () => { await api(`/lessons/${id}/read`, {}); setRead(true); refresh(); }}>{read ? 'Đã đọc xong bài' : 'Đánh dấu đã đọc'}</button></div>
       <section className="paper" id="bai-tap"><h2>Bài tập</h2><p>Nhập số, phân số hoặc biểu thức: 3/4, 0.75, 2pi, sqrt(2), e^2, ln(3). Số lẻ được lệch tối đa 1%.</p>
         {qs ? qs.map((q) => <Practice key={q.id + q.seed} first={q} />) : <Status error={qe} retry={again} />}

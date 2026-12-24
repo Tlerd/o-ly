@@ -27,11 +27,51 @@ Mọi sóng sin có dạng $y=A\sin\big(B(x-C)\big)+D$.
 Sin lặp lại, nên phương trình $\sin x=\frac12$ có vô số nghiệm. Tìm nghiệm trong một vòng trước: $x=\frac{\pi}{6}$ và $x=\frac{5\pi}{6}$. Rồi cộng thêm $2k\pi$.
 # Công thức
 - **Đổi đơn vị**: $180^\circ=\pi$ rad.
+  ~ Quay nửa vòng tại chỗ là $180^\circ$. Đi dọc nửa vòng tròn bán kính 1 thì chân đi được đúng $\pi$.
+  > 180^\circ | nửa vòng, đo bằng độ
+  > \pi | nửa vòng, đo bằng quãng đi trên vòng tròn bán kính 1
+  + d=60[0..360/15]
+  = [[d]]^\circ=[[d]]\cdot\frac{\pi}{180}=[[d*pi/180]] | rad
+  # -1.6..1.6 -1.15..1.15 bare: circle 0,0,1; param cos(t), sin(t), 0, d*pi/180 @2; line 0,0,1,0; line 0,0,cos(d*pi/180),sin(d*pi/180) @1
 - **Độ dài cung**: $s=r\theta$ ($\theta$ tính bằng radian).
+  ~ Bánh xe bán kính 30 cm quay 2 rad thì xe đi 60 cm. Radian sinh ra để phép nhân gọn như vậy.
+  > r | bán kính
+  > \theta | góc quay, bằng radian
+  > s | quãng đi trên vành
+  + r=2[1..3/0.5] th=1.5[0..6/0.5]
+  = s=[[r]]\cdot[[th]]=[[r*th]] | độ dài đoạn tô màu
+  # -4.4..4.4 -3.2..3.2 bare: circle 0,0,r; param r*cos(t), r*sin(t), 0, th @3; line 0,0,r,0 @1; line 0,0,r*cos(th),r*sin(th) @1
 - **Pythagoras**: $\sin^2\theta+\cos^2\theta=1$; chia cho $\cos^2\theta$ được $\tan^2\theta+1=\sec^2\theta$.
+  ~ Thang dài 1 mét dựa tường. Bóng dưới đất dài $\cos\theta$, độ cao trên tường là $\sin\theta$. Pythagoras nối hai số đó.
+  > \sin^2\theta | bình phương độ cao
+  > \cos^2\theta | bình phương bóng dưới đất
+  > 1 | bình phương chiều dài thang
+  + d=40[0..90/5]
+  = [[sin(d*pi/180)**2]]+[[cos(d*pi/180)**2]]=[[1]] | đổi góc nào cũng ra 1
+  # -0.3..1.4 -0.1..1.1 bare: line 0,0,cos(d*pi/180),sin(d*pi/180); line 0,0,cos(d*pi/180),0 @2; line cos(d*pi/180),0,cos(d*pi/180),sin(d*pi/180) @1
 - **Góc cộng**: $\sin(a+b)=\sin a\cos b+\cos a\sin b$; $\cos(a+b)=\cos a\cos b-\sin a\sin b$.
+  ~ Xoay một góc $a$ rồi xoay tiếp góc $b$ thì bằng xoay một lần $a+b$. Công thức này tính tọa độ sau hai lần xoay.
+  > \sin a\cos b | phần cao có từ lần xoay đầu
+  > \cos a\sin b | phần cao thêm vào do lần xoay sau
+  > \sin a\sin b | phần ngang bị mất đi
+  + a=30[0..90/15] b=45[0..90/15]
+  = \sin([[a]]^\circ+[[b]]^\circ)=[[sin((a+b)*pi/180)]] | tính thẳng
+  = [[sin(a*pi/180)*cos(b*pi/180)]]+[[cos(a*pi/180)*sin(b*pi/180)]]=[[sin((a+b)*pi/180)]] | tính theo công thức
+  # -1.6..1.6 -1.15..1.15 bare: circle 0,0,1; line 0,0,1,0; line 0,0,cos(a*pi/180),sin(a*pi/180) @1; line 0,0,cos((a+b)*pi/180),sin((a+b)*pi/180) @2
 - **Góc đôi**: $\sin2a=2\sin a\cos a$; $\cos2a=1-2\sin^2a$.
+  ~ Ném bóng xa nhất ở góc 45 độ. Lý do là quãng bay theo $\sin2a$, số này lớn nhất khi $2a=90^\circ$.
+  > 2\sin a\cos a | góc cộng với $b=a$
+  > 1-2\sin^2a | góc cộng, rồi đổi cos theo sin
+  + a=30[0..90/5]
+  = 2\cdot[[sin(a*pi/180)]]\cdot[[cos(a*pi/180)]]=[[sin(2*a*pi/180)]] | $=\sin[[2*a]]^\circ$
+  # 0..90 0..1.2 [góc|sin 2a]: curve sin(2*x*pi/180); dot a,sin(2*a*pi/180) @1
 - **Chu kỳ** của $\sin(Bx)$: $\dfrac{2\pi}{|B|}$.
+  ~ Đu quay chạy nhanh gấp đôi thì mỗi vòng chỉ mất nửa thời gian. $B$ là tốc độ quay.
+  > 2\pi | một vòng của $\sin x$
+  > |B| | nhanh gấp mấy lần
+  + B=2[1..5]
+  = \frac{2\pi}{[[B]]}=[[2*pi/B]] | độ dài một nhịp
+  # 0..6.5 -1.4..1.4 [x|]: curve sin(x) @2; curve sin(B*x) @1; line 0,-1.2,2*pi/B,-1.2 @3
 # Ví dụ
 **Đề.** Một vòng đu quay cao nhất 62 m, thấp nhất 2 m, quay một vòng hết 10 phút. Bạn lên ở điểm thấp nhất. Sau 3 phút bạn ở độ cao nào?
 

@@ -22,8 +22,28 @@ $$y_{n+1}=y_n+h\,f(x_n,y_n)$$
 Bước nhỏ thì chính xác hơn và tốn công hơn. Giảm $h$ một nửa thì sai số giảm khoảng một nửa.
 # Công thức
 - **Euler**: $x_{n+1}=x_n+h$, $y_{n+1}=y_n+hf(x_n,y_n)$.
+  ~ Đi trong sương mù với la bàn. Nhìn mũi tên ở chỗ đang đứng, bước một bước theo nó, rồi nhìn lại.
+  > h | độ dài bước
+  > f(x_n,y_n) | mũi tên chỉ dốc bao nhiêu ở đây
+  > hf(x_n,y_n) | lên cao thêm bao nhiêu trong bước này
+  + n=4[1..40]
+  = y(2)\approx(1+[[2/n]])^{[[n]]}=[[(1+2/n)**n]] | $y'=y$, $y(0)=1$, đi $[[n]]$ bước; số đúng $e^2\approx7.389$
+  # -0.2..2.3 -0.4..8 [x|y]: curve exp(x) @2; param t*2, (1+2/n)**floor(t*n)*(1+(t*n%1)*2/n), 0, 0.9999 @1
 - **Cân bằng**: $f(y^*)=0$; bền nếu $f'(y^*)<0$, không bền nếu $f'(y^*)>0$.
+  ~ Viên bi ở đáy bát: đẩy nhẹ thì nó lăn về. Viên bi trên đỉnh đồi: đẩy nhẹ là đi luôn.
+  > f(y^*)=0 | chỗ viên bi đứng yên
+  > f'(y^*)<0 | đáy bát, tự lăn về
+  > f'(y^*)>0 | đỉnh đồi, lăn đi mất
+  + y=0.5[-0.4..1.5/0.1]
+  = y'=[[y]](1-[[y]])=[[y*(1-y)]] | dương thì $y$ tăng, âm thì giảm; 1 bền, 0 không bền
+  # -0.5..1.6 -0.8..0.5 [y|y']: curve x*(1-x); dot 1,0 @2; dot 0,0 @3; vec y,y*(1-y),y+y*(1-y),y*(1-y) @1
 - **Kiểm tra nghiệm**: thay $y$ và $y'$ vào, hai vế phải bằng nhau với mọi $x$.
+  ~ Chìa khóa có đúng ổ không? Tra vào vặn thử. Nghiệm cũng vậy, thay vào là biết.
+  > y | nghiệm đang thử
+  > y' | tốc độ của nó
+  + C=2[-3..3] x=1[0..2/0.5]
+  = y'=2\cdot[[C]]e^{[[2*x]]}=[[2*C*exp(2*x)]] | vế trái, thử $y=[[C]]e^{2x}$ cho $y'=2y$
+  = 2y=2\cdot[[C*exp(2*x)]]=[[2*C*exp(2*x)]] | vế phải
 # Ví dụ
 **Đề.** $y'=x+y$, $y(0)=1$. Dùng Euler với $h=0.5$ để tính $y(1)$.
 

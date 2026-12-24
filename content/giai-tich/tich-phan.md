@@ -21,9 +21,40 @@ Nhiều tích phân tính được mà không cần kỹ thuật gì: hình ch�
 San phẳng đống đất có mặt cong thành mặt ngang. Độ cao của mặt ngang là $\dfrac1{b-a}\displaystyle\int_a^bf$.
 # Công thức
 - **Định nghĩa**: $\displaystyle\int_a^bf\,dx=\lim_{n\to\infty}\sum_{i=1}^nf(x_i^*)\Delta x$.
+  ~ Tính diện tích cái hồ cong: lợp bằng nhiều ván hẹp rồi cộng lại. Ván càng hẹp, chỗ hở càng ít.
+  > f(x_i^*) | chiều cao một tấm ván
+  > \Delta x | bề ngang một tấm ván
+  > \sum_{i=1}^n | cộng tất cả ván
+  > \lim_{n\to\infty} | ván hẹp dần, hết chỗ hở
+  + n=6[1..60]
+  = \sum=[[8/3-2/(3*n*n)]] | $[[n]]$ tấm ván dưới $y=x^2$, từ 0 tới 2
+  = \int_0^2x^2dx=\frac83\approx2.667 | con số nó tiến tới
+  # -0.3..2.4 -0.4..4.5 [x|y]: sum x*x, 0, 2, n @2; curve x*x
 - **Tổng quen thuộc**: $\sum i=\dfrac{n(n+1)}2$, $\sum i^2=\dfrac{n(n+1)(2n+1)}6$.
+  ~ Xếp ghế thành bậc thang 1, 2, 3 tới $n$. Lấy hai bậc thang giống nhau ghép lại thì ra hình chữ nhật $n\times(n+1)$. Lấy một nửa.
+  > n(n+1) | hình chữ nhật từ hai bậc thang
+  > 2 | mỗi bậc thang là một nửa
+  > 6 | với bình phương thì cần sáu khối ghép
+  + n=5[1..10]
+  = \frac{[[n]]\cdot[[n+1]]}2=[[n*(n+1)/2]] | $1+2+\dots+[[n]]$
+  = \frac{[[n]]\cdot[[n+1]]\cdot[[2*n+1]]}6=[[n*(n+1)*(2*n+1)/6]] | $1^2+\dots+[[n]]^2$
+  # 0..11 0..12 bare: bars k, 1, n, 1 @1; poly 0.5,0,0.5,n+1,n+0.5,n+1,n+0.5,0 @2
 - **Tách khoảng**: $\displaystyle\int_a^cf=\int_a^bf+\int_b^cf$; đảo cận thì đổi dấu.
+  ~ Quãng đường từ sáng tới tối bằng sáng tới trưa cộng trưa tới tối. Đi ngược lại thì tính âm.
+  > \int_a^bf | đoạn đầu
+  > \int_b^cf | đoạn sau
+  > \int_a^cf | cả quãng
+  + b=2[0.2..3.8/0.2]
+  = [[b*b/2]]+[[8-b*b/2]]=8 | với $f=x$ từ 0 tới 4, cắt ở đâu cũng được 8
+  # -0.3..4.3 -0.3..4.3 [x|y]: area x, 0, b @1; area x, b, 4 @2; curve x
 - **Trung bình**: $f_{tb}=\dfrac1{b-a}\displaystyle\int_a^bf\,dx$.
+  ~ San phẳng một đống cát thành mặt bằng, cùng bề ngang. Độ cao mặt bằng đó là giá trị trung bình.
+  > \int_a^bf\,dx | tổng lượng cát
+  > b-a | bề ngang
+  > f_{tb} | độ cao sau khi san phẳng
+  + b=3[1..3/0.5]
+  = \frac1{[[b]]}\cdot[[b**3/3]]=[[b*b/3]] | với $f=x^2$ từ 0 tới $[[b]]$
+  # -0.3..3.4 -0.5..9.5 [x|y]: area x*x, 0, b @2; line 0,b*b/3,b,b*b/3 @1; curve x*x, 0, b
 # Ví dụ
 **Đề.** Ước lượng $\displaystyle\int_0^4x^2dx$ bằng 4 cột lấy mép phải, rồi tính đúng bằng giới hạn.
 

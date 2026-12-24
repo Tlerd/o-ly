@@ -24,10 +24,43 @@ Dân số 100 nghìn, đang tăng 2 nghìn mỗi năm: nửa năm nữa khoảng
 $C(x)$ là chi phí làm $x$ sản phẩm. $C'(x)$ xấp xỉ chi phí làm thêm **một** sản phẩm nữa. Doanh thu biên $R'(x)$ và lợi nhuận biên $P'(x)=R'(x)-C'(x)$ hiểu tương tự. Lợi nhuận biên dương thì làm thêm có lời.
 # Công thức
 - **Trung bình**: $\dfrac{f(b)-f(a)}{b-a}$.
+  ~ Hà Nội đi Hải Phòng 120 km hết 2 giờ thì trung bình 60 km/h, dù có lúc dừng ăn phở.
+  > f(b)-f(a) | đi được bao xa
+  > b-a | mất bao lâu
+  + d=120[40..200/10] t=2[1..5/0.5]
+  = \frac{[[d]]}{[[t]]}=[[d/t]] | km/h
 - **Vận tốc, gia tốc**: $v=s'$, $a=v'=s''$.
+  ~ Vị trí đổi nhanh hay chậm là vận tốc. Vận tốc đổi nhanh hay chậm là gia tốc, thứ ép lưng bạn vào ghế khi xe vọt đi.
+  > s' | vị trí đổi nhanh cỡ nào
+  > v' | vận tốc đổi nhanh cỡ nào
+  + t=2[0..5/0.5]
+  = s=3t^2=[[3*t*t]] | mét
+  = v=6t=[[6*t]] | mét mỗi giây
+  = a=6 | mỗi giây nhanh thêm 6 m/s
 - **Xấp xỉ**: $f(a+h)\approx f(a)+f'(a)h$.
+  ~ Xe đang chạy 60 km/h, 6 phút nữa sẽ thêm khoảng 6 km. Đoán được ngay mà không cần biết xe sẽ làm gì tiếp.
+  > f(a) | đang ở đâu
+  > f'(a) | đang đi nhanh cỡ nào
+  > h | đi thêm bao lâu
+  + h=0.5[0..2/0.1]
+  = 1+2\cdot[[h]]=[[1+2*h]] | đoán cho $f=x^2$ từ $a=1$
+  = (1+[[h]])^2=[[(1+h)**2]] | số thật
+  # 0..3.2 -1..9.5 [x|y]: curve x*x; curve 2*x-1 @2; dot 1+h,1+2*h @2; dot 1+h,(1+h)**2 @1
 - **Biên**: $C'(x)\approx C(x+1)-C(x)$.
+  ~ Xưởng đã làm 100 cái bánh. Cái thứ 101 tốn thêm bao nhiêu? Đạo hàm của chi phí trả lời gần đúng.
+  > C'(x) | độ dốc của chi phí
+  > C(x+1)-C(x) | tiền cho đúng một cái nữa
+  + x=100[10..200/10]
+  = C'=5+0.02\cdot[[x]]=[[5+0.02*x]] | với $C=200+5x+0.01x^2$
+  = C([[x+1]])-C([[x]])=[[5+0.01*(2*x+1)]] | gần như nhau
 - **Rơi tự do**: $s(t)=s_0+v_0t-\frac12gt^2$ với $g\approx9.8$ m/s².
+  ~ Thả chìa khóa từ tầng cao. Giây đầu rơi 4.9 m, giây sau rơi nhanh hơn vì trọng lực cứ kéo thêm.
+  > s_0 | độ cao lúc thả
+  > v_0t | phần do ném
+  > \frac12gt^2 | phần do trọng lực kéo xuống
+  + v=15[0..25] t=1[0..4/0.1]
+  = 20[[+v]]\cdot[[t]]-4.9\cdot[[t]]^2=[[20+v*t-4.9*t*t]] | mét, ném từ độ cao 20 m
+  # 0..6 0..55 [giây|mét]: curve 20+v*x-4.9*x*x; dot t,20+v*t-4.9*t*t @1
 # Ví dụ
 **Đề.** Bóng ném lên từ độ cao 2 m với vận tốc 15 m/s, lấy $g=10$. Tìm độ cao lớn nhất và vận tốc lúc $t=2$.
 

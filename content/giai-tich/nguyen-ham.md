@@ -20,9 +20,35 @@ Gia tốc $-9.8$. Nguyên hàm một lần ra vận tốc: $v=-9.8t+v_0$. Lần 
 Lấy đạo hàm đáp án. Ra lại đề là đúng. Mất 5 giây.
 # Công thức
 - $\displaystyle\int x^n\,dx=\dfrac{x^{n+1}}{n+1}+C$, $n\ne-1$; $\displaystyle\int\dfrac{dx}x=\ln|x|+C$.
+  ~ Xem phim tua ngược. Đạo hàm hạ số mũ xuống và nhân ra trước, nên đi ngược thì nâng số mũ lên và chia.
+  > x^{n+1} | nâng số mũ lên 1
+  > n+1 | chia cho số mũ mới
+  > +C | không biết lúc đầu xuất phát ở đâu
+  > \ln|x| | trường hợp riêng $n=-1$, vì không chia được cho 0
+  + n=2[0..5] C=0[-2..2]
+  = \left(\frac{x^{[[n+1]]}}{[[n+1]]}\right)'=x^{[[n]]} | thử lại bằng đạo hàm
+  # -1.5..1.8 -3..4 [x|]: curve x**n @2; curve x**(n+1)/(n+1)+C @1
 - $\displaystyle\int e^x\,dx=e^x+C$; $\displaystyle\int\cos x\,dx=\sin x+C$; $\displaystyle\int\sin x\,dx=-\cos x+C$.
+  ~ Hỏi ngược: cái gì có tốc độ là $\cos x$? Bảng đạo hàm đọc từ phải sang trái.
+  > e^x | tốc độ bằng chính nó, nên ngược lại cũng thế
+  > \sin x+C | thứ có độ dốc là $\cos x$
+  > -\cos x | nhớ dấu trừ, vì $(\cos x)'=-\sin x$
+  + x=1[0..6.2/0.1]
+  = (\sin x)'=\cos[[x]]=[[cos(x)]] | độ dốc đường vàng bằng độ cao đường xanh
+  # 0..6.3 -1.6..1.6 [x|]: curve cos(x) @2; curve sin(x) @1; line x-0.7,sin(x)-0.7*cos(x),x+0.7,sin(x)+0.7*cos(x) @3
 - $\displaystyle\int\sec^2x\,dx=\tan x+C$; $\displaystyle\int\dfrac{dx}{1+x^2}=\arctan x+C$.
+  ~ Có những hình nhìn khó mà nguyên hàm lại là góc quen thuộc. Hai dạng này cứ gặp là nhận mặt.
+  > \tan x+C | thứ có độ dốc là $\sec^2x$
+  > \arctan x+C | thứ có độ dốc là $\frac1{1+x^2}$
+  + b=1[0..5/0.5]
+  = \int_0^{[[b]]}\frac{dx}{1+x^2}=\arctan[[b]]=[[atan(b)]] | diện tích phần tô
+  # -1..5 -0.2..1.2 [x|]: area 1/(1+x*x), 0, b @1; curve 1/(1+x*x)
 - **Tuyến tính**: $\displaystyle\int(af+bg)\,dx=a\int f\,dx+b\int g\,dx$.
+  ~ Tính tổng quãng đường của hai xe: tính riêng từng xe rồi cộng. Xe nào đi gấp đôi thì nhân đôi.
+  > a\int f\,dx | phần của $f$
+  > b\int g\,dx | phần của $g$
+  + a=3[-3..5] b=2[-3..5]
+  = \int([[a]]x^2[[+b]]x)dx=[[a/3]]x^3[[+b/2]]x^2+C | mỗi phần một nguyên hàm
 # Ví dụ
 **Đề.** Ném bóng thẳng lên từ độ cao 2 m với vận tốc 14 m/s. Bóng lên cao nhất bao nhiêu? (Lấy $g=9.8$.)
 

@@ -20,8 +20,27 @@ Muốn tìm khoảng cách nhỏ nhất, hãy tìm **bình phương** khoảng c
 Bài tối ưu luôn có hai thứ kéo ngược nhau. Lon cao thì tốn thân, lon bẹt thì tốn nắp. Chỗ cân bằng là nơi thêm một chút bên này đúng bằng bớt một chút bên kia. Đạo hàm bằng 0 nói đúng câu đó.
 # Công thức
 - **Mục tiêu và ràng buộc**: tối ưu $f(x,y)$ với $g(x,y)=c$. Rút $y$ từ ràng buộc.
+  ~ Có 40 m lưới, rào vườn chữ nhật sao cho rộng nhất. Chu vi đã khóa, nên biết chiều dài là biết chiều rộng.
+  > f(x,y) | thứ muốn lớn nhất, ở đây là diện tích
+  > g(x,y)=c | điều bị khóa, ở đây là 40 m lưới
+  + x=6[1..19]
+  = y=20-[[x]]=[[20-x]],\quad A=[[x]]\cdot[[20-x]]=[[x*(20-x)]] | lớn nhất khi vuông, 100 m²
+  # -1..21 -1..21 bare: poly 0,0,x,0,x,20-x,0,20-x @1; dash 0,20,20,0 @2
 - **Điều kiện**: $f'(x)=0$, hoặc $x$ ở đầu khoảng.
+  ~ Leo tới đỉnh thì đường phẳng. Nhưng nếu đường cứ lên mãi tới hàng rào thì chỗ cao nhất nằm ngay ở rào.
+  > f'(x)=0 | đỉnh hoặc đáy
+  > x | có thể nằm ngay ở đầu khoảng
+  + x=5[0..20]
+  = A'=20-2\cdot[[x]]=[[20-2*x]] | dương thì tăng $x$ còn lợi, âm thì đã quá
+  # 0..20 0..110 [x|A]: curve x*(20-x); line x-3,x*(20-x)-3*(20-2*x),x+3,x*(20-x)+3*(20-2*x) @2; dot x,x*(20-x) @1
 - **Doanh thu**: $R=\text{giá}\times\text{số lượng}$; **lợi nhuận**: $P=R-C$, lớn nhất khi $R'=C'$.
+  ~ Quán trà: giá cao thì ít khách, giá rẻ thì lãi mỏng. Làm thêm một ly còn lời thì cứ làm, tới lúc ly thêm chỉ hòa vốn thì dừng.
+  > R' | tiền thu thêm từ một ly nữa
+  > C' | tiền tốn thêm cho một ly nữa
+  + x=20[0..60/5]
+  = R'=50-[[x]]=[[50-x]],\ C'=10 | nghìn đồng cho ly tiếp theo; dừng khi bằng nhau
+  = P=50\cdot[[x]]-0.5\cdot[[x]]^2-10\cdot[[x]]=[[40*x-0.5*x*x]] | lợi nhuận, lớn nhất tại 40 ly
+  # 0..60 0..900 [ly|lãi]: curve 40*x-0.5*x*x; dot x,40*x-0.5*x*x @1
 # Ví dụ
 **Đề.** Làm lon hình trụ 355 cm³ tốn ít nhôm nhất. Tìm bán kính.
 

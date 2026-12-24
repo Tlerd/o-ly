@@ -21,10 +21,37 @@ $y=\sin^2(4x)=[\sin(4x)]^2$. Mũ 2: $2\sin(4x)$. Rồi sin: $\cos(4x)$. Rồi $4
 Hỏi "phép tính **cuối cùng** là gì?". Nếu là nhân thì bắt đầu bằng quy tắc tích. Nếu là áp một hàm lên cả cụm thì bắt đầu bằng quy tắc xích.
 # Công thức
 - **Quy tắc xích**: $[f(g(x))]'=f'(g(x))\,g'(x)$.
+  ~ Bánh răng: đĩa quay 1 vòng thì líp quay 3 vòng, líp quay 1 vòng thì xe đi 2 mét. Đĩa quay 1 vòng, xe đi $3\times2=6$ mét.
+  > f'(g(x)) | bánh răng ngoài phóng to mấy lần
+  > g'(x) | bánh răng trong phóng to mấy lần
+  + p=3[1..5] q=2[1..5]
+  = [[p]]\cdot[[q]]=[[p*q]] | hai lần phóng to nhân nhau
 - **Leibniz**: $\dfrac{dy}{dx}=\dfrac{dy}{du}\dfrac{du}{dx}$.
+  ~ Đổi 1 đô được 25 nghìn đồng, 1 bảng được 1.3 đô. Vậy 1 bảng được $25\times1.3$ nghìn đồng. Phần $du$ ở giữa chỉ là trạm trung chuyển.
+  > \dfrac{dy}{du} | $y$ đổi theo $u$
+  > \dfrac{du}{dx} | $u$ đổi theo $x$
+  + p=25[20..30] q=1.3[1..2/0.1]
+  = [[p]]\cdot[[q]]=[[p*q]] | nhân hai tỉ giá
 - **Lũy thừa của hàm**: $(u^n)'=nu^{n-1}u'$.
+  ~ Thổi bong bóng: bán kính nở theo thời gian, thể tích nở theo bán kính. Làm lũy thừa bên ngoài trước, rồi nhân tốc độ của cái bên trong.
+  > nu^{n-1} | đạo hàm lớp ngoài, giữ nguyên bên trong
+  > u' | tốc độ của bên trong
+  + x=1[-2..2/0.5]
+  = 3(2\cdot[[x]]+1)^2\cdot2=[[6*(2*x+1)**2]] | đạo hàm của $(2x+1)^3$
 - **Lượng giác**: $(\sin u)'=u'\cos u$; $(\cos u)'=-u'\sin u$; $(\tan u)'=u'\sec^2u$.
+  ~ Đĩa nhạc quay nhanh gấp 3 thì sóng lên xuống nhanh gấp 3. Số 3 đó nhảy ra ngoài làm hệ số.
+  > u' | tốc độ của góc bên trong
+  > \cos u | đạo hàm của $\sin$ như thường
+  + k=3[1..5]
+  = (\sin[[k]]x)'=[[k]]\cos[[k]]x | dốc nhất tại 0 là $[[k]]$
+  # 0..6.3 -1.5..1.5 [x|]: curve sin(k*x); line 0,0,1.4/k,1.4 @1
 - **Căn**: $(\sqrt u)'=\dfrac{u'}{2\sqrt u}$.
+  ~ Muốn biết cạnh hình vuông thì lấy căn diện tích. Hình đã to thì thêm cùng một ít đất, cạnh dài ra rất ít.
+  > u' | diện tích thêm nhanh cỡ nào
+  > 2\sqrt u | hai cạnh cùng phải nở; càng to càng chậm
+  + u=9[1..25]
+  = \frac1{2\sqrt{[[u]]}}=[[1/(2*sqrt(u))]] | cạnh dài thêm khi diện tích thêm 1
+  # 0..25 0..6 [diện tích|cạnh]: curve sqrt(x); line 0,sqrt(u)/2,25,sqrt(u)+(25-u)/(2*sqrt(u)) @1; dot u,sqrt(u) @2
 # Ví dụ
 **Đề.** Tính đạo hàm của $y=x\sqrt{x^2+9}$ tại $x=4$.
 

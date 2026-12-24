@@ -21,9 +21,35 @@ Quay quanh $x=k$: bán kính là $|x-k|$. Miền giữa hai đường: chiều c
 Hãy thử cả hai với một bài đơn giản. Đó là cách kiểm tra tốt nhất.
 # Công thức
 - **Vỏ quanh trục tung**: $V=2\pi\displaystyle\int_a^bx\,f(x)\,dx$.
+  ~ Củ hành có nhiều lớp vỏ. Bóc một lớp, rạch dọc rồi trải phẳng thì được tấm chữ nhật: dài bằng chu vi, cao bằng chiều cao lớp đó.
+  > 2\pi | cùng $x$ thành chu vi khi trải phẳng
+  > x | lớp vỏ cách trục bao xa
+  > f(x) | lớp vỏ cao bao nhiêu
+  > dx | lớp vỏ dày bao nhiêu
+  + x=1[0.2..1.8/0.2]
+  = 2\pi\cdot[[x]]\cdot[[2*x-x*x]]=[[2*pi*x*(2*x-x*x)]] | diện tích lớp vỏ khi trải, với $f=2x-x^2$
+  # -2.4..2.4 -0.4..1.6 [x|y]: area 2*x-x*x, 0, 2 @2; curve 2*x-x*x, 0, 2; curve -2*x-x*x, -2, 0; line x,0,x,2*x-x*x @1; line -x,0,-x,2*x-x*x @1
 - **Quanh $x=k$**: $V=2\pi\displaystyle\int_a^b|x-k|\,f(x)\,dx$.
+  ~ Dời trục xoay thì lớp vỏ to nhỏ theo khoảng cách tới trục mới.
+  > |x-k| | cách trục mới bao xa
+  > f(x) | vẫn là chiều cao
+  + k=-1[-2..0/0.5] x=1[0.2..1.8/0.2]
+  = 2\pi\cdot|[[x]]-([[k]])|\cdot[[2*x-x*x]]=[[2*pi*(x-k)*(2*x-x*x)]] | một lớp vỏ
+  # -2.4..2.6 -0.4..1.6 [x|y]: area 2*x-x*x, 0, 2 @2; dash k,-0.4,k,1.6 @1; line k,0.05,x,0.05 @1; line x,0,x,2*x-x*x @3
 - **Giữa hai đường**: thay $f$ bằng $f-g$.
+  ~ Lớp vỏ không đứng từ mặt đất mà nằm giữa hai đường, nên cao bằng trên trừ dưới.
+  > f-g | chiều cao lớp vỏ
+  > f | đường trên
+  + x=1[0.1..1.9/0.1]
+  = 2\cdot[[x]]-[[x]]^2=[[2*x-x*x]] | chiều cao giữa $2x$ và $x^2$
+  # -0.4..2.4 -0.4..4.4 [x|y]: area 2*x, 0, 2, x*x @2; curve 2*x; curve x*x; line x,x*x,x,2*x @1
 - **Quanh trục hoành**: $V=2\pi\displaystyle\int_c^dy\,u(y)\,dy$.
+  ~ Củ hành nằm ngang. Lớp vỏ bây giờ cách trục theo chiều cao $y$, và dài theo chiều ngang $u(y)$.
+  > y | cách trục bao xa
+  > u(y) | lớp vỏ dài bao nhiêu
+  + y=1[0.1..1.9/0.1]
+  = 2\pi\cdot[[y]]\cdot[[4-y*y]]=[[2*pi*y*(4-y*y)]] | lớp vỏ tại $y=[[y]]$, với $u=4-y^2$
+  # -0.5..4.5 -0.4..2.4 [x|y]: param 4-t*t, t, 0, 2; line 0,y,4-y*y,y @1; line 0,0,0,y @2
 # Ví dụ
 **Đề.** Quay miền dưới $y=x-x^3$, $0\le x\le1$ quanh trục tung.
 

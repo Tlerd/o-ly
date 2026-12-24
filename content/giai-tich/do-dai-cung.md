@@ -19,8 +19,28 @@ $$S=\int_a^b2\pi f(x)\sqrt{1+[f'(x)]^2}\,dx$$
 Quay $y=\dfrac1x$ từ 1 tới vô cùng: thể tích hữu hạn ($\pi$) mà diện tích mặt vô hạn. Đổ đầy sơn được, nhưng không đủ sơn để quét. Mâu thuẫn chỉ là bề ngoài: lớp sơn ngoài đời có bề dày, còn cái kèn thì hẹp dần tới 0.
 # Công thức
 - **Độ dài**: $L=\displaystyle\int_a^b\sqrt{1+(y')^2}\,dx$; theo $y$: $\displaystyle\int_c^d\sqrt{1+(x')^2}\,dy$.
+  ~ Đo con đường ngoằn ngoèo: chia thành đoạn thẳng ngắn. Mỗi đoạn là cạnh huyền của tam giác nhỏ, dùng Pythagoras.
+  > 1 | đi ngang một bước
+  > (y')^2 | bình phương phần leo lên trong bước đó
+  + n=3[1..20]
+  = L\approx[[range(1,n).reduce((s,i)=>s+Math.hypot(2/n,(2*i/n)**2-(2*(i-1)/n)**2),0)]] | $[[n]]$ đoạn thẳng trên $y=x^2$; số đúng 4.647
+  # -0.3..2.4 -0.4..4.5 [x|y]: curve x*x @2; param floor(t*n)/n*2+(t*n-floor(t*n))/n*2, (floor(t*n)/n*2)**2*(1-(t*n-floor(t*n)))+((floor(t*n)+1)/n*2)**2*(t*n-floor(t*n)), 0, 0.9999 @1
 - **Mặt quanh trục hoành**: $S=2\pi\displaystyle\int_a^by\sqrt{1+(y')^2}\,dx$.
+  ~ Dán giấy quanh cái bình: mỗi vòng giấy dài bằng chu vi, rộng bằng đoạn đường cong.
+  > 2\pi | cùng $y$ thành chu vi
+  > y | bán kính vòng giấy
+  > \sqrt{1+(y')^2}\,dx | bề rộng của dải giấy, đo theo đường cong
+  + x=2[0..4/0.5]
+  = 2\pi\cdot[[1+x/4]]\cdot[[sqrt(1+1/16)]]=[[2*pi*(1+x/4)*sqrt(17)/4]] | dải giấy tại $x=[[x]]$, thành bình $y=1+\frac x4$
+  # -0.5..4.7 -2.6..2.6 [x|]: line 0,1,4,2; line 0,-1,4,-2; param x+0.2*cos(t), (1+x/4)*sin(t), 0, 6.283 @1
 - **Mặt quanh trục tung**: $S=2\pi\displaystyle\int_a^bx\sqrt{1+(y')^2}\,dx$.
+  ~ Xoay quanh trục đứng, như cái nón lá. Vòng giấy cách trục một khoảng $x$.
+  > 2\pi | cùng $x$ thành chu vi
+  > x | bán kính vòng giấy
+  > \sqrt{1+(y')^2}\,dx | bề rộng dải giấy
+  + r=2[1..3/0.5]
+  = S=\pi\cdot[[r]]\cdot\sqrt{[[r]]^2+1.5^2}=[[pi*r*sqrt(r*r+2.25)]] | nón lá bán kính $[[r]]$, cao 1.5
+  # -3.4..3.4 -0.5..2.2 bare: line -r,0,0,1.5; line r,0,0,1.5; param r*cos(t), 0.2*sin(t), 0, 6.283; param r/2*cos(t), 0.75+0.1*sin(t), 0, 6.283 @1
 # Ví dụ
 **Đề.** Tính độ dài $y=\dfrac23x^{3/2}$ từ $x=0$ đến $x=3$.
 

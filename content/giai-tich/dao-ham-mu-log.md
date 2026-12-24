@@ -22,9 +22,37 @@ Logarit biến nhân thành cộng, và cộng thì dễ lấy đạo hàm.
 $\dfrac{y'}{y}=(\ln y)'$ cho biết $y$ tăng **bao nhiêu phần trăm** mỗi đơn vị. Kinh tế học dùng con số này nhiều hơn $y'$.
 # Công thức
 - **Mũ**: $(e^u)'=u'e^u$; $(b^u)'=u'b^u\ln b$.
+  ~ Đàn thỏ càng đông thì đẻ càng nhanh. Với $e^x$, tốc độ tăng bằng đúng số đang có.
+  > u' | tốc độ của số mũ
+  > e^u | bằng chính nó
+  > \ln b | phí phải trả khi cơ số không phải $e$
+  + x=1[-1..2/0.1]
+  = e^{[[x]]}=[[exp(x)]] | độ cao và độ dốc bằng nhau
+  # -2..3 -1..9 [x|y]: curve exp(x); dot x,exp(x) @1; line x-1,0,x+1,2*exp(x) @2
 - **Logarit**: $(\ln u)'=\dfrac{u'}u$; $(\log_b u)'=\dfrac{u'}{u\ln b}$.
+  ~ Có 10 nghìn, thêm 1 nghìn là nhiều. Có 1 triệu, thêm 1 nghìn chẳng thấm. $\ln$ đo phần thêm so với cái đang có.
+  > u' | thêm bao nhiêu
+  > u | đang có bao nhiêu
+  > u\ln b | cơ số khác $e$ thì chia thêm $\ln b$
+  + u=2[0.5..8/0.5]
+  = \frac1{[[u]]}=[[1/u]] | độ dốc của $\ln u$
+  # 0..9 -2..3 [u|]: curve ln(x), 0.05, 9; dot u,ln(u) @1; line 0,ln(u)-1,9,ln(u)+(9-u)/u @2
 - **Đạo hàm logarit**: $y'=y\,(\ln y)'$.
+  ~ Doanh thu bằng giá nhân số lượng. Giá tăng 2%, lượng tăng 3% thì doanh thu tăng khoảng 5%. Lấy $\ln$ để cộng các phần trăm.
+  > (\ln y)' | tăng bao nhiêu phần của chính nó
+  > y | nhân lại để ra số thật
+  + x=2[1..3/0.5]
+  = (\ln x^x)'=\ln[[x]]+1=[[ln(x)+1]] | với $y=x^x$
+  = y'=[[x**x]]\cdot[[ln(x)+1]]=[[x**x*(ln(x)+1)]] | nhân lại với $y$
 - **Số e**: $\lim\limits_{h\to0}\dfrac{e^h-1}h=1$.
+  ~ Trong mọi hàm mũ, chỉ $e^x$ đi qua điểm $(0;1)$ với độ dốc đúng 1. Số $e$ được chọn vì vậy.
+  > e^h-1 | lên cao bao nhiêu
+  > h | đi ngang bao nhiêu
+  > 1 | độ dốc đúng bằng 1
+  + b=2.7[1.5..4/0.1] h=0.5[0.01..1/0.01]
+  = \frac{e^{[[h]]}-1}{[[h]]}=[[(exp(h)-1)/h]] | kéo $h$ về 0
+  = \text{cơ số }[[b]]:\ \text{dốc }[[ln(b)]] | chỉ $b=e\approx2.718$ cho dốc 1
+  # -2..2 -0.5..4 [x|y]: curve b**x @1; curve 1+x @2; dot 0,1 @3
 # Ví dụ
 **Đề.** Tính đạo hàm của $y=x^2e^{-3x}$ và tìm chỗ $y'=0$ với $x>0$.
 

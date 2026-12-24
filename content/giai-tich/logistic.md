@@ -22,9 +22,39 @@ $$P(t)=\frac K{1+Ae^{-rt}},\qquad A=\frac{K-P_0}{P_0}$$
 Đánh bắt đều $H$ mỗi năm: $P'=rP(1-P/K)-H$. Nếu $H>\dfrac{rK}4$ thì không còn điểm cân bằng nào, đàn cá sụp đổ dù ban đầu đông bao nhiêu.
 # Công thức
 - **Phương trình**: $P'=rP\left(1-\dfrac PK\right)$.
+  ~ Cá trong ao: ít cá thì sinh sôi nhanh, đông quá thì hết thức ăn. Ao chỉ nuôi được $K$ con.
+  > rP | tăng tự nhiên, càng đông càng đẻ nhiều
+  > \dfrac PK | ao đã đầy bao nhiêu phần
+  > 1-\dfrac PK | chỗ trống còn lại
+  + P=200[0..1200/50]
+  = P'=0.5\cdot[[P]]\cdot(1-\frac{[[P]]}{1000})=[[0.5*P*(1-P/1000)]] | con mỗi tháng, ao nuôi 1000 con
+  # 0..1250 -160..150 [P|P']: curve 0.5*x*(1-x/1000); dot P,0.5*P*(1-P/1000) @1
 - **Nghiệm**: $P(t)=\dfrac K{1+Ae^{-rt}}$, $A=\dfrac{K-P_0}{P_0}$.
+  ~ Tin đồn lan: lúc đầu ít người kể, sau bùng lên, cuối cùng ai cũng biết rồi thì dừng. Đường cong hình chữ S.
+  > K | mức tối đa
+  > A | lúc đầu còn trống gấp mấy lần đã có
+  > e^{-rt} | phần cản trở tan dần
+  + p=50[10..900/10] t=5[0..20]
+  = A=\frac{1000-[[p]]}{[[p]]}=[[(1000-p)/p]] | bắt đầu với $[[p]]$ người
+  = P([[t]])=[[1000/(1+(1000-p)/p*exp(-0.5*t))]] | người biết tin
+  # 0..20 0..1100 [t|P]: curve 1000/(1+(1000-p)/p*exp(-0.5*x)); dash 0,1000,20,1000 @1; dot t,1000/(1+(1000-p)/p*exp(-0.5*t)) @2
 - **Điểm uốn**: $P=\dfrac K2$, tại $t=\dfrac{\ln A}r$; tốc độ lớn nhất $\dfrac{rK}4$.
+  ~ Tin đồn lan nhanh nhất khi đúng một nửa đã biết: đủ người kể và đủ người chưa nghe.
+  > \dfrac K2 | đúng nửa đường
+  > \dfrac{rK}4 | nhanh nhất cỡ này
+  > \dfrac{\ln A}r | lúc xảy ra
+  + p=50[10..400/10]
+  = t=\frac{\ln[[(1000-p)/p]]}{0.5}=[[ln((1000-p)/p)/0.5]] | $K=1000$, $r=0.5$
+  = \frac{0.5\cdot1000}4=125 | người mỗi ngày, lúc nhanh nhất
+  # 0..20 0..1100 [t|P]: curve 1000/(1+(1000-p)/p*exp(-0.5*x)); dot ln((1000-p)/p)/0.5,500 @1; dash 0,500,20,500 @1
 - **Có ngưỡng tuyệt chủng $T$**: $P'=-rP\left(1-\dfrac PK\right)\left(1-\dfrac PT\right)$.
+  ~ Đàn chim quá ít thì không tìm được bạn, cứ thế mất dần. Phải đông hơn $T$ con mới tự sống được.
+  > \dfrac PT | đã qua ngưỡng chưa
+  > \dfrac PK | đã đầy chưa
+  > -rP | dưới ngưỡng thì cả đàn teo đi
+  + P=150[0..1100/50]
+  = P'=[[0-0.2*P*(1-P/1000)*(1-P/200)]] | $T=200$, $K=1000$; âm là đang mất dần
+  # 0..1150 -150..260 [P|P']: curve 0-0.2*x*(1-x/1000)*(1-x/200); dot 200,0 @3; dot P,0-0.2*P*(1-P/1000)*(1-P/200) @1
 # Ví dụ
 **Đề.** Hồ nuôi được 1000 con cá, thả 100 con, $r=0.5$ mỗi năm. Sau 4 năm có bao nhiêu, và khi nào tăng nhanh nhất?
 

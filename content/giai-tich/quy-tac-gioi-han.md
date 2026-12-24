@@ -30,9 +30,34 @@ $$\lim_{\theta\to0}\frac{\sin\theta}{\theta}=1$$
 Với góc nhỏ tính bằng radian, $\sin\theta$ gần bằng chính $\theta$.
 # Công thức
 - **Tổng, tích**: $\lim(f\pm g)=\lim f\pm\lim g$; $\lim(fg)=\lim f\cdot\lim g$.
+  ~ Cân túi táo gần 2 kg, túi cam gần 3 kg. Cân chung thì gần 5 kg. Giới hạn cũng cộng, trừ, nhân từng phần như vậy.
+  > \lim f\pm\lim g | tính riêng rồi cộng hoặc trừ
+  > \lim f\cdot\lim g | tính riêng rồi nhân
+  + a=2[1..5] b=3[1..5]
+  = [[a]]+[[b]]=[[a+b]],\quad[[a]]\cdot[[b]]=[[a*b]] | khi $f\to[[a]]$, $g\to[[b]]$
 - **Thương**: $\lim\dfrac fg=\dfrac{\lim f}{\lim g}$ khi $\lim g\ne0$.
+  ~ Tiền gần 100 nghìn chia cho gần 4 người thì mỗi người gần 25 nghìn. Chỉ cần số người không tiến về 0.
+  > \lim f | tử tiến tới đâu
+  > \lim g | mẫu tiến tới đâu, phải khác 0
+  + a=100[20..200/20] b=4[1..10]
+  = \frac{[[a]]}{[[b]]}=[[a/b]] | chia hai giới hạn
 - **Kẹp**: $g\le f\le h$ và $\lim g=\lim h=L$ thì $\lim f=L$.
+  ~ Hai chú cảnh sát kẹp một người ở giữa cùng đi vào đồn. Người ở giữa chắc chắn cũng vào đồn.
+  > g | người đi dưới
+  > h | người đi trên
+  > f | người bị kẹp ở giữa
+  > L | nơi cả ba tới
+  + x=0.5[0.05..1/0.05]
+  = -[[x**2]]\le[[x*x*sin(1/x)]]\le[[x**2]] | với $f=x^2\sin\frac1x$
+  # -1..1 -1..1 [x|]: curve x*x @2; curve -x*x @1; curve x*x*sin(1/x) @3; dot x,x*x*sin(1/x) @3
 - **Lượng giác**: $\displaystyle\lim_{\theta\to0}\frac{\sin\theta}\theta=1$; $\displaystyle\lim_{\theta\to0}\frac{1-\cos\theta}{\theta}=0$.
+  ~ Cung tròn rất ngắn trông thẳng như dây cung. Vì thế với góc nhỏ, $\sin\theta$ gần bằng $\theta$.
+  > \sin\theta | độ cao của điểm trên vòng tròn
+  > \theta | độ dài cung đi được
+  > 1-\cos\theta | phần lõm vào, nhỏ hơn cung rất nhiều
+  + t=0.8[0.05..1.5/0.05]
+  = \frac{[[sin(t)]]}{[[t]]}=[[sin(t)/t]] | kéo góc về 0 thì tiến tới 1
+  # -0.3..1.7 -0.1..1.15 bare: circle 0,0,1; line 0,0,1,0; line 0,0,cos(t),sin(t); line cos(t),0,cos(t),sin(t) @1
 # Ví dụ
 **Đề.** Tính $\displaystyle\lim_{x\to0}\frac{\sin5x}{\sin2x}$.
 

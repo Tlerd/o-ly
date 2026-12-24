@@ -98,6 +98,20 @@ footer { padding: 2rem clamp(1rem, 4vw, 3rem); margin-top: 4rem; color: var(--so
 .score { display: flex; align-items: center; gap: 1.2rem; } .score .grade { font-size: 2.6rem; border: 3px solid; border-radius: 50%; min-width: 5rem; height: 5rem; display: grid; place-items: center; rotate: -6deg; }
 .account { max-width: 26rem; } .account label { display: grid; margin: .7rem 0; }
 .days { display: flex; align-items: end; gap: 4px; height: 9rem; overflow-x: auto; } .days > div { flex: 0 0 2.4rem; height: 100%; display: flex; flex-direction: column; justify-content: end; text-align: center; } .days > div > i { background: #C9C4EC; display: flex; align-items: end; } .days i i { background: var(--pen); width: 100%; } .days small { font-size: .75rem; }
+.tip { color: var(--soft, inherit); margin-top: 0; }
+ul.formulas { list-style: none; padding: 0; margin: 0; } ul.formulas > li { border-bottom: 1.5px solid var(--line, #cfd6ea); }
+button.ask { display: flex; width: 100%; gap: 1rem; justify-content: space-between; align-items: center; padding: .7rem .4rem; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+button.ask .text { min-width: 0; overflow-x: auto; overflow-y: hidden; padding-block: .2rem; } button.ask .hint { flex: none; color: var(--pen); text-decoration: underline; } button.ask:hover { background: #eef0fb; }
+.katex.ask { cursor: pointer; border-bottom: 2px dotted var(--pen); } .katex.ask:hover { background: #eef0fb; }
+.explain { background: #1a473c; color: #f4f6ef; border: 8px solid #b98b5a; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+.explain .big { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 2rem; font-size: 1.35rem; overflow-x: auto; overflow-y: hidden; padding: .4rem 0; } .explain .big > span { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
+.explain .say p { margin: .5rem 0; } .explain canvas { display: block; width: 100%; max-width: 30rem; margin: .5rem auto; }
+.explain dl { margin: .6rem 0; } .explain dl > div { display: grid; grid-template-columns: minmax(4.5rem, max-content) 1fr; gap: 1rem; padding: .2rem 0; } .explain dt { max-width: 11rem; overflow-x: auto; overflow-y: hidden; } .explain dd { margin: 0; color: #f4f6ef; }
+.explain ol { list-style: none; margin: .6rem 0; padding: .7rem 1rem; background: #10332a; } .explain ol li { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; align-items: baseline; padding: .3rem 0; } .explain ol li > span:first-child { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .15rem 0; }
+.explain dl > div, .explain ol li { opacity: 0; transition: opacity .4s; } .explain .in { opacity: 1 !important; }
+.explain .tools { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; align-items: end; } .explain .tools label { flex: 1 1 9rem; max-width: 16rem; } .explain .tools output { color: #ffd95a; margin-left: .5rem; } .explain .tools input { width: 100%; accent-color: #ffd95a; } .explain button { background: none; color: inherit; border: 1.5px solid currentColor; }
+dialog.formulas { width: min(44rem, 94vw); max-height: 90vh; overflow: auto; border: 0; padding: 1rem; background: var(--paper); } dialog.formulas::backdrop { background: #10203099; }
+@media (prefers-reduced-motion: reduce) { .explain * { transition: none !important; } }
 @media (max-width: 60rem) { .lesson { grid-template-columns: minmax(0, 1fr); } .toc { position: static; max-height: none; margin-bottom: 1.5rem; } .toc .here { display: none; } }
 @media (max-width: 40rem) { header { position: static; } .search, .search input { width: 100%; } .page, .lesson { padding-top: 1.5rem; } .board { margin-inline: -.6rem; border-width: 5px; } .board.video { width: calc(100% + 1.2rem); } .hero .board { margin: 0; } .book { aspect-ratio: auto; padding-block: 2.5rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

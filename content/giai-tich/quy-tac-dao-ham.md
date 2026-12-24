@@ -27,10 +27,41 @@ Bốn hàm còn lại suy ra từ quy tắc thương. Mẹo nhớ: các hàm b�
 Đạo hàm lần nữa được $f''$, $f'''$, $f^{(n)}$. Với sin, cứ bốn lần thì quay về chỗ cũ: $\sin\to\cos\to-\sin\to-\cos\to\sin$.
 # Công thức
 - **Lũy thừa**: $(x^n)'=nx^{n-1}$; $(c)'=0$.
+  ~ Hình vuông cạnh $x$ nở ra một chút thì thêm hai dải dài $x$. Khối lập phương thì thêm ba mặt $x^2$. Số mũ chính là số mặt nở ra.
+  > n | số mặt nở ra
+  > x^{n-1} | diện tích mỗi mặt
+  > (c)'=0 | số không đổi thì không có gì nở ra
+  + n=2[1..4] x=1.5[0.5..2/0.1]
+  = [[n]]\cdot[[x]]^{[[n-1]]}=[[n*x**(n-1)]] | độ dốc của $x^{[[n]]}$ tại $x=[[x]]$
+  # 0..2.5 -1..8 [x|y]: curve x**n; line 0,x**n-n*x**n,2.5,x**n+n*x**(n-1)*(2.5-x) @1; dot x,x**n @2
 - **Tổng, hệ số**: $(af+bg)'=af'+bg'$.
+  ~ Lương tăng 2 triệu mỗi năm, tiền thưởng tăng 1 triệu mỗi năm. Tổng thu nhập tăng 3 triệu mỗi năm.
+  > af' | phần thay đổi của $f$, nhân hệ số
+  > bg' | phần thay đổi của $g$, nhân hệ số
+  + a=2[-3..5] b=1[-3..5]
+  = ([[a]]x^2[[+b]]x)'=[[2*a]]x[[+b]] | lấy đạo hàm từng phần
 - **Tích**: $(uv)'=u'v+uv'$.
+  ~ Thửa đất hình chữ nhật nở cả hai cạnh. Đất thêm gồm một dải bên cạnh và một dải bên trên. Góc nhỏ thì bỏ qua được.
+  > u'v | dải thêm khi chiều ngang $u$ nở
+  > uv' | dải thêm khi chiều cao $v$ nở
+  + p=0.6[0..1.5/0.1] q=0.4[0..1.5/0.1]
+  = [[p]]\cdot2+3\cdot[[q]]=[[2*p+3*q]] | đất $3\times2$: diện tích tăng thêm từ hai dải
+  # -0.3..5.3 -0.3..3.7 bare: poly 0,0,0,2,3,2,3,0; poly 3,0,3,2,3+p,2,3+p,0 @1; poly 0,2,0,2+q,3,2+q,3,2 @2; poly 3,2,3,2+q,3+p,2+q,3+p,2 @3; text 1.5,1,'u × v'
 - **Thương**: $\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}$.
+  ~ Tiền mỗi người bằng quỹ chia số người. Quỹ tăng thì mỗi người thêm, số người tăng thì mỗi người bớt. Vì thế có dấu trừ.
+  > u'v | tử tăng làm thương tăng
+  > uv' | mẫu tăng làm thương giảm
+  > v^2 | chia cho bình phương mẫu
+  + p=5[0..20] q=1[0..4]
+  = \frac{[[p]]\cdot4-100\cdot[[q]]}{4^2}=[[(4*p-100*q)/16]] | quỹ 100 tăng $[[p]]$, có 4 người, thêm $[[q]]$ người mỗi năm
 - **Lượng giác**: $(\sin x)'=\cos x$; $(\cos x)'=-\sin x$; $(\tan x)'=\sec^2x$; $(\sec x)'=\sec x\tan x$; $(\cot x)'=-\csc^2x$; $(\csc x)'=-\csc x\cot x$.
+  ~ Đu quay lên nhanh nhất khi đi ngang trục, và đứng yên một khắc khi ở đỉnh. Độ dốc của $\sin$ chính là $\cos$.
+  > \cos x | tốc độ đi lên của $\sin$
+  > -\sin x | $\cos$ bắt đầu từ đỉnh nên đi xuống
+  > \sec^2x | $\tan$ luôn đi lên
+  + x=0.8[0..6.2/0.1]
+  = \sin[[x]]=[[sin(x)]],\ \text{dốc}=\cos[[x]]=[[cos(x)]] | độ dốc của đường trắng là độ cao đường vàng
+  # 0..6.3 -1.6..1.6 [x|]: curve sin(x); curve cos(x) @1; line x-0.8,sin(x)-0.8*cos(x),x+0.8,sin(x)+0.8*cos(x) @2; dot x,sin(x) @2; dot x,cos(x) @1
 # Ví dụ
 **Đề.** Tính đạo hàm của $y=\dfrac{x^2\sin x}{x+1}$ tại $x=0$ và nói về độ dốc ở đó.
 

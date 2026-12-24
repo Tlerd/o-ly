@@ -30,9 +30,33 @@ Dùng nhiều nhất để **chứng minh có nghiệm**: nếu $f(a)$ và $f(b)
 Thử điểm giữa. Nửa nào có hai đầu trái dấu thì giữ lại. Mỗi bước, khoảng chứa nghiệm ngắn đi một nửa. Mười bước thu nhỏ khoảng 1024 lần.
 # Công thức
 - **Liên tục tại $a$**: $\displaystyle\lim_{x\to a}f(x)=f(a)$.
+  ~ Vẽ đường mà không nhấc bút. Nơi bạn đang tiến tới cũng là nơi có mực.
+  > \lim_{x\to a}f(x) | nơi đang tiến tới
+  > f(a) | nơi thật sự có mực
+  + c=2[0..4/0.5]
+  = \lim=2,\ f(1)=[[c]] | hai số bằng nhau thì liền nét
+  # -1..3 0..4.5 [x|f]: curve x+1; circle 1,2,0.07 @2; dot 1,c @1
 - **Liên tục phải**: $\displaystyle\lim_{x\to a^+}f(x)=f(a)$. **Trái**: tương tự với $a^-$.
+  ~ Giá gửi xe nhảy bậc: đúng 2 giờ thì tính giá mới hay cũ? Một phía liền nét, phía kia bị nhảy.
+  > x\to a^+ | chỉ nhìn từ bên phải
+  > f(a) | giá trị đúng tại điểm đó
+  + t=2[0..4/0.5]
+  = f([[t]])=[[5+5*floor(t/2)]] | nghìn đồng; tại $t=2$ đã tính giá mới
+  # 0..5 0..18 [giờ|nghìn]: line 0,5,2,5; line 2,10,4,10; line 4,15,5,15; dot 2,10,4,15 @2; dot t,5+5*floor(t/2) @1
 - **Giá trị trung gian**: $f$ liên tục và $f(a)f(b)<0$ thì có nghiệm trong $(a;b)$.
+  ~ Sáng ở chân núi, chiều ở đỉnh. Đi liền một mạch thì phải có lúc ở đúng lưng chừng.
+  > f(a)f(b)<0 | một đầu dưới 0, một đầu trên 0
+  > (a;b) | chỗ cắt trục nằm trong đoạn này
+  + c=2[-3..6]
+  = f(0)=[[-c-1]],\ f(3)=[[26-c]] | với $f=x^3-1[[+(-c)]]$, trái dấu nên có nghiệm
+  # 0..3 -10..30 [x|f]: curve x**3-1-c; dot 0,-1-c @1; dot 3,26-c @2; dot cbrt(1+c),0 @3
 - **Chia đôi**: sau $n$ bước, khoảng còn dài $\dfrac{b-a}{2^n}$.
+  ~ Đoán số từ 1 tới 100: hỏi "lớn hơn 50 không?" thì bỏ được một nửa. Mỗi câu hỏi lại bỏ một nửa.
+  > b-a | khoảng ban đầu
+  > 2^n | mỗi bước chia đôi, $n$ bước
+  + n=5[0..12]
+  = \frac{100}{2^{[[n]]}}=[[100/2**n]] | khoảng còn lại sau $[[n]]$ câu hỏi
+  # 0..12 0..105 [bước|còn lại]: bars 100/2**k, 0, 12; dots 100/2**k, n, n @1
 # Ví dụ
 **Đề.** Chứng minh $x^3+x-1=0$ có nghiệm trong $(0;1)$, rồi thu hẹp hai bước.
 

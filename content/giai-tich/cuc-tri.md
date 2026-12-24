@@ -22,9 +22,33 @@ Trên hình: có một tiếp tuyến song song với dây cung nối hai đầu
 Từ định lý này ta suy ra: $f'>0$ trên cả khoảng thì $f$ tăng; $f'=0$ trên cả khoảng thì $f$ là hằng số. Phần tích phân sẽ dùng điều sau cùng để giải thích hằng số $C$.
 # Công thức
 - **Điểm tới hạn**: $f'(c)=0$ hoặc $f'(c)$ không tồn tại.
+  ~ Ném bóng lên: ở điểm cao nhất bóng đứng yên một khắc. Muốn tìm chỗ cao hay thấp nhất thì tìm chỗ không dốc, hoặc chỗ gãy nhọn.
+  > f'(c)=0 | mặt đất phẳng tại đó
+  > f'(c) | độ dốc, có thể không có ở chỗ gãy
+  + x=1[-2..2/0.1]
+  = f'=3\cdot[[x]]^2-3=[[3*x*x-3]] | với $f=x^3-3x$, bằng 0 tại $\pm1$
+  # -2.4..2.4 -4..4 [x|y]: curve x**3-3*x; line x-0.7,x**3-3*x-0.7*(3*x*x-3),x+0.7,x**3-3*x+0.7*(3*x*x-3) @1; dot x,x**3-3*x @1
 - **Trên đoạn $[a,b]$**: so sánh $f$ tại các điểm tới hạn và hai đầu.
+  ~ Tìm người cao nhất phòng: chỉ cần đo vài người có khả năng, không cần đo hết. Các chỗ đó là chỗ phẳng và hai đầu.
+  > [a,b] | đoạn đang xét, gồm cả hai đầu
+  > f | thứ cần so lớn nhỏ
+  + b=2.5[1..3/0.1]
+  = f(0)=0,\ f(1)=-2,\ f([[b]])=[[b**3-3*b]] | với $f=x^3-3x$ trên $[0;[[b]]]$, số lớn nhất là đáp án
+  # -0.3..3.2 -3..19 [x|y]: curve x**3-3*x, 0, b; dot 0,0,1,-2,b,b**3-3*b @1
 - **Rolle**: $f(a)=f(b)$ thì có $c$ với $f'(c)=0$.
+  ~ Đi leo núi rồi về đúng độ cao cũ. Chắc chắn có lúc đường bằng phẳng, ví dụ trên đỉnh.
+  > f(a)=f(b) | đầu và cuối cao bằng nhau
+  > f'(c)=0 | có chỗ bằng phẳng ở giữa
+  + k=1[-2..3/0.5]
+  = c=2 | với $f=[[k]]\,x(4-x)$ trên $[0;4]$
+  # -0.5..4.5 -9..13 [x|y]: curve k*x*(4-x); dash 0,4*k,4,4*k @1; dot 0,0,4,0 @2; dot 2,4*k @1
 - **Giá trị trung bình**: $f'(c)=\dfrac{f(b)-f(a)}{b-a}$.
+  ~ Đi 120 km trong 2 giờ, tới trạm thu phí công an nói: "Có lúc anh chạy đúng 60 km/h". Họ không cần nhìn thấy cũng biết.
+  > \dfrac{f(b)-f(a)}{b-a} | tốc độ trung bình cả đoạn
+  > f'(c) | tốc độ ngay tại một lúc nào đó
+  + b=3[1..4/0.5]
+  = \frac{[[b]]^2-0}{[[b]]}=[[b]]=2c\Rightarrow c=[[b/2]] | với $f=x^2$ trên $[0;[[b]]]$
+  # -0.5..4.5 -3..17 [x|y]: curve x*x; line 0,0,b,b*b @2; line b/2-1.2,b*b/4-1.2*b,b/2+1.2,b*b/4+1.2*b @1; dot b/2,b*b/4 @1
 # Ví dụ
 **Đề.** Tìm giá trị lớn nhất và nhỏ nhất của $f(x)=x^3-3x^2+1$ trên $[-1,4]$.
 

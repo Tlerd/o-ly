@@ -21,8 +21,29 @@ Gần $a$, $f(x)\approx f'(a)(x-a)$ và $g(x)\approx g'(a)(x-a)$. Chia nhau, $(x
 Áp dụng nhiều lần cho thấy thứ tự: logarit thua lũy thừa, lũy thừa thua hàm mũ. $\dfrac{x^{100}}{e^x}\to0$: hàm mũ luôn thắng, chỉ là đôi khi phải chờ.
 # Công thức
 - **L'Hôpital**: $\lim\dfrac fg=\lim\dfrac{f'}{g'}$ với dạng $\frac00$, $\frac\infty\infty$.
+  ~ Hai người cùng chạy về vạch 0. Ai còn cách vạch bao nhiêu lúc cuối là do tốc độ mỗi người. Vì vậy so tốc độ thay cho so vị trí.
+  > \dfrac fg | tỉ số vị trí, đều gần 0 nên không rõ
+  > \dfrac{f'}{g'} | tỉ số tốc độ, thường tính được
+  + x=0.5[0.01..1/0.01]
+  = \frac{e^{2x}-1}{\sin x}=[[(exp(2*x)-1)/sin(x)]] | tại $x=[[x]]$
+  = \frac{2e^0}{\cos0}=2 | tỉ số tốc độ tại 0
+  # -0.2..1.2 -0.5..5 [x|]: curve exp(2*x)-1 @1; curve sin(x) @2; dot x,exp(2*x)-1 @1; dot x,sin(x) @2
 - **Thứ tự tăng trưởng**: $\ln x\ll x^p\ll e^x$ khi $x\to\infty$, $p>0$.
+  ~ Rùa, xe đạp và tên lửa. Cho đủ thời gian thì tên lửa ($e^x$) bỏ xa xe đạp ($x^p$), xe đạp bỏ xa rùa ($\ln x$).
+  > \ln x | rùa
+  > x^p | xe đạp
+  > e^x | tên lửa
+  + x=5[1..20]
+  = [[ln(x)]]\ll[[x*x]]\ll[[exp(x)]] | $\ln x$, $x^2$, $e^x$ tại $x=[[x]]$
+  # 0..8 0..60 [x|]: curve ln(x), 0.1, 8 @1; curve x*x @2; curve exp(x) @3
 - **Giới hạn cho số e**: $\lim\limits_{x\to\infty}\left(1+\dfrac ax\right)^{bx}=e^{ab}$.
+  ~ Lãi 100% một năm, chia ra nhập lãi mỗi tháng, mỗi ngày, mỗi giây. Tiền không tăng vô hạn mà dừng ở $e$ lần gốc.
+  > \dfrac ax | lãi mỗi lần, chia nhỏ
+  > bx | số lần nhập lãi
+  > e^{ab} | mức dừng
+  + x=12[1..365]
+  = \left(1+\frac1{[[x]]}\right)^{[[x]]}=[[(1+1/x)**x]] | với $a=b=1$; dừng ở 2.7183
+  # 0..60 0.5..3 [số lần|gốc × ]: curve (1+1/x)**x, 1, 60; dash 0,2.71828,60,2.71828 @1; dot x,(1+1/x)**x @2
 # Ví dụ
 **Đề.** Tính $\lim\limits_{x\to0}\dfrac{1-\cos x}{x^2}$ và $\lim\limits_{x\to0^+}x\ln x$.
 

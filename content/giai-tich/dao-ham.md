@@ -33,9 +33,34 @@ $$f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}$$
 $f'(x)$, $\dfrac{dy}{dx}$, $\dfrac{d}{dx}f(x)$ đều là một thứ. Lấy đạo hàm lần nữa được $f''(x)$: tốc độ thay đổi của tốc độ, tức **gia tốc**.
 # Công thức
 - **Định nghĩa**: $f'(x)=\displaystyle\lim_{h\to0}\frac{f(x+h)-f(x)}{h}$.
+  ~ Xe đi thêm một quãng ngắn trong một lúc ngắn. Chia quãng đường cho thời gian là ra tốc độ. Lúc đó càng ngắn, số chia ra càng đúng với kim đồng hồ.
+  > f(x+h)-f(x) | quãng đường đi thêm
+  > \lim_{h\to0} | cho khoảng thời gian co về 0
+  > f'(x) | tốc độ ngay lúc $x$
+  + x=1[0..2/0.5] h=1[0.01..2/0.01]
+  = f(x)=x^2 | xe đi được $x^2$ mét sau $x$ giây
+  = \frac{([[x]]+[[h]])^2-[[x]]^2}{[[h]]}=[[2*x+h]] | tốc độ trung bình; kéo $h$ về 0
+  = f'([[x]])=2\cdot[[x]]=[[2*x]] | số mà nó tiến tới
+  # -0.5..4 -1..9 [giây|mét]: curve x**2; line -0.5,x*x+(2*x+h)*(-0.5-x),4,x*x+(2*x+h)*(4-x) @3; dot x,x*x @3; dot x+h,(x+h)**2 @1
 - **Dạng khác**: $f'(a)=\displaystyle\lim_{x\to a}\frac{f(x)-f(a)}{x-a}$.
+  ~ Hai người chụp ảnh chiếc xe ở hai điểm $x$ và $a$. Kéo điểm $x$ lại sát $a$ thì độ dốc nối hai điểm thành độ dốc tại $a$.
+  > f(x)-f(a) | chênh lệch độ cao
+  > x-a | chênh lệch ngang
+  > \lim_{x\to a} | kéo $x$ về sát $a$
+  + a=1[0..2/0.5] x=2[2.01..4/0.01]
+  = \frac{[[x]]^2-[[a]]^2}{[[x]]-[[a]]}=[[x+a]] | với $f(x)=x^2$, độ dốc nối hai điểm
 - **Tiếp tuyến tại $a$**: $y=f(a)+f'(a)(x-a)$.
+  ~ Phóng to đồ thị đủ gần thì đường cong trông như đường thẳng. Tiếp tuyến là đường thẳng đó.
+  > f(a) | độ cao tại chỗ chạm
+  > f'(a) | độ dốc tại chỗ chạm
+  > (x-a) | đi ngang bao xa kể từ chỗ chạm
+  + a=1[-2..2/0.5]
+  = y=[[a*a]][[+2*a]](x[[+(-a)]]) | với $f(x)=x^2$
+  # -3..3 -2..6 [x|y]: curve x**2; curve a*a+2*a*(x-a) @2; dot a,a*a @1
 - **Đơn vị**: đơn vị của $y$ chia đơn vị của $x$.
+  ~ Đi 100 km hết 2 giờ thì tốc độ có đơn vị km/giờ. Đạo hàm nào cũng vậy: lấy đơn vị trên chia đơn vị dưới.
+  > y | đại lượng thay đổi, ví dụ km
+  > x | đại lượng chạy đều, ví dụ giờ
 # Ví dụ
 **Đề.** Dùng định nghĩa để tính đạo hàm của $f(x)=x^2$, rồi viết tiếp tuyến tại $x=3$.
 

@@ -19,9 +19,37 @@ $\ln n\ll n^p\ll b^n\ll n!\ll n^n$. Tỉ số của kẻ chậm trên kẻ nhanh
 Dãy tăng mà có trần thì **phải** hội tụ. Bạn biết nó hội tụ trước cả khi biết về đâu. Sau đó cho $n\to\infty$ hai vế công thức truy hồi để tìm $L$.
 # Công thức
 - **Hình học**: $r^n\to0$ khi $|r|<1$; $1$ khi $r=1$; phân kỳ khi $r\le-1$ hoặc $r>1$.
+  ~ Bóng nảy lại 80% độ cao mỗi lần thì cuối cùng nằm yên. Nếu nảy 110% thì bay lên trời.
+  > |r|<1 | mỗi lần nhỏ đi
+  > r=1 | giữ nguyên
+  > r>1 | mỗi lần to lên
+  + r=0.8[-1.1..1.1/0.1]
+  = [[r]]^{10}=[[r**10]],\ [[r]]^{20}=[[r**20]] | sau 10 và 20 lần
+  # -0.5..20.5 -3..3 [n|]: dots r**k, 0, 20 @1
 - $\left(1+\dfrac xn\right)^n\to e^x$; $\sqrt[n]n\to1$; $\dfrac{x^n}{n!}\to0$.
+  ~ Ba giới hạn hay gặp. Lãi kép chia nhỏ thì ra $e^x$. Căn bậc $n$ của $n$ thì về 1. Giai thừa luôn thắng lũy thừa.
+  > e^x | lãi kép chia nhỏ mãi
+  > \sqrt[n]n | $n$ lớn, nhưng căn còn mạnh hơn
+  > n! | mỗi bước nhân số to hơn
+  + n=10[1..60]
+  = (1+\tfrac1{[[n]]})^{[[n]]}=[[(1+1/n)**n]] | về $e\approx2.7183$
+  = \sqrt[[[n]]]{[[n]]}=[[n**(1/n)]] | về 1
 - **Đơn điệu và bị chặn** thì hội tụ.
+  ~ Leo thang có mái nhà. Cứ đi lên, không bao giờ vượt mái, thì phải tiến sát một độ cao nào đó.
+  > Đơn điệu | chỉ đi một chiều
+  > bị chặn | có mái nhà không vượt qua được
+  > hội tụ | tiến sát một độ cao
+  + n=5[1..20]
+  = 2-\frac1{[[n]]}=[[2-1/n]] | tăng mãi nhưng không quá 2
+  # 0..20.5 0..2.4 [n|]: dots 2-1/k, 1, 20 @1; dash 0,2,20.5,2 @2; dots 2-1/k, n, n @3
 - **Cấp số cộng** $a_n=a_1+(n-1)d$; **cấp số nhân** $a_n=a_1r^{n-1}$.
+  ~ Lương tăng mỗi năm 1 triệu là cấp số cộng. Lương tăng mỗi năm 10% là cấp số nhân, lâu dài thì vượt xa.
+  > (n-1)d | cộng $d$ thêm $n-1$ lần
+  > r^{n-1} | nhân $r$ thêm $n-1$ lần
+  + n=10[1..30]
+  = 10+[[n-1]]\cdot1=[[10+n-1]] | triệu, tăng 1 triệu mỗi năm
+  = 10\cdot1.1^{[[n-1]]}=[[10*1.1**(n-1)]] | triệu, tăng 10% mỗi năm
+  # 0..30.5 0..170 [năm|triệu]: dots 9+k, 1, 30 @1; dots 10*1.1**(k-1), 1, 30 @2
 # Ví dụ
 **Đề.** $a_1=1$, $a_{n+1}=\sqrt{2+a_n}$. Biết dãy hội tụ, tìm giới hạn.
 
