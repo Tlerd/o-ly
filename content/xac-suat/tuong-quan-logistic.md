@@ -22,8 +22,28 @@ $\dfrac p{1-p}$ là **tỉ lệ cược** (odds). Cược 3 nghĩa là 3 đậu 
 $x$ tăng 1 thì odds nhân với $e^{\beta_1}$, gọi là **tỉ số odds**. Xác suất bằng 0.5 tại $x=-\dfrac{\beta_0}{\beta_1}$. Hệ số tìm bằng hợp lý cực đại, không phải bình phương tối thiểu.
 # Công thức
 - **Tương quan**: $r=\dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}$; $t_0=\dfrac{r\sqrt{n-2}}{\sqrt{1-r^2}}$.
+  ~ Vệt chấm càng hẹp thì $r$ càng gần $\pm1$. Chỉ có vài chấm thì $r$ lớn cũng có thể do hên xui, nên phải xét cả $n$.
+  > S_{xy} | cùng lên cùng xuống cỡ nào
+  > n-2 | nhiều chấm thì đáng tin hơn
+  > 1-r^2 | phần chưa giải thích được
+  + r=0.6[-0.95..0.95/0.05] n=20[4..100]
+  = t_0=\frac{[[r]]\sqrt{[[n-2]]}}{\sqrt{1-[[r*r]]}}=[[r*sqrt(n-2)/sqrt(1-r*r)]] | quá khoảng 2 là có liên quan thật
 - **Khoảng cho $\rho$**: $\tanh\left(\operatorname{arctanh}r\pm\dfrac{z_{\alpha/2}}{\sqrt{n-3}}\right)$.
+  ~ $r$ bị kẹt giữa $-1$ và 1 nên lưới hai bên không đều. Kéo nó ra thước dài vô tận, giăng lưới, rồi ép trở lại.
+  > \operatorname{arctanh}r | kéo ra thước dài
+  > \dfrac{z_{\alpha/2}}{\sqrt{n-3}} | nửa bề rộng lưới trên thước đó
+  > \tanh | ép trở lại giữa $-1$ và 1
+  + r=0.8[-0.95..0.95/0.05] n=20[5..200]
+  = ([[tanh(atanh(r)-1.96/sqrt(n-3))]];\ [[tanh(atanh(r)+1.96/sqrt(n-3))]]) | tin cậy 95%, lệch về phía 0
 - **Logistic**: $p=\dfrac1{1+e^{-(\beta_0+\beta_1x)}}$; odds $=\dfrac p{1-p}$; tỉ số odds $=e^{\beta_1}$.
+  ~ Học càng nhiều giờ càng dễ đậu, nhưng khả năng đậu không thể quá 100%. Đường chữ S giữ nó luôn từ 0 tới 1.
+  > \beta_0+\beta_1x | điểm cộng dồn, từ âm tới dương vô hạn
+  > \dfrac p{1-p} | "ăn mấy thua một"
+  > e^{\beta_1} | thêm 1 giờ học thì tỉ lệ ăn thua nhân lên bấy nhiêu
+  + b=1[0.2..3/0.1] x=5[0..10/0.5]
+  = p=\frac1{1+e^{-(-4+[[b]]\cdot[[x]])}}=[[1/(1+exp(4-b*x))]] | khả năng đậu, $\beta_0=-4$
+  = e^{[[b]]}=[[exp(b)]] | mỗi giờ nhân tỉ lệ ăn thua
+  # 0..10 0..1.1 [giờ|p]: curve 1/(1+exp(4-b*x)); dot x,1/(1+exp(4-b*x)) @1
 # Ví dụ
 **Đề.** $\ln\dfrac p{1-p}=-4+0.8x$, $x$ là số giờ học. Tính xác suất đậu khi học 6 giờ và ý nghĩa của 0.8.
 

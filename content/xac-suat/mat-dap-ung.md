@@ -24,8 +24,27 @@ Nhìn **trị riêng** của $B$. Đều âm: đỉnh. Đều dương: đáy. Tr
 Chỉ tìm được đỉnh **gần** chỗ bắt đầu. Đừng ngoại suy ra ngoài vùng thí nghiệm.
 # Công thức
 - **Hướng leo**: $\Delta x_j=\dfrac{b_j}{b_1}\Delta x_1$ (đơn vị mã hóa).
+  ~ Leo núi trong sương: chân này thấy dốc gấp đôi chân kia thì bước theo hướng đó gấp đôi. Đi theo hướng dốc nhất.
+  > b_j | hướng $j$ dốc bao nhiêu
+  > b_1 | hướng dùng làm chuẩn
+  > \Delta x_1 | bước đi theo hướng chuẩn
+  + a=4[1..6] b=2[-5..5] d=1[0.5..2/0.5]
+  = \Delta x_2=\frac{[[b]]}{[[a]]}\cdot[[d]]=[[b/a*d]] | khi bước $[[d]]$ theo hướng 1
+  # -4..4 -2.8..2.8 [x1|x2]: vec 0,0,d,b/a*d @1; dash 0-b*0.6,a*0.6,b*0.6,0-a*0.6
 - **Mã hóa**: $x=\dfrac{\text{giá trị thật}-\text{tâm}}{\text{nửa khoảng}}$.
+  ~ Nhiệt độ 150 tới 170 độ, thời gian 30 tới 40 phút: khác đơn vị, khó so. Đổi hết về thước chung từ $-1$ tới $+1$.
+  > \text{tâm} | mức giữa, thành số 0
+  > \text{nửa khoảng} | mức cao nhất, thành số 1
+  + t=165[140..180]
+  = x=\frac{[[t]]-160}{10}=[[(t-160)/10]] | nhiệt độ trong khoảng 150 tới 170
 - **Điểm dừng**: $x_s=-\frac12B^{-1}b$, $\hat y_s=b_0+\frac12x_s^Tb$; $B$ có đường chéo $b_{jj}$, ngoài đường chéo $\frac12b_{ij}$.
+  ~ Đỉnh núi là chỗ hướng nào cũng phẳng. Cho mọi độ dốc bằng 0 rồi giải hệ thì ra đỉnh.
+  > B^{-1}b | giải hệ "mọi hướng đều phẳng"
+  > b_0 | độ cao ở giữa vùng thử
+  > \frac12b_{ij} | chia đôi cho hai ô chéo nhau
+  + b=4[-6..6] q=-2[-4..-0.5/0.5]
+  = x_s=-\frac{[[b]]}{2\cdot([[q]])}=[[0-b/(2*q)]],\ \hat y_s=10+\frac12\cdot[[0-b/(2*q)]]\cdot[[b]]=[[10-b*b/(4*q)]] | một biến: $\hat y=10[[+b]]x[[+q]]x^2$
+  # -4..4 -10..30 [x|y]: curve 10+b*x+q*x*x; dot 0-b/(2*q),10-b*b/(4*q) @1
 # Ví dụ
 **Đề.** $\hat y=40.44+0.775x_1+0.325x_2$. $x_1$: thời gian, tâm 35 phút, nửa khoảng 5. $x_2$: nhiệt độ, tâm 155, nửa khoảng 5. Mỗi bước tăng 5 phút thì tăng nhiệt độ bao nhiêu?
 

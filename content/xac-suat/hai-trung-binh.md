@@ -24,8 +24,26 @@ Số liệu không chuẩn: trộn hai mẫu, xếp hạng chung, cộng hạng 
 Muốn nói "do phương pháp dạy", phải **chia ngẫu nhiên** học sinh vào hai lớp. Nếu học sinh tự chọn, có thể người chăm thích học sáng.
 # Công thức
 - **Gộp**: $t_0=\dfrac{\bar x_1-\bar x_2}{s_p\sqrt{1/n_1+1/n_2}}$, $n_1+n_2-2$ bậc.
+  ~ Hai lớp học hai cách. Nếu độ tản hai lớp như nhau thì gộp lại để đoán độ tản cho chắc.
+  > \bar x_1-\bar x_2 | hơn nhau bao nhiêu
+  > s_p | độ tản chung, gộp từ hai lớp
+  > 1/n_1+1/n_2 | lớp nhỏ thì thất thường hơn
+  + d=3[0..10/0.5] s=4[1..8/0.5] n=15[5..40]
+  = t_0=\frac{[[d]]}{[[s]]\sqrt{2/[[n]]}}=[[d/(s*sqrt(2/n))]] | $[[2*n-2]]$ bậc, mỗi lớp $[[n]]$ em
 - **Welch**: $t_0=\dfrac{\bar x_1-\bar x_2}{\sqrt{s_1^2/n_1+s_2^2/n_2}}$, $\nu=\dfrac{(s_1^2/n_1+s_2^2/n_2)^2}{\frac{(s_1^2/n_1)^2}{n_1-1}+\frac{(s_2^2/n_2)^2}{n_2-1}}$.
+  ~ Lớp này điểm đều, lớp kia lung tung. Đừng gộp, để mỗi lớp giữ độ tản của mình.
+  > s_1^2/n_1 | phần thất thường của lớp 1
+  > s_2^2/n_2 | phần thất thường của lớp 2
+  > \nu | số bậc, nghiêng về lớp thất thường hơn
+  + a=2[1..8] b=6[1..8] n=12[5..40]
+  = \sqrt{\frac{[[a*a]]}{[[n]]}+\frac{[[b*b]]}{[[n]]}}=[[sqrt((a*a+b*b)/n)]] | mức lệch thường gặp của hiệu
+  = \nu=[[(a*a+b*b)**2*(n-1)/(a**4+b**4)]] | giữa $[[n-1]]$ và $[[2*n-2]]$
 - **Khoảng tin cậy**: hiệu $\pm\ t\cdot$ sai số chuẩn. Chứa 0 thì chưa kết luận khác nhau.
+  ~ "Cách A hơn từ 1 tới 5 điểm" thì yên tâm chọn A. "Hơn từ âm 2 tới 6 điểm" thì chưa biết ai hơn.
+  > \pm\ t\cdot | nới ra hai bên, muốn chắc hơn thì nới nhiều hơn
+  + d=2[-5..8/0.5] e=3[0.5..5/0.5]
+  = ([[d-e]];\ [[d+e]]) | $[[(d-e)*(d+e)>0?'không chứa 0: có khác nhau':'chứa 0: chưa kết luận được']]$
+  # -11..14 -1..1.4 bare: line -10,0,13,0; line d-e,0.3,d+e,0.3 @1; dot d,0.3 @1; dash 0,-0.7,0,0.9 @3
 # Ví dụ
 **Đề.** Hai chất xúc tác, mỗi loại 8 lần thử: $\bar x_1=92.26$, $s_1=2.39$; $\bar x_2=92.73$, $s_2=2.98$. Khác nhau không?
 

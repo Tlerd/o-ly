@@ -22,10 +22,38 @@ Hai biến giải thích gần như nói cùng một chuyện (chiều cao tính
 - Kiểm tra mô hình trên số liệu **mới**. PRESS làm giả điều đó: bỏ từng điểm, đoán lại điểm đó.
 # Công thức
 - **Đòn bẩy** (một biến): $h_{ii}=\dfrac1n+\dfrac{(x_i-\bar x)^2}{S_{xx}}$; $\sum h_{ii}=p$.
+  ~ Bập bênh: người ngồi xa trục thì chỉ cần nhúc nhích là cả ván nghiêng. Điểm có $x$ xa giữa có đòn bẩy như vậy.
+  > \dfrac1n | phần chia đều cho mọi điểm
+  > (x_i-\bar x)^2 | ngồi xa trục cỡ nào
+  > S_{xx} | cả nhóm ngồi trải rộng cỡ nào
+  + x=8[0..15]
+  = \bar x=[[(10+x)/5]],\ h=\frac15+\frac{([[x]]-[[(10+x)/5]])^2}{[[variance([1,2,3,4,x])*4]]}=[[0.2+(x-(10+x)/5)**2/(variance([1,2,3,4,x])*4)]] | điểm thứ năm, cùng với $x=1,2,3,4$
 - **Cook**: $D_i=\dfrac{r_i^2}p\cdot\dfrac{h_{ii}}{1-h_{ii}}$.
+  ~ Bỏ một điểm ra thì đường thẳng xê dịch bao nhiêu? Điểm vừa ngồi xa vừa lệch khỏi đường thì kéo mạnh nhất.
+  > r_i^2 | lệch khỏi đường cỡ nào
+  > \dfrac{h_{ii}}{1-h_{ii}} | đòn bẩy cỡ nào
+  > p | số hệ số
+  + r=2[0..4/0.1] h=0.4[0.05..0.95/0.05]
+  = D=\frac{[[r*r]]}{2}\cdot\frac{[[h]]}{[[1-h]]}=[[r*r/2*h/(1-h)]] | trên 1 thì nên xem lại điểm này
 - **VIF**: $\dfrac1{1-R_j^2}$.
+  ~ Hai người kể cùng một chuyện thì không biết ai đóng góp gì. Yếu tố trùng nhau làm hệ số run lên bấy nhiêu lần.
+  > \dfrac1{1-R_j^2} | $R_j^2$ là mức các yếu tố khác đoán được yếu tố $j$; phương sai bị thổi lên bao nhiêu lần
+  + r=0.8[0..0.98/0.02]
+  = \frac1{1-[[r]]}=[[1/(1-r)]] | trên 5 tới 10 là đáng lo
+  # 0..1 0..22 [R²|VIF]: curve 1/(1-x), 0, 0.98; dot r,1/(1-r) @1
 - **Mallows**: $C_p=\dfrac{SS_E(p)}{\hat\sigma^2}-n+2p$.
+  ~ Chọn vali: mang ít thì thiếu đồ, mang nhiều thì nặng. Mô hình vừa đủ cho số này gần bằng $p$.
+  > SS_E(p) | phần còn thiếu
+  > 2p | tiền phạt vì mang thêm đồ
+  > n | số lần đo
+  + E=70[20..200/5] p=3[2..8]
+  = C_p=\frac{[[E]]}{4}-20+2\cdot[[p]]=[[E/4-20+2*p]] | $\hat\sigma^2=4$, $n=20$; tốt khi gần $[[p]]$
 - **PRESS**: $\sum\left(\dfrac{e_i}{1-h_{ii}}\right)^2$.
+  ~ Giấu một điểm đi, kẻ đường bằng các điểm còn lại, rồi đoán điểm bị giấu. Như thi bằng đề chưa từng xem.
+  > e_i | sai số khi điểm đó có mặt
+  > 1-h_{ii} | điểm ngồi xa thì bị che giấu lỗi, chia để lộ ra
+  + e=2[0..5/0.5] h=0.3[0..0.9/0.1]
+  = \frac{[[e]]}{1-[[h]]}=[[e/(1-h)]] | sai số thật khi không được xem trước
 # Ví dụ
 **Đề.** $n=25$, $p=3$. Một điểm có $r=2.2$, $h=0.3$. Có đáng lo không?
 

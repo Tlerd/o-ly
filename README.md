@@ -10,6 +10,8 @@ Trang web học toán bằng tiếng Việt: giảng bằng lời thường, có
 
 Mỗi bài có: phần hình dung, bài giảng, công thức, ví dụ giải từng bước, chuyện ngoài đời, lỗi hay gặp và 7 câu hỏi. Số liệu trong câu hỏi đổi sau mỗi lần làm.
 
+Bấm vào **bất kỳ công thức nào** trong mục Công thức để xem giải thích: từng ký hiệu một màu, chuyện đời thường, thay số bằng thanh kéo và hình vẽ.
+
 Trang **Phim ngắn** có 14 phim khoảng 20 giây, mỗi phim giải thích một ý bằng chuyện thật. Dừng được từng bước và đổi số.
 
 Mỗi bài kiểm tra có hai phần:

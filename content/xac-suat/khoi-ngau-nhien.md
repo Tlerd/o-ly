@@ -20,7 +20,21 @@ $$\hat\sigma^2=MS_E,\qquad\hat\sigma_\tau^2=\frac{MS_{nhóm}-MS_E}n$$
 Cho biết nên sửa sự khác nhau giữa máy, hay dao động trong từng máy.
 # Công thức
 - **Khối**: $SS_{khối}=a\sum(\bar y_{.j}-\bar y_{..})^2$; $F_0=\dfrac{MS_{nghiệm thức}}{MS_E}$, bậc $a-1,\ (a-1)(b-1)$.
+  ~ Thử 4 loại bột giặt, mỗi chiếc áo cắt làm 4 mảnh. Áo nào bẩn sẵn thì bẩn cho cả 4 loại, nên trừ được phần do áo ra.
+  > \bar y_{.j}-\bar y_{..} | áo này bẩn hơn các áo khác bao nhiêu
+  > MS_{nghiệm thức} | chênh giữa các loại bột
+  > MS_E | nhiễu còn lại sau khi đã trừ phần do áo
+  + T=30[5..60/5] B=60[0..80/5] a=4[3..5]
+  = \text{không tách áo: nhiễu}=\frac{[[B]]+20}{[[a*4]]}=[[(B+20)/(a*4)]] | phần do áo lẫn vào nhiễu
+  = \text{có tách: nhiễu}=\frac{20}{[[(a-1)*4]]}=[[20/((a-1)*4)]] | 5 chiếc áo, sạch hơn hẳn
 - **Thành phần phương sai**: $\hat\sigma_\tau^2=\dfrac{MS_{nhóm}-MS_E}n$, tổng $V(Y)=\sigma_\tau^2+\sigma^2$.
+  ~ Vải lấy từ nhiều máy dệt. Vải khác nhau vì máy khác nhau, hay vì ngay trong một máy cũng thất thường? Tách được hai phần đó.
+  > MS_{nhóm}-MS_E | phần dư ra do khác máy
+  > \sigma_\tau^2 | thất thường giữa các máy
+  > n | số mẫu mỗi máy
+  + g=30[5..60] e=5[1..5] n=4[2..10]
+  = \hat\sigma_\tau^2=\frac{[[g]]-[[e]]}{[[n]]}=[[(g-e)/n]] | do khác máy
+  = \frac{[[(g-e)/n]]}{[[(g-e)/n+e]]}=[[(g-e)/n/((g-e)/n+e)*100]]\% | phần của máy trong tổng thất thường
 # Ví dụ
 **Đề.** 4 hóa chất thử trên 5 mẫu vải (khối). $SS_{hóa chất}=18.04$, $SS_{khối}=6.69$, $SS_E=0.96$. Kiểm định.
 

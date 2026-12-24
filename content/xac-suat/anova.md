@@ -21,9 +21,33 @@ Bác bỏ xong mới so từng cặp. **LSD của Fisher**: hai trung bình các
 Chạy các lần thử theo thứ tự **ngẫu nhiên**. Đừng làm hết nhóm 1 buổi sáng rồi nhóm 2 buổi chiều.
 # Công thức
 - **Tổng bình phương**: $SS_{nhóm}=n\sum(\bar y_{i.}-\bar y_{..})^2$, $SS_E=(n-1)\sum s_i^2$.
+  ~ Ba loại phân bón, mỗi loại vài chậu. Có hai kiểu chênh lệch: giữa các loại phân, và giữa các chậu cùng loại.
+  > \bar y_{i.}-\bar y_{..} | loại phân này lệch khỏi trung bình chung
+  > s_i^2 | các chậu cùng loại lệch nhau
+  > n | số chậu mỗi loại
+  + a=5[0..10] b=6[0..10] c=8[0..10] n=5[2..10]
+  = SS_{nhóm}=[[n]]\cdot[[2*variance([a,b,c])]]=[[2*n*variance([a,b,c])]] | trung bình ba loại là $[[a]],[[b]],[[c]]$
+  # 0.3..3.7 0..11 [loại|cao]: bars [a,b,c][k-1], 1, 3 @1; line 0.4,(a+b+c)/3,3.6,(a+b+c)/3 @2
 - **Bậc**: $a-1$, $a(n-1)$, $an-1$.
+  ~ Đếm số thông tin độc lập. 3 loại phân mà biết trung bình chung thì loại thứ ba bị khóa, còn 2.
+  > a-1 | số loại, bớt một
+  > a(n-1) | mỗi loại bớt một chậu
+  > an-1 | tổng cộng, bớt một
+  + a=3[2..6] n=5[2..10]
+  = [[a-1]]+[[a*(n-1)]]=[[a*n-1]] | hai phần cộng lại đúng bằng tổng
 - **F**: $F_0=\dfrac{MS_{nhóm}}{MS_E}$.
+  ~ Chênh giữa các loại phân có lớn hơn hẳn chênh giữa các chậu cùng loại không? Gấp nhiều lần thì phân bón có tác dụng.
+  > MS_{nhóm} | chênh giữa các loại
+  > MS_E | chênh giữa các chậu cùng loại
+  + g=12[0..30] e=3[1..15]
+  = F_0=\frac{[[g]]}{[[e]]}=[[g/e]] | vạch 5% là $[[Finv(0.95,2,12)]]$ khi có 3 loại, 5 chậu
+  # 0..10 0..1.05 [F|]: area exp(lgamma(7)-lgamma(1)-lgamma(6))*(2/12)*(1+x/6)**(-7), Finv(0.95,2,12), 10 @3; curve exp(lgamma(7)-lgamma(1)-lgamma(6))*(2/12)*(1+x/6)**(-7); line g/e,0,g/e,0.7 @1
 - **LSD**: $t_{\alpha/2,a(n-1)}\sqrt{\dfrac{2MS_E}n}$.
+  ~ Đã biết là có khác, giờ hỏi loại nào khác loại nào. Hai loại cách nhau xa hơn mức này thì coi là khác.
+  > \dfrac{2MS_E}n | thất thường của hiệu hai trung bình
+  > t_{\alpha/2,a(n-1)} | muốn chắc cỡ nào
+  + e=3[1..15] n=5[2..15]
+  = [[tinv(0.975,3*(n-1))]]\cdot\sqrt{\frac{2\cdot[[e]]}{[[n]]}}=[[tinv(0.975,3*(n-1))*sqrt(2*e/n)]] | cách nhau ít nhất chừng này, 3 loại
 # Ví dụ
 **Đề.** 4 mức gỗ cứng, mỗi mức 6 mẫu giấy. $SS_{nhóm}=382.79$, $SS_E=130.17$. Mức gỗ có ảnh hưởng độ bền không?
 

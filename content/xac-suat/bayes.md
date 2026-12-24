@@ -29,9 +29,31 @@ $P(A)$ là niềm tin **trước**. $P(A\mid B)$ là niềm tin **sau** khi th�
 Viết $X$ hoa cho biến, $x$ thường cho giá trị đã đo.
 # Công thức
 - **Bayes**: $P(A\mid B)=\dfrac{P(B\mid A)P(A)}{P(B)}$.
+  ~ Xét nghiệm dương tính chưa chắc có bệnh. Hãy đếm: trong mọi người dương tính, bao nhiêu người bệnh thật?
+  > P(A) | trước khi xét nghiệm, bao nhiêu người bệnh
+  > P(B\mid A) | bệnh thì máy báo đúng cỡ nào
+  > P(B) | tất cả người dương tính, thật lẫn nhầm
+  + p=1[0.5..50/0.5] s=95[50..100] f=5[1..30]
+  = \frac{[[s/100]]\cdot[[p/100]]}{[[s*p/1e4+f*(100-p)/1e4]]}=[[s*p/(s*p+f*(100-p))]] | $[[p]]\%$ người bệnh, máy đúng $[[s]]\%$, báo nhầm $[[f]]\%$
+  # 0..1 0..1 bare: poly 0,0,0,1,1,1,1,0; poly 0,0,0,s/100,p/100,s/100,p/100,0 @3; poly p/100,0,p/100,f/100,1,f/100,1,0 @1; text 0.6,0.55,'hồng: bệnh thật, vàng: báo nhầm'
 - **Mẫu số**: $P(B)=P(B\mid A)P(A)+P(B\mid A')P(A')$.
+  ~ Có hai con đường dẫn tới dương tính: bệnh thật, hoặc khỏe mà máy nhầm. Cộng cả hai.
+  > P(B\mid A)P(A) | bệnh thật và máy báo đúng
+  > P(B\mid A')P(A') | khỏe mà máy báo nhầm
+  + p=1[0.5..50/0.5] f=5[1..30]
+  = 1000\cdot([[0.95*p/100]]+[[f/100*(1-p/100)]])=[[1000*(0.95*p/100+f/100*(1-p/100))]] | người dương tính trong 1000 người
 - **Nhiều nguyên nhân**: $P(E_i\mid B)=\dfrac{P(B\mid E_i)P(E_i)}{\sum_jP(B\mid E_j)P(E_j)}$. Nhánh của mình chia tổng mọi nhánh.
+  ~ Bánh bị cháy, do lò nào? Lò làm nhiều bánh và hay cháy thì đáng nghi nhất. So phần của nó với tất cả.
+  > P(B\mid E_i)P(E_i) | số bánh cháy từ lò $i$
+  > \sum_jP(B\mid E_j)P(E_j) | tất cả bánh cháy
+  + a=0.02[0.01..0.2/0.01] b=0.05[0.01..0.2/0.01] c=0.1[0.01..0.2/0.01]
+  = \frac{0.5\cdot[[a]]}{0.5\cdot[[a]]+0.3\cdot[[b]]+0.2\cdot[[c]]}=[[0.5*a/(0.5*a+0.3*b+0.2*c)]] | khả năng do lò 1; ba lò làm 50%, 30%, 20%
 - **Độ nhạy**: $P(+\mid\text{bệnh})$. **Độ đặc hiệu**: $P(-\mid\text{khỏe})$.
+  ~ Chuông báo cháy tốt cần hai điều: có cháy thì kêu, không cháy thì im. Giỏi một điều chưa đủ.
+  > P(+\mid\text{bệnh}) | có cháy thì kêu
+  > P(-\mid\text{khỏe}) | không cháy thì im
+  + s=95[50..100] d=95[50..100]
+  = \text{bỏ sót }[[100-s]]\%,\ \text{báo nhầm }[[100-d]]\% | hai kiểu sai
 # Ví dụ
 **Đề.** Máy 1 làm 60% sản phẩm, hỏng 2%. Máy 2 làm 40%, hỏng 5%. Gặp một sản phẩm hỏng. Xác suất nó do máy 2 làm là bao nhiêu?
 

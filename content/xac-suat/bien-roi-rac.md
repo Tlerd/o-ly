@@ -24,10 +24,37 @@ Bình phương để lệch trái và lệch phải không triệt tiêu nhau. *
 Muốn $E[h(X)]$, thay $x$ bằng $h(x)$ và giữ nguyên các xác suất: $\sum h(x)f(x)$. Với hàm bậc nhất thì gọn hơn: dời thêm $b$ không làm thay đổi độ rải.
 # Công thức
 - **Điều kiện**: $f(x)\ge0$, $\sum f(x)=1$.
+  ~ Chia một cái bánh cho các kết quả có thể xảy ra. Không ai nhận miếng âm, và chia hết đúng một cái bánh.
+  > f(x)\ge0 | không có miếng âm
+  > \sum f(x)=1 | chia hết cái bánh
+  + a=0.2[0..0.5/0.05] b=0.5[0..0.5/0.05]
+  = [[a]]+[[b]]+[[1-a-b]]=1 | miếng cuối là phần còn lại
+  # 0..4 0..1.1 [x|f]: bars [a,b,1-a-b][k-1], 1, 3 @1
 - **Tích lũy**: $F(x)=\sum_{x_i\le x}f(x_i)$.
+  ~ "Nhiều nhất 2 khách" là gộp 0 khách, 1 khách và 2 khách. Đi từ trái sang, cộng dồn các cột.
+  > x_i\le x | mọi giá trị từ $x$ trở xuống
+  > f(x_i) | chiều cao cột
+  + x=2[0..5]
+  = F([[x]])=[[range(0,x).reduce((s,k)=>s+binom(k,5,0.5),0)]] | số mặt ngửa khi tung 5 đồng xu
+  # -0.7..5.7 0..0.42 [x|f]: bars binom(k,5,0.5), 0, 5; bars binom(k,5,0.5), 0, x @1
 - **Kỳ vọng**: $E(X)=\sum xf(x)$. Trung bình có trọng số.
+  ~ Mua vé số 10 nghìn. Chơi rất nhiều lần thì trung bình mỗi vé trả về bao nhiêu? Lấy từng giải nhân với khả năng trúng.
+  > x | giá trị giải
+  > f(x) | khả năng trúng giải đó
+  + g=1000[0..5000/100] p=0.002[0..0.01/0.001]
+  = [[g]]\cdot[[p]]+0\cdot[[1-p]]=[[g*p]] | nghìn đồng mỗi vé
 - **Phương sai**: $V(X)=E(X^2)-[E(X)]^2$.
+  ~ Hai tiệm đều giao trung bình 30 phút. Tiệm này lúc nào cũng 30, tiệm kia khi 10 khi 50. Phương sai đo sự thất thường.
+  > E(X^2) | trung bình của bình phương
+  > [E(X)]^2 | bình phương của trung bình
+  + d=20[0..30/5]
+  = \frac{[[(30-d)**2]]+[[(30+d)**2]]}2-30^2=[[d*d]] | giao $[[30-d]]$ hoặc $[[30+d]]$ phút
 - **Hàm bậc nhất**: $E(aX+b)=aE(X)+b$; $V(aX+b)=a^2V(X)$.
+  ~ Đổi độ C sang độ F: nhân 1.8 rồi cộng 32. Cộng 32 chỉ dời chỗ, không làm nhiệt độ thất thường hơn.
+  > aE(X)+b | trung bình dời theo
+  > a^2 | độ tản chỉ chịu phép nhân, và chịu bình phương
+  + a=2[-3..3/0.5] b=5[-10..10]
+  = E=[[a]]\cdot4[[+b]]=[[4*a+b]],\ V=[[a*a]]\cdot9=[[9*a*a]] | khi $E(X)=4$, $V(X)=9$
 # Ví dụ
 **Đề.** Số lỗi $X$ trên một bảng mạch: $P(0)=0.6$, $P(1)=0.3$, $P(2)=0.1$. Mỗi lỗi sửa hết 20 nghìn, phí kiểm tra 5 nghìn. Tìm kỳ vọng và độ lệch chuẩn của chi phí.
 

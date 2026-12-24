@@ -19,10 +19,43 @@ Trung bình là điểm thăng bằng của thước cát: thay tổng bằng t�
 Cát rải bằng phẳng từ $a$ đến $b$. Chiều cao phải là $\dfrac1{b-a}$. Xác suất chỉ là tỉ lệ độ dài. Trung bình ở chính giữa.
 # Công thức
 - **Xác suất**: $P(a\le X\le b)=\displaystyle\int_a^bf(x)\,dx=F(b)-F(a)$.
+  ~ Mưa rải trên đường. Lượng mưa rơi xuống một đoạn là diện tích phía trên đoạn đó. Rơi đúng một điểm thì bằng 0.
+  > f(x) | mưa dày cỡ nào tại $x$
+  > \int_a^b | gom cả đoạn
+  > F(b)-F(a) | gom tới $b$ trừ gom tới $a$
+  + a=1[0..2/0.1] b=3[2..6/0.1]
+  = P([[a]]\le X\le[[b]])=[[exp(-a/2)-exp(-b/2)]] | với $f=\frac12e^{-x/2}$
+  # 0..8 0..0.55 [x|f]: area 0.5*exp(-x/2), a, b @1; curve 0.5*exp(-x/2)
 - **Tích lũy**: $F(x)=\displaystyle\int_{-\infty}^xf(u)\,du$, $f(x)=F'(x)$.
+  ~ $F$ là nước đã đầy trong thùng tính tới lúc này. $f$ là vòi đang chảy mạnh cỡ nào.
+  > F(x) | đã gom được bao nhiêu
+  > f(u)\,du | thêm từng chút
+  > F'(x) | đang tăng nhanh cỡ nào
+  + x=2[0..8/0.1]
+  = F([[x]])=1-e^{-[[x/2]]}=[[1-exp(-x/2)]] | với $f=\frac12e^{-x/2}$
+  # 0..8 0..1.1 [x|]: area 0.5*exp(-x/2), 0, x @2; curve 0.5*exp(-x/2) @2; curve 1-exp(-x/2) @1; dot x,1-exp(-x/2) @1
 - **Trung bình**: $\mu=\displaystyle\int xf(x)\,dx$; $E[h(X)]=\displaystyle\int h(x)f(x)\,dx$.
+  ~ Cắt tấm bìa theo hình mật độ rồi đặt lên ngón tay. Chỗ thăng bằng là trung bình.
+  > x | vị trí
+  > f(x)\,dx | nặng bao nhiêu tại đó
+  > h(x) | nếu cần trung bình của thứ khác, thay vào đây
+  + b=4[1..8]
+  = \mu=\int_0^{[[b]]}x\cdot\frac{2x}{[[b*b]]}dx=\frac23\cdot[[b]]=[[2*b/3]] | với $f=\frac{2x}{[[b*b]]}$
+  # -0.4..8.4 -0.3..2.2 [x|f]: area 2*x/(b*b), 0, b @2; curve 2*x/(b*b), 0, b; dot 2*b/3,-0.08 @1
 - **Phương sai**: $\sigma^2=\displaystyle\int x^2f(x)\,dx-\mu^2$.
+  ~ Trung bình của bình phương trừ bình phương của trung bình, y như trường hợp rời rạc, chỉ thay tổng bằng diện tích.
+  > \int x^2f(x)\,dx | trung bình của $X^2$
+  > \mu^2 | bình phương trung bình
+  + b=4[1..8]
+  = \frac{[[b]]^2}{2}-\left(\frac{2\cdot[[b]]}3\right)^2=[[b*b/2-4*b*b/9]] | với $f=\frac{2x}{[[b*b]]}$ trên $[0;[[b]]]$
 - **Đều trên $[a,b]$**: $f=\dfrac1{b-a}$, $\mu=\dfrac{a+b}2$, $\sigma^2=\dfrac{(b-a)^2}{12}$.
+  ~ Xe buýt cứ 10 phút một chuyến, bạn ra bến lúc bất kỳ. Chờ bao lâu cũng như nhau, trung bình 5 phút.
+  > \dfrac1{b-a} | mọi chỗ cao bằng nhau
+  > \dfrac{a+b}2 | chính giữa
+  > 12 | luôn chia 12 với phân phối đều
+  + a=0[0..5] b=10[6..20]
+  = \mu=[[(a+b)/2]],\ \sigma=\sqrt{\frac{[[b-a]]^2}{12}}=[[(b-a)/sqrt(12)]] | phút
+  # -1..21 0..0.3 [phút|f]: poly a,0,a,1/(b-a),b,1/(b-a),b,0 @1; dash (a+b)/2,0,(a+b)/2,1/(b-a) @2
 # Ví dụ
 **Đề.** $f(x)=cx^2$ với $0\le x\le3$. Tìm $c$, $P(X>2)$ và trung bình.
 

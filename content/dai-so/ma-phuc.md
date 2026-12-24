@@ -43,7 +43,7 @@ Từ mã hợp lệ thỏa $Hw^T=0$. Nhận được $w$ mà $Hw^T\ne0$ thì có
   > \left\lfloor\frac{d-1}2\right\rfloor | sai tới mức này vẫn sửa được
   + d=3[1..9]
   = \text{phát hiện }[[d-1]],\ \text{sửa }[[floor((d-1)/2)]] | lỗi
-  # -0.7..9.7 -2..2 bare: line 0,0,d,0; dot 0,0 @1; dot d,0 @2; circle 0,0,floor((d-1)/2)+0.3 @1; circle d,0,floor((d-1)/2)+0.3 @2
+  # -5..14 -6.8..6.8 bare: line 0,0,d,0; dot 0,0 @1; dot d,0 @2; circle 0,0,floor((d-1)/2)+0.3 @1; circle d,0,floor((d-1)/2)+0.3 @2
 - **Cận Hamming**: $2^k\displaystyle\sum_{i=0}^t\binom ni\le2^n$.
   ~ Mỗi từ mã cần một "sân riêng" gồm chính nó và các bản sai ít. Tổng các sân không thể lớn hơn cả khu đất.
   > 2^k | số từ mã, tức là số sân

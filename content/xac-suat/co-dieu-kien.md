@@ -26,10 +26,38 @@ $$P(A\cap B)=P(A)P(B)$$
 Hệ **nối tiếp** chạy khi mọi bộ phận chạy: nhân các xác suất. Hệ **song song** hỏng khi mọi bộ phận hỏng: lấy 1 trừ tích các xác suất hỏng.
 # Công thức
 - **Có điều kiện**: $P(B\mid A)=\dfrac{P(A\cap B)}{P(A)}$ với $P(A)>0$.
+  ~ Biết trời đang nhiều mây thì đoán mưa khác hẳn. Ta chỉ nhìn các ngày nhiều mây, bỏ hết ngày nắng ra.
+  > P(A) | chỉ giữ những ngày nhiều mây
+  > P(A\cap B) | trong đó, ngày có mưa
+  + a=0.4[0.2..1/0.05] c=0.2[0..0.2/0.05]
+  = \frac{[[c]]}{[[a]]}=[[c/a]] | khả năng mưa khi đã nhiều mây
+  # 0..1 0..1 bare: poly 0,0,0,1,1,1,1,0; poly 0,0,0,1,a,1,a,0 @1; poly 0,0,0,c/a,a,c/a,a,0 @3
 - **Nhân**: $P(A\cap B)=P(A)P(B\mid A)$.
+  ~ Phải qua hai cổng. Một nửa qua cổng đầu, trong số đó ba phần tư qua cổng sau. Vậy còn lại một nửa của ba phần tư.
+  > P(A) | qua cổng đầu
+  > P(B\mid A) | đã qua cổng đầu, qua tiếp cổng sau
+  + a=0.5[0..1/0.05] b=0.75[0..1/0.05]
+  = [[a]]\cdot[[b]]=[[a*b]] | qua cả hai
+  # 0..1 0..1 bare: poly 0,0,0,1,1,1,1,0; poly 0,0,0,1,a,1,a,0 @1; poly 0,0,0,b,a,b,a,0 @3
 - **Toàn phần**: $P(B)=\sum_iP(B\mid E_i)P(E_i)$, các $E_i$ chia trọn không gian mẫu.
+  ~ Bóng đèn từ ba nhà máy, mỗi nơi tỉ lệ hỏng khác nhau. Tỉ lệ hỏng chung là trung bình, nơi nào giao nhiều thì nặng hơn.
+  > P(E_i) | nhà máy $i$ giao bao nhiêu phần
+  > P(B\mid E_i) | nhà máy $i$ hỏng bao nhiêu
+  > \sum_i | cộng qua mọi nhà máy
+  + w=0.7[0..1/0.05] a=0.02[0..0.2/0.01] b=0.1[0..0.2/0.01]
+  = [[a]]\cdot[[w]]+[[b]]\cdot[[1-w]]=[[a*w+b*(1-w)]] | hỏng chung, hai nhà máy
 - **Độc lập**: $P(A\cap B)=P(A)P(B)$.
+  ~ Tung đồng xu ở Hà Nội không ảnh hưởng gì đồng xu ở Sài Gòn. Khi đó cứ nhân thẳng.
+  > P(A)P(B) | nhân thẳng, không cần biết cái kia ra sao
+  > P(A\cap B) | cả hai cùng xảy ra
+  + a=0.5[0..1/0.1] b=0.3[0..1/0.1]
+  = [[a]]\cdot[[b]]=[[a*b]] | cả hai cùng xảy ra
 - **Song song**: $P(\text{chạy})=1-(1-p_1)(1-p_2)\cdots$.
+  ~ Máy bay có hai động cơ, chỉ cần một cái chạy. Hệ chỉ chết khi mọi cái cùng chết.
+  > 1-p_1 | cái thứ nhất hỏng
+  > 1-p_2 | cái thứ hai hỏng
+  + p=0.9[0.1..0.99/0.01] q=0.8[0.1..0.99/0.01]
+  = 1-[[1-p]]\cdot[[1-q]]=[[1-(1-p)*(1-q)]] | hệ vẫn chạy
 # Ví dụ
 **Đề.** Máy 1 làm 60% sản phẩm, tỉ lệ hỏng 2%. Máy 2 làm 40%, tỉ lệ hỏng 5%. Lấy ngẫu nhiên một sản phẩm. Xác suất nó hỏng là bao nhiêu?
 

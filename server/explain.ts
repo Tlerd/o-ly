@@ -70,7 +70,7 @@ export function figure(src: string, env: Env): Fig {
     else if (m[1] === 'bars') { const f = fn(a[0], 'k'), w = a[3] ? num(a[3]) : 0.8; for (let i = num(a[1]); i <= num(a[2]); i++) { const y = f(i); add({ kind: 'area', pts: [[i - w / 2, 0], [i - w / 2, y], [i + w / 2, y], [i + w / 2, 0]] }); } }
     else if (m[1] === 'sum') { const f = fn(a[0]), lo = num(a[1]), n = num(a[3]), h = (num(a[2]) - lo) / n; for (let i = 0; i < n; i++) { const x = lo + i * h, y = f(x + h * (a[4] ? num(a[4]) : 0.5)); add({ kind: 'area', pts: [[x, 0], [x, y], [x + h, y], [x + h, 0]] }); } }
     else if (m[1] === 'dots') { const f = fn(a[0], 'k'); for (let i = num(a[1]); i <= num(a[2]); i++) add({ kind: 'dot', pts: [[i, f(i)]], r: 5 }); }
-    else if (m[1] === 'text') add({ kind: 'text', pts: [[num(a[0]), num(a[1])]], text: String(evaluate(a.slice(2).join(','), env)) });
+    else if (m[1] === 'text') add({ kind: 'text', pts: [[num(a[0]), num(a[1])]], text: String(evaluate(a.slice(2).join(', '), env)) });
     else if (m[1] === 'circle') { const [x, y, q] = a.map(num); add({ kind: 'line', pts: grid(0, 2 * Math.PI, 90).map((t) => [x + q * Math.cos(t), y + q * Math.sin(t)]) }); }
     else if (['line', 'dash', 'vec', 'poly', 'dot'].includes(m[1])) add({ kind: m[1] === 'poly' ? 'area' : m[1], pts: pairs() });
     else throw new Error('Không có nét ' + m[1]);

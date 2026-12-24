@@ -18,8 +18,26 @@ $np_0<5$ thì bỏ xấp xỉ chuẩn, cộng thẳng xác suất nhị thức.
 Trung bình: $t$. Phương sai: khi bình phương. Tỉ lệ: $z$.
 # Công thức
 - **Phương sai**: $\chi_0^2=\dfrac{(n-1)s^2}{\sigma_0^2}$, $n-1$ bậc.
+  ~ Máy rót nước hứa độ lệch không quá $\sigma_0$. Đo thử, lấy độ tản thấy được chia cho độ tản đã hứa.
+  > (n-1)s^2 | độ tản thấy được
+  > \sigma_0^2 | độ tản đã hứa
+  + n=20[5..50] s=1.3[0.5..3/0.1]
+  = \frac{[[n-1]]\cdot[[s*s]]}{1^2}=[[(n-1)*s*s]] | nếu đúng lời hứa thì quanh $[[n-1]]$
+  = p=[[1-chi2cdf((n-1)*s*s,n-1)]] | khả năng hên xui mà tản cỡ này
 - **Tỉ lệ**: $z_0=\dfrac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}=\dfrac{x-np_0}{\sqrt{np_0(1-p_0)}}$.
+  ~ Tung 100 lần ra 60 ngửa. Xu có gian không? Lệch 10 lần, mà mức lệch thường gặp là 5 lần.
+  > \hat p-p_0 | tỉ lệ thấy trừ tỉ lệ nghi
+  > x-np_0 | cùng ý đó, đếm bằng số lần
+  > \sqrt{np_0(1-p_0)} | mức lệch thường gặp
+  + x=60[30..70] n=100[80..200/10]
+  = z_0=\frac{[[x]]-[[n/2]]}{[[sqrt(n)/2]]}=[[(x-n/2)/(sqrt(n)/2)]] | xu công bằng, $p_0=0.5$
 - **Cỡ mẫu cho tỉ lệ**: $n=\left(\dfrac{z_{\alpha/2}\sqrt{p_0(1-p_0)}+z_\beta\sqrt{p(1-p)}}{p-p_0}\right)^2$.
+  ~ Phân biệt 50% với 52% khó hơn phân biệt 50% với 70% rất nhiều. Hiệu càng nhỏ, càng phải hỏi nhiều người.
+  > p-p_0 | hai tỉ lệ cách nhau bao xa
+  > z_{\alpha/2} | để ít báo nhầm
+  > z_\beta | để ít bỏ sót
+  + p=0.55[0.51..0.9/0.01]
+  = n=\left(\frac{1.96\cdot0.5+1.28\sqrt{[[p*(1-p)]]}}{[[p-0.5]]}\right)^2=[[((1.96*0.5+1.2816*sqrt(p*(1-p)))/(p-0.5))**2]] | người, $p_0=0.5$, bỏ sót 10%
 # Ví dụ
 **Đề.** 20 chai có $s^2=0.0153$. Yêu cầu $\sigma^2\le0.01$. Có bằng chứng vượt chuẩn ở mức 5% không?
 

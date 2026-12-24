@@ -20,8 +20,28 @@ Câu hỏi: số liệu có gần chuẩn không? Xếp số liệu tăng dần.
 Mẹo "bút chì to": đặt một cây bút chì to dọc theo các điểm, che hết được là chấp nhận.
 # Công thức
 - **Vị trí phân vị**: $\dfrac{j-0.5}n$; điểm lý thuyết $z_j=\Phi^{-1}\left(\dfrac{j-0.5}n\right)$.
+  ~ Hỏi: nếu dữ liệu thật sự hình chuông thì người thứ $j$ trong hàng nên đứng ở đâu? So chỗ nên đứng với chỗ đang đứng.
+  > j | đứng thứ mấy trong hàng
+  > j-0.5 | lấy chính giữa ô của người đó
+  > \Phi^{-1} | đổi từ phần trăm ra vị trí trên chuông
+  + j=3[1..10]
+  = \frac{[[j]]-0.5}{10}=[[(j-0.5)/10]] | phần hàng đứng trước, $n=10$
+  = z=[[PhiInv((j-0.5)/10)]] | nơi nên đứng
+  # -4..4 0..0.45 [z|]: area exp(-x*x/2)/sqrt(2*pi), -4, PhiInv((j-0.5)/10) @1; curve exp(-x*x/2)/sqrt(2*pi)
 - **Đọc từ đồ thị**: đường thẳng $x=\mu+\sigma z$, nên giá trị tại $z=0$ là $\mu$, độ dốc là $\sigma$.
+  ~ Nếu dữ liệu hình chuông thì các chấm nằm trên đường thẳng. Đường cắt ở đâu là trung bình, dốc bao nhiêu là độ lệch chuẩn.
+  > \mu | độ cao tại $z=0$
+  > \sigma z | mỗi bước $z$ lên thêm $\sigma$
+  + mu=50[30..70/5] sigma=8[2..15]
+  = x(1)-x(0)=[[mu+sigma]]-[[mu]]=[[sigma]] | độ dốc chính là $\sigma$
+  # -3..3 0..110 [z|x]: line -3,mu-3*sigma,3,mu+3*sigma @1; dot 0,mu @2; dot 1,mu+sigma @3
 - **Tương quan mẫu**: $r=\dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}$.
+  ~ Cùng lên cùng xuống thì gần 1, ngược nhau thì gần $-1$. Đo bằng cm hay mét cũng ra cùng số.
+  > S_{xy} | cùng lên cùng xuống cỡ nào
+  > S_{xx}S_{yy} | độ tản của từng thứ, để bỏ đơn vị
+  + p=5[-3..9]
+  = r=[[corr([1,2,3,4],[1,3,2,p])]] | bốn điểm, điểm cuối cao $[[p]]$
+  # 0..5 -4..10 [x|y]: dot 1,1,2,3,3,2 @1; dot 4,p @2
 # Ví dụ
 **Đề.** Mẫu 5 số đã xếp: 172, 175, 178, 183, 190. Tìm điểm $z$ ứng với số nhỏ nhất và ước lượng $\mu$ từ đồ thị.
 

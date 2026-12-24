@@ -24,9 +24,32 @@ Ném 10 quả với 30%: trung bình vào 3 quả, tức $np$. Phương sai là 
 Rút sản phẩm từ lô mà không trả lại thì $p$ đổi sau mỗi lần. Nếu lô rất lớn so với mẫu (mẫu dưới 5% lô), dùng nhị thức vẫn đủ chính xác. Nếu không, dùng phân phối siêu bội ở bài sau.
 # Công thức
 - **Đều từ $a$ đến $b$**: $\mu=\dfrac{a+b}2$; $\sigma^2=\dfrac{(b-a+1)^2-1}{12}$.
+  ~ Con xúc xắc: mặt nào cũng như nhau. Trung bình nằm chính giữa mặt nhỏ nhất và lớn nhất.
+  > \dfrac{a+b}2 | chính giữa
+  > b-a+1 | có bao nhiêu giá trị
+  + a=1[0..5] b=6[6..12]
+  = \mu=[[(a+b)/2]],\ \sigma^2=\frac{[[b-a+1]]^2-1}{12}=[[((b-a+1)**2-1)/12]] | từ $[[a]]$ đến $[[b]]$
 - **Nhị thức**: $P(X=x)=\dbinom nxp^x(1-p)^{n-x}$, $x=0,\dots,n$.
+  ~ Ném 10 quả phạt, mỗi quả vào 70%. Đúng 7 quả vào? Tính một kịch bản cụ thể rồi nhân với số kịch bản.
+  > \dbinom nx | có bao nhiêu kịch bản
+  > p^x | các lần được
+  > (1-p)^{n-x} | các lần trượt
+  + n=10[1..20] x=7[0..20] p=0.7[0..1/0.05]
+  = [[C(n,x)]]\cdot[[p]]^{[[x]]}\cdot[[1-p]]^{[[n-x]]}=[[x>n?0:binom(x,n,p)]] | đúng $[[x]]$ lần trong $[[n]]$
+  # -0.7..20.7 0..0.45 [x|]: bars k>n?0:binom(k,n,p), 0, 20; bars x>n?0:binom(x,n,p), x, x @1
 - **Trung bình**: $\mu=np$. **Phương sai**: $\sigma^2=np(1-p)$.
+  ~ Ném 10 quả, mỗi quả vào 70% thì mong đợi 7 quả. Chắc ăn hoặc chắc thua thì không thất thường, 50-50 thì thất thường nhất.
+  > np | số lần thử nhân khả năng mỗi lần
+  > np(1-p) | lớn nhất khi $p=0.5$
+  + n=10[1..50] p=0.7[0..1/0.05]
+  = \mu=[[n*p]],\ \sigma^2=[[n*p*(1-p)]] | độ lệch thường gặp $[[sqrt(n*p*(1-p))]]$
 - **Ít nhất một**: $P(X\ge1)=1-(1-p)^n$.
+  ~ Mỗi ngày 1% rớt mạng thì cả tháng có rớt lần nào không? Dễ nhất là tính khả năng không rớt lần nào rồi lấy 1 trừ đi.
+  > (1-p)^n | không lần nào xảy ra
+  > 1 | trừ khỏi chắc chắn
+  + p=0.01[0.01..0.5/0.01] n=30[1..100]
+  = 1-[[1-p]]^{[[n]]}=[[1-(1-p)**n]] | xảy ra ít nhất một lần
+  # 0..100 0..1.1 [n|]: curve 1-(1-p)**x; dot n,1-(1-p)**n @1
 # Ví dụ
 **Đề.** Mỗi bit truyền sai với xác suất 0.1, độc lập. Truyền 4 bit. Xác suất có nhiều nhất 1 bit sai?
 

@@ -25,9 +25,36 @@ $V(\hat\beta_1)=\dfrac{\sigma^2}{S_{xx}}$. Muốn độ dốc chính xác thì c
 Đường thẳng chỉ đáng tin trong vùng $x$ có số liệu.
 # Công thức
 - $S_{xx}=\sum(x_i-\bar x)^2$, $S_{xy}=\sum(x_i-\bar x)(y_i-\bar y)$.
+  ~ Các cuốc xe có quãng dài ngắn khác nhau thì mới biết giá tăng theo km thế nào. $S_{xx}$ đo quãng đường trải rộng cỡ nào, $S_{xy}$ đo giá đi theo quãng đường cỡ nào.
+  > (x_i-\bar x)^2 | quãng đường lệch khỏi trung bình
+  > (x_i-\bar x)(y_i-\bar y) | cùng lên thì dương, ngược nhau thì âm
+  + p=6[-2..10]
+  = S_{xx}=1+0+1=2 | với $(1;2),(2;4),(3;[[p]])$
+  = S_{xy}=(-1)(2-[[(6+p)/3]])+1\cdot([[p]]-[[(6+p)/3]])=[[p-2]] | dương thì đường đi lên
 - **Hệ số**: $\hat\beta_1=\dfrac{S_{xy}}{S_{xx}}$, $\hat\beta_0=\bar y-\hat\beta_1\bar x$.
+  ~ Đường thẳng tốt nhất luôn đi qua điểm trung bình, rồi nghiêng cho vừa các chấm.
+  > S_{xy} | $y$ đi theo $x$ cỡ nào
+  > S_{xx} | $x$ trải rộng cỡ nào
+  > \bar y | đường luôn qua điểm trung bình
+  + p=6[-2..10]
+  = \hat\beta_1=\frac{[[p-2]]}{2}=[[(p-2)/2]] | mỗi km thêm bao nhiêu tiền
+  = \hat\beta_0=[[(6+p)/3]]-[[(p-2)/2]]\cdot2=[[(6+p)/3-(p-2)]] | giá mở cửa
+  # 0..4 -3..11 [x|y]: dot 1,2,2,4,3,p @1; line 0,(6+p)/3-(p-2),4,(6+p)/3+(p-2) @2; dot 2,(6+p)/3 @3
 - **Phương sai sai số**: $SS_E=S_{yy}-\hat\beta_1S_{xy}$, $\hat\sigma^2=\dfrac{SS_E}{n-2}$.
+  ~ Kẻ xong đường rồi, các chấm còn cách đường bao xa? Đó là phần đường thẳng không giải thích được.
+  > \hat\beta_1S_{xy} | phần đường thẳng giải thích được
+  > S_{yy} | tổng độ tản của $y$
+  > n-2 | đã dùng 2 số để kẻ đường
+  + p=6[-2..10]
+  = SS_E=[[2*((2+p)/2-4)**2/3]] | với $(1;2),(2;4),(3;[[p]])$; bằng 0 khi thẳng hàng
+  # 0..4 -3..11 [x|y]: line 0,(6+p)/3-(p-2),4,(6+p)/3+(p-2) @2; line 1,2,1,(6+p)/3-(p-2)/2 @3; line 2,4,2,(6+p)/3 @3; line 3,p,3,(6+p)/3+(p-2)/2 @3; dot 1,2,2,4,3,p @1
 - **Sai số chuẩn**: $se(\hat\beta_1)=\sqrt{\dfrac{\hat\sigma^2}{S_{xx}}}$, $se(\hat\beta_0)=\sqrt{\hat\sigma^2\left(\dfrac1n+\dfrac{\bar x^2}{S_{xx}}\right)}$.
+  ~ Kẻ thước qua hai chấm sát nhau thì thước rất dễ lệch. Hai chấm xa nhau thì thước vững. Vậy nên đo $x$ trải rộng.
+  > S_{xx} | $x$ trải rộng thì độ dốc chắc
+  > \hat\sigma^2 | các chấm nhiễu cỡ nào
+  > \dfrac{\bar x^2}{S_{xx}} | số 0 cách vùng đo càng xa, càng khó đoán
+  + w=2[0.5..5/0.5]
+  = se(\hat\beta_1)=\sqrt{\frac{1}{[[2*w*w]]}}=[[1/sqrt(2*w*w)]] | ba điểm $x$ cách nhau $[[w]]$, $\hat\sigma=1$
 # Ví dụ
 **Đề.** $x$: 1, 2, 3, 4, 5. $y$: 2, 4, 5, 4, 5. Tìm đường hồi quy và $\hat\sigma^2$.
 

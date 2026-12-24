@@ -28,8 +28,28 @@ $1-\beta$: xác suất phát hiện được khi hiệu ứng có thật. Thư�
 Bác bỏ $\mu=\mu_0$ ở mức 5% đúng khi $\mu_0$ nằm **ngoài** khoảng tin cậy 95%.
 # Công thức
 - **Sai loại I**: $\alpha=P(\text{bác bỏ }H_0\mid H_0\text{ đúng})$; **loại II**: $\beta=P(\text{không bác bỏ}\mid H_0\text{ sai})$.
+  ~ Phiên tòa. Kết tội người vô tội là sai loại I. Thả người có tội là sai loại II. Khắt khe với lỗi này thì dễ mắc lỗi kia.
+  > H_0\text{ đúng} | bị cáo thật sự vô tội
+  > \text{bác bỏ }H_0 | tòa kết tội
+  > \text{không bác bỏ} | tòa thả
+  + c=1.645[0.5..3/0.05]
+  = \alpha=[[1-Phi(c)]],\quad\beta=[[Phi(c-2.5)]] | dời vạch xử sang phải thì $\alpha$ giảm, $\beta$ tăng
+  # -4..6.5 0..0.45 [z|]: area exp(-x*x/2)/sqrt(2*pi), c, 4 @1; area exp(-((x-2.5)**2)/2)/sqrt(2*pi), -1.5, c @2; curve exp(-x*x/2)/sqrt(2*pi) @1; curve exp(-((x-2.5)**2)/2)/sqrt(2*pi) @2; line c,0,c,0.43
 - **Lực**: $1-\beta$.
+  ~ Khả năng bắt đúng kẻ có tội. Kính lúp càng tốt, tức là mẫu càng lớn, thì càng dễ bắt.
+  > \beta | bỏ sót
+  > 1 | trừ khỏi chắc chắn
+  + d=0.5[0..1.5/0.1] n=25[4..100]
+  = 1-\beta=[[1-Phi(1.645-d*sqrt(n))]] | lệch thật $[[d]]\sigma$, đo $[[n]]$ lần, $\alpha=0.05$ một phía
+  # 0..1.5 0..1.1 [độ lệch|lực]: curve 1-Phi(1.645-x*sqrt(n)); dot d,1-Phi(1.645-d*sqrt(n)) @1
 - **p hai phía với $z_0$**: $2[1-\Phi(|z_0|)]$; một phía: $1-\Phi(z_0)$ hoặc $\Phi(z_0)$.
+  ~ Nếu người ta thật sự vô tội thì có bao nhiêu khả năng bằng chứng vẫn xấu cỡ này? Rất nhỏ thì khó mà tin là vô tội.
+  > |z_0| | bằng chứng cách mức bình thường bao xa
+  > \Phi | phần bình thường hơn thế
+  > 2 | lệch bên nào cũng tính
+  + z=2.1[0..4/0.05]
+  = 2(1-[[Phi(z)]])=[[2*(1-Phi(z))]] | giá trị $p$; dưới 0.05 thì thường bác bỏ
+  # -4..4 0..0.45 [z|]: area exp(-x*x/2)/sqrt(2*pi), z, 4 @3; area exp(-x*x/2)/sqrt(2*pi), -4, -z @3; curve exp(-x*x/2)/sqrt(2*pi)
 # Ví dụ
 **Đề.** Nhà sản xuất nói tốc độ cháy trung bình là 50 cm/s, $\sigma=2.5$. Mẫu 10 cho $\bar x=51.6$. Kiểm định hai phía ở mức 5%.
 

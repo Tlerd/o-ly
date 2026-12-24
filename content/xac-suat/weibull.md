@@ -21,8 +21,31 @@ Dành cho đại lượng nằm giữa 0 và 1: tỉ lệ, phần trăm hoàn th
 @sim dist {"kind":"beta","from":0,"to":0.4}
 # Công thức
 - **Weibull**: $F(x)=1-e^{-(x/\delta)^\beta}$, $\mu=\delta\,\Gamma\left(1+\frac1\beta\right)$, $\sigma^2=\delta^2\Gamma\left(1+\frac2\beta\right)-\mu^2$.
+  ~ Đồ điện tử hay hỏng lúc mới mua hoặc lúc đã cũ. $\beta$ cho biết kiểu hỏng: dưới 1 là hỏng sớm, trên 1 là hỏng vì mòn.
+  > \delta | tuổi thọ cỡ bao nhiêu
+  > \beta | kiểu hỏng: sớm, đều hay mòn dần
+  > e^{-(x/\delta)^\beta} | phần còn chạy tới lúc $x$
+  + d=5[1..8/0.5] b=2[0.5..5/0.5] x=4[0..12/0.5]
+  = F([[x]])=1-e^{-([[x]]/[[d]])^{[[b]]}}=[[1-exp(-((x/d)**b))]] | đã hỏng trước $[[x]]$ năm
+  = \mu=[[d*gamma(1+1/b)]] | tuổi thọ trung bình
+  # 0..12 0..0.8 [năm|f]: curve b/d*(x/d)**(b-1)*exp(-((x/d)**b)), 0.02, 12 @1
 - **Lognormal**: $P(X\le x)=\Phi\left(\dfrac{\ln x-\theta}\omega\right)$, $E(X)=e^{\theta+\omega^2/2}$, $V(X)=e^{2\theta+\omega^2}(e^{\omega^2}-1)$.
+  ~ Thu nhập: đa số vừa phải, vài người rất cao, không ai âm. Lấy $\ln$ thì lại thành hình chuông.
+  > \ln x | đo bằng "gấp mấy lần" thay cho "thêm bao nhiêu"
+  > \theta | tâm chuông sau khi lấy $\ln$
+  > \omega | bề rộng chuông sau khi lấy $\ln$
+  + th=2[0..3/0.1] w=0.6[0.2..1.2/0.1]
+  = \text{trung vị }e^{[[th]]}=[[exp(th)]] | một nửa ở dưới mức này
+  = E=e^{[[th]]+[[w*w]]/2}=[[exp(th+w*w/2)]] | trung bình bị vài số lớn kéo lên
+  # 0..30 0..0.35 [x|f]: curve exp(-((ln(x)-th)**2)/(2*w*w))/(x*w*sqrt(2*pi)), 0.02, 30 @1; dash exp(th),0,exp(th),0.35 @2; dash exp(th+w*w/2),0,exp(th+w*w/2),0.35 @3
 - **Beta**: $f(x)=\dfrac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)\Gamma(\beta)}x^{\alpha-1}(1-x)^{\beta-1}$, $\mu=\dfrac\alpha{\alpha+\beta}$, $\sigma^2=\dfrac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}$.
+  ~ Tỉ lệ ném trúng của một người là số từ 0 tới 1 mà ta chưa biết chắc. Thấy 7 lần trúng 3 lần trượt thì ta tin nó ở quanh 0.7.
+  > \alpha | giống như số lần trúng
+  > \beta | giống như số lần trượt
+  > \dfrac\alpha{\alpha+\beta} | tỉ lệ trúng trung bình
+  + a=7[1..20] b=3[1..20]
+  = \mu=\frac{[[a]]}{[[a+b]]}=[[a/(a+b)]] | càng nhiều lần thử, đỉnh càng nhọn
+  # 0..1 0..6 [tỉ lệ|f]: curve exp(lgamma(a+b)-lgamma(a)-lgamma(b))*x**(a-1)*(1-x)**(b-1), 0.002, 0.998 @1; dash a/(a+b),0,a/(a+b),6 @2
 # Ví dụ
 **Đề.** Ổ bi có tuổi thọ Weibull, $\beta=2$, $\delta=5000$ giờ. Tính xác suất chạy quá 6000 giờ, và tuổi mà 10% số ổ bi đã hỏng.
 

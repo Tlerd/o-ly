@@ -22,10 +22,37 @@ Chia cho hai độ lệch chuẩn để bỏ đơn vị: $\rho$ nằm giữa $-1
 **Cẩn thận**: độc lập suy ra $\rho=0$. Chiều ngược lại sai. Lấy $Y=X^2$ với $X$ đối xứng quanh 0: $\rho=0$ mà $Y$ hoàn toàn do $X$ quyết định.
 # Công thức
 - **Biên**: $f_X(x)=\sum_yf(x,y)$ hoặc $\displaystyle\int f(x,y)\,dy$.
+  ~ Bảng điểm có hai chiều: giới tính và môn thích. Chỉ quan tâm giới tính thì cộng cả dòng, ghi ra lề.
+  > \sum_y | cộng hết theo chiều không quan tâm
+  > f(x,y) | từng ô của bảng
+  + a=0.1[0..0.3/0.05] b=0.2[0..0.3/0.05] c=0.1[0..0.3/0.05]
+  = f_X(1)=[[a]]+[[b]]+[[c]]=[[a+b+c]] | tổng dòng thứ nhất, ghi ở lề
 - **Có điều kiện**: $f_{Y|x}(y)=\dfrac{f(x,y)}{f_X(x)}$.
+  ~ Chỉ nhìn một dòng của bảng, rồi phóng to dòng đó cho tổng bằng 1.
+  > f(x,y) | ô trong dòng đó
+  > f_X(x) | tổng cả dòng
+  + a=0.1[0.05..0.3/0.05] b=0.2[0.05..0.3/0.05]
+  = \frac{[[a]]}{[[a+b]]}=[[a/(a+b)]],\ \frac{[[b]]}{[[a+b]]}=[[b/(a+b)]] | dòng có hai ô, phóng to thành tổng 1
 - **Hiệp phương sai**: $\sigma_{XY}=E(XY)-\mu_X\mu_Y$.
+  ~ Trời nóng thì bán nhiều kem: hai thứ cùng lên cùng xuống, số này dương. Bán áo mưa và trời nắng thì ngược nhau, số này âm.
+  > E(XY) | trung bình của tích
+  > \mu_X\mu_Y | tích của hai trung bình, nếu không liên quan thì bằng nhau
+  + p=0.4[0..0.5/0.05]
+  = [[p]]-0.5\cdot0.5=[[p-0.25]] | $X$, $Y$ là 0 hoặc 1, mỗi thứ 50%, cùng bằng 1 với khả năng $[[p]]$
 - **Tương quan**: $\rho=\dfrac{\sigma_{XY}}{\sigma_X\sigma_Y}$, $-1\le\rho\le1$.
+  ~ Hiệp phương sai đổi khi đổi mét sang cm. Chia cho độ tản của từng thứ thì còn con số sạch, từ $-1$ tới 1.
+  > \sigma_{XY} | cùng lên cùng xuống cỡ nào
+  > \sigma_X\sigma_Y | bỏ đơn vị đo
+  > -1\le\rho\le1 | hai đầu là thẳng hàng tuyệt đối
+  + r=0.7[-1..1/0.1]
+  = \rho=[[r]] | vệt điểm hẹp dần khi gần $\pm1$
+  # -3..3 -3..3 [x|y]: param cos(t)*2, 2*(r*cos(t)+sqrt(1-r*r)*sin(t)), 0, 6.283 @1; param cos(t), r*cos(t)+sqrt(1-r*r)*sin(t), 0, 6.283 @1; line -3,-3*r,3,3*r @2
 - **Độc lập**: $f(x,y)=f_X(x)f_Y(y)$, khi đó $E(XY)=E(X)E(Y)$.
+  ~ Biết $X$ mà không đoán được gì thêm về $Y$ thì hai thứ độc lập. Ô nào cũng đúng bằng lề nhân lề.
+  > f_X(x) | số ở lề dòng
+  > f_Y(y) | số ở lề cột
+  + a=0.4[0..1/0.1] b=0.3[0..1/0.1]
+  = [[a]]\cdot[[b]]=[[a*b]] | ô này phải bằng số đó; một ô sai là không độc lập
 # Ví dụ
 **Đề.** $P(0,0)=0.4$, $P(0,1)=0.1$, $P(1,0)=0.2$, $P(1,1)=0.3$, viết theo thứ tự $(x,y)$. Tính $P(Y=1\mid X=1)$ và $\rho$.
 

@@ -20,8 +20,26 @@ Trước và sau trên cùng người. Mắt trái và mắt phải. Hai thiết
 Tung đồng xu để chọn đôi giày chạy trước. Không thì lượt sau chậm chỉ vì mệt.
 # Công thức
 - **Thống kê**: $t_0=\dfrac{\bar d}{s_D/\sqrt n}$, $n-1$ bậc, $n$ là số **cặp**.
+  ~ Cân trước và sau khi ăn kiêng, trên cùng một người. Chỉ nhìn hiệu của từng người thì chuyện ai mập ai ốm sẵn không còn làm rối.
+  > \bar d | trung bình mỗi người giảm bao nhiêu
+  > s_D | các hiệu tản cỡ nào
+  > \sqrt n | số người, không phải số lần cân
+  + d=1.5[0..5/0.1] s=2[0.5..5/0.5] n=16[4..50]
+  = t_0=\frac{[[d]]}{[[s]]/\sqrt{[[n]]}}=[[d/(s/sqrt(n))]] | $[[n-1]]$ bậc
 - **Khoảng tin cậy**: $\bar d\pm t_{\alpha/2,n-1}\dfrac{s_D}{\sqrt n}$.
+  ~ Mỗi người giảm trung bình bao nhiêu ký? Giăng lưới quanh hiệu trung bình.
+  > \bar d | tâm lưới
+  > t_{\alpha/2,n-1} | muốn chắc cỡ nào
+  > \dfrac{s_D}{\sqrt n} | mức lệch thường gặp
+  + d=1.5[0..5/0.1] s=2[0.5..5/0.5] n=16[4..50]
+  = [[d]]\pm[[tinv(0.975,n-1)*s/sqrt(n)]]=([[d-tinv(0.975,n-1)*s/sqrt(n)]];\ [[d+tinv(0.975,n-1)*s/sqrt(n)]]) | ký, tin cậy 95%
 - **Phương sai của hiệu**: $\sigma_D^2=\sigma_1^2+\sigma_2^2-2\rho\sigma_1\sigma_2$.
+  ~ Người nặng trước thì sau cũng nặng: hai lần cân đi cùng nhau. Lấy hiệu thì phần đi cùng tự hủy, còn lại rất ít nhiễu.
+  > 2\rho\sigma_1\sigma_2 | phần đi cùng nhau, được trừ bớt
+  > \sigma_1^2+\sigma_2^2 | nếu không ghép cặp thì phải chịu cả
+  + r=0.9[-1..1/0.1]
+  = 100+100-2\cdot[[r]]\cdot100=[[200-200*r]] | $\sigma_1=\sigma_2=10$; $\rho$ càng cao càng lợi
+  # -1..1 0..420 [ρ|phương sai hiệu]: curve 200-200*x; dot r,200-200*r @1
 # Ví dụ
 **Đề.** Chín dầm cầu, đo độ bền bằng hai phương pháp. $\bar d=0.2769$, $s_D=0.1350$. Hai phương pháp có khác nhau không?
 

@@ -21,9 +21,37 @@ Trung bình vẫn là $np$ với $p=\dfrac KN$. Phương sai nhỏ hơn nhị th
 Nếu lấy ít hơn khoảng 10% lô, việc không hoàn lại hầu như không ảnh hưởng.
 # Công thức
 - **Hình học**: $P(X=x)=(1-p)^{x-1}p$; $\mu=\dfrac1p$; $\sigma^2=\dfrac{1-p}{p^2}$.
+  ~ Gieo tới khi ra mặt 6. Ra ở lần thứ 4 nghĩa là trượt 3 lần rồi mới trúng. Mỗi lần 1/6 thì trung bình phải gieo 6 lần.
+  > (1-p)^{x-1} | trượt mọi lần trước
+  > p | rồi trúng
+  > \dfrac1p | trung bình phải thử bấy nhiêu lần
+  + p=0.2[0.05..0.9/0.05] x=3[1..20]
+  = [[1-p]]^{[[x-1]]}\cdot[[p]]=[[(1-p)**(x-1)*p]] | trúng đúng lần $[[x]]$
+  = \mu=[[1/p]] | số lần thử trung bình
+  # 0.3..20.7 0..1 [x|]: bars (1-p)**(k-1)*p, 1, 20; bars (1-p)**(k-1)*p, x, x @1
 - **Đuôi hình học**: $P(X>x)=(1-p)^x$.
+  ~ Thử 5 lần vẫn chưa trúng nghĩa là cả 5 lần đều trượt. Chỉ vậy thôi.
+  > 1-p | trượt một lần
+  > x | số lần liên tiếp
+  + p=0.2[0.05..0.9/0.05] x=5[0..20]
+  = [[1-p]]^{[[x]]}=[[(1-p)**x]] | $[[x]]$ lần đầu đều trượt
 - **Nhị thức âm**: $P(X=x)=\binom{x-1}{r-1}(1-p)^{x-r}p^r$; $\mu=\dfrac rp$; $\sigma^2=\dfrac{r(1-p)}{p^2}$.
+  ~ Bán vé tới khi đủ 3 khách. Khách thứ 3 phải là người cuối cùng, còn 2 khách kia nằm đâu cũng được trong các lần trước.
+  > \binom{x-1}{r-1} | chỗ của các lần trúng trước đó
+  > p^r | trúng $r$ lần
+  > (1-p)^{x-r} | trượt các lần còn lại
+  > \dfrac rp | trung bình, gấp $r$ lần chờ một người
+  + r=3[1..5] p=0.4[0.1..0.9/0.05] x=7[5..25]
+  = [[C(x-1,r-1)]]\cdot[[1-p]]^{[[x-r]]}\cdot[[p]]^{[[r]]}=[[C(x-1,r-1)*(1-p)**(x-r)*p**r]] | trúng lần thứ $[[r]]$ ở lượt $[[x]]$
+  = \mu=[[r/p]] | số lượt trung bình
 - **Siêu bội**: $P(X=x)=\dfrac{\binom Kx\binom{N-K}{n-x}}{\binom Nn}$; $\mu=np$; $\sigma^2=np(1-p)\dfrac{N-n}{N-1}$.
+  ~ Bốc 5 viên bi từ túi 20 viên, không bỏ lại. Bốc rồi thì túi vơi đi, nên các lần bốc ảnh hưởng nhau.
+  > \binom Kx | chọn trong số bi đỏ
+  > \binom{N-K}{n-x} | chọn trong số bi khác màu
+  > \binom Nn | mọi cách bốc
+  > \dfrac{N-n}{N-1} | bớt thất thường vì không bỏ lại
+  + K=8[5..15] n=5[1..5] x=2[0..5]
+  = \frac{[[C(K,x)]]\cdot[[x>n?0:C(20-K,n-x)]]}{[[C(20,n)]]}=[[x>n?0:C(K,x)*C(20-K,n-x)/C(20,n)]] | đúng $[[x]]$ đỏ; túi 20 viên có $[[K]]$ đỏ, bốc $[[n]]$
 # Ví dụ
 **Đề.** Hộp 20 chip có 4 chip lỗi. Lấy 5 chip không hoàn lại. Tính xác suất không gặp chip lỗi.
 

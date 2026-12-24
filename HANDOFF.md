@@ -37,19 +37,9 @@ Bài mẫu để theo giọng văn và độ dài: `content/dai-so/khu-gauss.md`
 Cảnh nằm trong `scripts/video.html`, vẽ theo thời gian `t`. Dựng: `node scripts/video.mjs [id]`. Xem ảnh tĩnh trước: `node scripts/video.mjs --still svd 1,6,11` (ghi vào `data/`).
 Có 5 video: `svd`, `epicycle`, `euler`, `kepler`, `leo-doc`.
 
-## Đang làm: bấm công thức là có giải thích
-Yêu cầu: "công thức nào, ấn một phát là có giải thích như vậy luôn" (kiểu video: tô màu, thay số từng bước, ví dụ thật, hình). Không phải làm thêm phim riêng.
-Phạm vi: cả 523 gạch đầu dòng trong mục `# Công thức` của 129 bài. Cùng công thức đó xuất hiện chỗ khác trong bài thì cũng bấm được.
-Dữ liệu nằm ngay dưới gạch đầu dòng, thụt 2 dấu cách:
-
-    - **Tên**: $công thức$.
-      ~ Một hoặc hai câu, nói bằng chuyện đời thường.
-      > mẩu tex | ý nghĩa            (mỗi mẩu một màu, mẩu phải có trong công thức)
-      + a=2[0..5] n=3[1..9/1]        (thanh kéo; dùng trong [[ ]] như phần câu hỏi)
-      = tex có [[biểu thức]] | lời cho bước đó
-      # plot -2..4: x**2; 2*a*x-a*a . a,a*a   (hình nhỏ, tùy chọn)
-
-`npm run check` phải báo lỗi khi: thiếu `~`, thiếu `>`, mẩu tex không có trong công thức, KaTeX lỗi, biểu thức ra NaN.
+## Bấm công thức là có giải thích (xong)
+Người dùng muốn: bấm công thức nào thì công thức đó tự giải thích kiểu video (tô màu, chuyện thật, thay số, hình), không phải làm thêm phim riêng.
+Đủ 523 công thức của 129 bài. Đọc và vẽ: `server/explain.ts`. Giao diện: `web/src/formulas.tsx`. Cách viết: cuối `docs/CONTENT.md`.
 
 ## Phim ngắn
 14 phim chạy trong trang, tua và đổi số được. Trình phát `web/src/stories/index.tsx`, cảnh `scenes.ts`, bút vẽ `pen.ts`, test `server/stories.test.ts`. Cách làm phim mới: cuối `docs/CONTENT.md`.

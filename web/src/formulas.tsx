@@ -9,7 +9,7 @@ const COLORS = [C.yellow, C.blue, C.pink, C.green, '#CDB4FF', '#FFB87A'];
 const tex = (s: string, block = false) => katex.renderToString((block ? '' : '\\displaystyle ') + s, { throwOnError: false, displayMode: block, strict: 'ignore' });
 const nice = (span: number) => { const p = 10 ** Math.floor(Math.log10(span / 6)), m = span / 6 / p; return (m > 5 ? 10 : m > 2 ? 5 : m > 1 ? 2 : 1) * p; };
 
-function Figure({ src, env }: { src: string; env: Record<string, number> }) {
+export function Figure({ src, env }: { src: string; env: Record<string, number> }) {
   const ref = useRef<HTMLCanvasElement>(null), [ready, setReady] = useState(false);
   useEffect(() => { document.fonts.load('18px Andika', 'aăđ').then(() => setReady(true)); }, []);
   const fig = useMemo(() => figure(src, env), [src, env]);
@@ -60,7 +60,7 @@ function Explain({ f, note }: { f: Formula; note: Note }) {
 function Row({ f }: { f: Formula }) {
   const [open, setOpen] = useState(false);
   if (!f.note) return <li><Text>{f.head}</Text></li>;
-  return <li className={open ? 'open' : undefined}><button className="ask" aria-expanded={open} onClick={() => setOpen(!open)}><Text inline>{f.head}</Text><span className="hint">{open ? 'Đóng' : 'Giải thích'}</span></button>
+  return <li className={open ? 'open' : undefined}><button className="ask" aria-expanded={open} onClick={() => setOpen(!open)}><Text inline>{f.head}</Text><span className="more">{open ? 'Đóng' : 'Giải thích'}</span></button>
     {open && <Explain f={f} note={f.note} />}</li>;
 }
 export const FormulaList = ({ children }: { children: string }) => { const list = useMemo(() => parseFormulas(children), [children]); return <ul className="formulas">{list.map((f, i) => <Row key={i} f={f} />)}</ul>; };
@@ -72,7 +72,7 @@ export function FormulaPopup({ source, root }: { source: string; root: React.Ref
   useEffect(() => {
     const find = () => root.current?.querySelectorAll<HTMLElement>('.text .katex').forEach((k) => {
       if (k.closest('.formulas, dialog, .paper, .board') || k.classList.contains('ask')) return;
-      const f = known.get(bare(k.querySelector('annotation')?.textContent ?? '')); if (!f) return;
+      const b = bare(k.querySelector('annotation')?.textContent ?? ''), f = known.get(b) ?? (b.length > 11 ? [...known].find(([s]) => s.length > 11 && (s.includes(b) || b.includes(s)))?.[1] : undefined); if (!f) return;
       k.classList.add('ask'); k.tabIndex = 0; k.role = 'button'; k.title = 'Bấm để xem giải thích';
       k.onclick = () => setOpen(f); k.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(f); } };
     });
@@ -80,5 +80,5 @@ export function FormulaPopup({ source, root }: { source: string; root: React.Ref
   }, [known]);
   useEffect(() => { if (open) dialog.current?.showModal(); }, [open]);
   return open && <dialog ref={dialog} className="formulas" aria-label="Giải thích công thức" onClose={() => setOpen(null)} onClick={(e) => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
-    <Explain f={open} note={open.note!} /><button autoFocus onClick={() => dialog.current?.close()}>Đóng</button></dialog>;
+    <button className="close" onClick={() => dialog.current?.close()}>Đóng</button><Explain f={open} note={open.note!} /></dialog>;
 }

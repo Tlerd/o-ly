@@ -24,10 +24,36 @@ Poisson có trung bình **bằng** phương sai. Nếu số liệu có phương 
 Khi $n$ lớn và $p$ nhỏ, tính Poisson với $\lambda=np$ dễ hơn nhiều mà kết quả gần như nhau.
 # Công thức
 - **Xác suất**: $P(X=x)=\dfrac{e^{-\lambda}\lambda^x}{x!}$, $x=0,1,2,\dots$
+  ~ Quán nhỏ trung bình 4 khách mỗi giờ. Giờ này có đúng 6 khách không? Khách tới lẻ tẻ, không hẹn nhau, thì dùng Poisson.
+  > \lambda^x | trung bình $\lambda$ lần, ta hỏi $x$ lần
+  > x! | không phân biệt ai tới trước
+  > e^{-\lambda} | chỉnh cho tổng bằng 1
+  + lam=4[0.5..12/0.5] x=6[0..20]
+  = \frac{e^{-[[lam]]}\cdot[[lam]]^{[[x]]}}{[[x]]!}=[[pois(x,lam)]] | đúng $[[x]]$ khách
+  # -0.7..20.7 0..0.65 [khách|]: bars pois(k,lam), 0, 20; bars pois(k,lam), x, x @1
 - **Trung bình và phương sai**: $\mu=\lambda$, $\sigma^2=\lambda$.
+  ~ Trung bình 9 khách thì thường lệch khoảng 3 khách. Chỉ một số $\lambda$ cho cả trung bình lẫn độ thất thường.
+  > \mu=\lambda | trung bình
+  > \sigma^2=\lambda | phương sai cũng bằng đó
+  + lam=9[1..25]
+  = \sigma=\sqrt{[[lam]]}=[[sqrt(lam)]] | thường ở giữa $[[lam-sqrt(lam)]]$ và $[[lam+sqrt(lam)]]$
 - **Không có gì xảy ra**: $P(X=0)=e^{-\lambda}$.
+  ~ Trung bình 3 cuộc gọi mỗi giờ. Khả năng một giờ yên tĩnh hoàn toàn là khoảng 5%.
+  > e^{-\lambda} | càng đông khách càng khó yên tĩnh
+  + lam=3[0..8/0.5]
+  = e^{-[[lam]]}=[[exp(-lam)]] | không có cuộc gọi nào
+  # 0..8 0..1.1 [λ|]: curve exp(-x); dot lam,exp(-lam) @1
 - **Đổi khoảng**: $\lambda_T=\lambda T$.
+  ~ Một giờ 4 khách thì ba giờ 12 khách, nửa giờ 2 khách. Đổi khoảng thì phải đổi $\lambda$ trước khi tính.
+  > \lambda | số trung bình mỗi giờ
+  > T | số giờ đang xét
+  + lam=4[1..10] T=3[0.5..8/0.5]
+  = [[lam]]\cdot[[T]]=[[lam*T]] | khách trong $[[T]]$ giờ
 - **Cộng**: hai Poisson độc lập cộng lại vẫn là Poisson, trung bình $\lambda_1+\lambda_2$.
+  ~ Khách nam trung bình 2 người mỗi giờ, khách nữ 3 người. Gộp lại vẫn là khách tới lẻ tẻ, trung bình 5.
+  > \lambda_1+\lambda_2 | cộng thẳng hai trung bình
+  + a=2[0..8] b=3[0..8]
+  = [[a]]+[[b]]=[[a+b]] | khách mỗi giờ
 # Ví dụ
 **Đề.** Dây đồng có trung bình 2.3 vết lỗi mỗi mm. Tính xác suất có đúng 2 vết trong 1 mm, và ít nhất 1 vết trong 2 mm.
 

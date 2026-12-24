@@ -20,9 +20,35 @@ Chờ sự kiện thứ $r$ là cộng $r$ lần chờ mũ. Kết quả là phâ
 "Sự kiện thứ $r$ tới sau thời điểm $x$" nghĩa là "tới $x$ mới có ít hơn $r$ sự kiện". Đổi về tổng Poisson, khỏi phải tích phân.
 # Công thức
 - **Mũ**: $f(x)=\lambda e^{-\lambda x}$, $P(X>x)=e^{-\lambda x}$, $\mu=\sigma=\dfrac1\lambda$.
+  ~ Chờ chuyến taxi tiếp theo. Chờ ngắn thì hay gặp, chờ rất lâu thì hiếm dần. Tới 4 chuyến mỗi giờ thì trung bình chờ 1/4 giờ.
+  > \lambda | mỗi giờ tới bao nhiêu lần
+  > e^{-\lambda x} | khả năng tới giờ vẫn chưa có gì
+  > \dfrac1\lambda | thời gian chờ trung bình
+  + lam=0.5[0.1..2/0.1] x=2[0..10/0.5]
+  = P(X>[[x]])=e^{-[[lam*x]]}=[[exp(-lam*x)]] | còn phải chờ quá $[[x]]$
+  = \mu=[[1/lam]] | chờ trung bình
+  # 0..10 0..1.1 [x|f]: area lam*exp(-lam*x), x, 10 @1; curve lam*exp(-lam*x)
 - **Không trí nhớ**: $P(X>s+t\mid X>s)=e^{-\lambda t}$.
+  ~ Đã chờ 20 phút rồi thì taxi có "sắp tới" hơn không? Không. Taxi không biết bạn đã chờ bao lâu.
+  > X>s | đã chờ $s$ rồi
+  > t | chờ thêm $t$ nữa
+  > e^{-\lambda t} | chỉ phụ thuộc $t$, không còn $s$
+  + lam=0.5[0.1..2/0.1] s=3[0..10/0.5] t=2[0..6/0.5]
+  = \frac{e^{-[[lam*(s+t)]]}}{e^{-[[lam*s]]}}=e^{-[[lam*t]]}=[[exp(-lam*t)]] | kéo $s$ thì kết quả không đổi
 - **Gamma**: $f(x)=\dfrac{\lambda^rx^{r-1}e^{-\lambda x}}{\Gamma(r)}$, $\mu=\dfrac r\lambda$, $\sigma^2=\dfrac r{\lambda^2}$.
+  ~ Chờ tới khách thứ 3 là chờ ba lần nối nhau. Trung bình gấp 3, và ít khi nào quá nhanh.
+  > r | chờ bao nhiêu lần xảy ra
+  > \lambda | mỗi giờ bao nhiêu lần
+  > \Gamma(r) | với $r$ nguyên là $(r-1)!$
+  + r=3[1..8/0.5] lam=1[0.5..3/0.5]
+  = \mu=\frac{[[r]]}{[[lam]]}=[[r/lam]],\ \sigma=[[sqrt(r)/lam]] | giờ
+  # 0..14 0..1 [x|f]: curve lam**r*x**(r-1)*exp(-lam*x)/gamma(r), 0.01, 14 @1; dash r/lam,0,r/lam,1 @2
 - **Erlang**: $P(X>x)=\displaystyle\sum_{k=0}^{r-1}\dfrac{e^{-\lambda x}(\lambda x)^k}{k!}$.
+  ~ "Khách thứ $r$ chưa tới" cũng có nghĩa là "mới có nhiều nhất $r-1$ khách". Vậy đếm bằng Poisson là xong.
+  > \lambda x | số khách trung bình tới lúc $x$
+  > \sum_{k=0}^{r-1} | mới có từ 0 tới $r-1$ khách
+  + r=3[1..8] lam=1[0.5..3/0.5] x=2[0.5..8/0.5]
+  = [[range(0,r-1).reduce((s,k)=>s+pois(k,lam*x),0)]] | khách thứ $[[r]]$ chưa tới sau $[[x]]$ giờ
 # Ví dụ
 **Đề.** Khách vào tiệm trung bình 6 người mỗi giờ. Tính xác suất chờ hơn 15 phút mới có khách, và xác suất khách thứ ba tới sau 30 phút.
 

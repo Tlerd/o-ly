@@ -23,9 +23,37 @@ Muốn sai số không quá $E$: $n=\left(\dfrac{z\sigma}E\right)^2$, luôn làm
 Chỉ quan tâm "ít nhất bao nhiêu" thì dồn cả $\alpha$ về một phía, dùng $z_\alpha$ thay vì $z_{\alpha/2}$.
 # Công thức
 - **Biết $\sigma$**: $\bar x\pm z_{\alpha/2}\dfrac\sigma{\sqrt n}$.
+  ~ Bắt cá bằng lưới thay vì bằng lao. Lưới rộng thì dễ trúng, nhưng nói chung chung hơn. Làm 100 lần thì khoảng 95 lần lưới trùm được số thật.
+  > \bar x | tâm lưới
+  > z_{\alpha/2} | muốn chắc hơn thì số này lớn hơn
+  > \dfrac\sigma{\sqrt n} | trung bình thường lệch cỡ này
+  + z=1.96[1..3/0.02] n=25[4..200]
+  = 100\pm[[z]]\cdot\frac{10}{\sqrt{[[n]]}}=100\pm[[z*10/sqrt(n)]] | $\sigma=10$; chắc $[[(2*Phi(z)-1)*100]]\%$
+  # 80..120 -1..1.4 bare: line 80,0,120,0; line 100-z*10/sqrt(n),0.3,100+z*10/sqrt(n),0.3 @1; dot 100,0.3 @2
 - **Không biết $\sigma$**: $\bar x\pm t_{\alpha/2,\,n-1}\dfrac s{\sqrt n}$, tổng thể gần chuẩn.
+  ~ Không biết độ tản thật, phải đoán từ mẫu. Thêm một điều không chắc nên lưới phải rộng hơn chút.
+  > t_{\alpha/2,\,n-1} | thay $z$, lớn hơn khi mẫu ít
+  > s | độ tản đoán từ mẫu
+  > \sqrt n | đo nhiều thì hẹp lại
+  + n=5[2..60] s=10[1..20]
+  = t=[[tinv(0.975,n-1)]] | so với $z=1.96$; mẫu càng ít càng rộng
+  = \pm[[tinv(0.975,n-1)*s/sqrt(n)]] | nửa bề rộng lưới, tin cậy 95%
+  # 1..60 1.5..5 [n|t]: curve tinv(0.975,x-1), 3, 60; dash 1,1.96,60,1.96 @1; dot n,tinv(0.975,n-1) @2
 - **Cỡ mẫu**: $n=\left(\dfrac{z_{\alpha/2}\,\sigma}E\right)^2$, làm tròn lên.
+  ~ Muốn lưới hẹp cỡ $E$ thì phải đo bao nhiêu lần? Hẹp gấp đôi thì phải đo gấp bốn.
+  > z_{\alpha/2} | muốn chắc cỡ nào
+  > \sigma | dữ liệu tản cỡ nào
+  > E | sai tối đa cho phép
+  + s=10[1..20] E=2[0.5..5/0.5]
+  = n=\left(\frac{1.96\cdot[[s]]}{[[E]]}\right)^2=[[(1.96*s/E)**2]]\to[[ceil((1.96*s/E)**2)]] | làm tròn lên cho chắc
 - **Hệ số hay dùng**: $z_{0.05}=1.645$, $z_{0.025}=1.96$, $z_{0.005}=2.576$.
+  ~ Ba số hay dùng, tương ứng tin cậy 90%, 95% và 99%. Càng muốn chắc thì vạch càng ra xa.
+  > 1.645 | bỏ 5% mỗi bên
+  > 1.96 | bỏ 2.5% mỗi bên
+  > 2.576 | bỏ 0.5% mỗi bên
+  + z=1.96[0.5..3/0.02]
+  = \text{giữa hai vạch }[[(2*Phi(z)-1)*100]]\% | phần nằm trong
+  # -4..4 0..0.45 [z|]: area exp(-x*x/2)/sqrt(2*pi), -z, z @1; curve exp(-x*x/2)/sqrt(2*pi)
 # Ví dụ
 **Đề.** Đo 16 viên gạch: $\bar x=52$ MPa, $s=4$ MPa. Tìm khoảng tin cậy 95% cho $\mu$.
 

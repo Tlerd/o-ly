@@ -23,9 +23,31 @@ Không đủ mẻ trong một ngày: chia hai khối, hy sinh tương tác bậc
 **Độ phân giải** III: hiệu ứng chính dính tương tác đôi. IV: chính không dính đôi. V: an toàn cho cả tương tác đôi.
 # Công thức
 - **Hiệu ứng** $=\dfrac{\text{tương phản}}{n2^{k-1}}$; $SS=\dfrac{(\text{tương phản})^2}{n2^k}$.
+  ~ Bật tắt từng công tắc: lấy tổng điểm lúc bật trừ tổng điểm lúc tắt. Chia trung bình thì biết công tắc đó đáng giá bao nhiêu.
+  > \text{tương phản} | tổng lúc bật trừ tổng lúc tắt
+  > n2^{k-1} | số lần bật, để lấy trung bình
+  > n2^k | tổng số lần thử
+  + c=48[-60..60/4] n=2[1..4] k=3[2..5]
+  = \text{hiệu ứng}=\frac{[[c]]}{[[n*2**(k-1)]]}=[[c/(n*2**(k-1))]] | bật lên thì thay đổi bấy nhiêu
+  = SS=\frac{[[c]]^2}{[[n*2**k]]}=[[c*c/(n*2**k)]] | để đem so với nhiễu
 - **Hệ số hồi quy** $=\dfrac{\text{hiệu ứng}}2$.
+  ~ Từ tắt ($-1$) tới bật ($+1$) là hai bước. Hệ số tính cho một bước nên bằng một nửa.
+  > \text{hiệu ứng} | thay đổi khi đi cả hai bước
+  > 2 | từ $-1$ tới $+1$ là 2 đơn vị
+  + e=12[-20..20]
+  = \frac{[[e]]}2=[[e/2]] | độ dốc trong phương trình
+  # -1.4..1.4 -12..12 [x|y]: line -1.4,-0.7*e,1.4,0.7*e @1; dot -1,-e/2,1,e/2 @2
 - **Phân số**: $2^{k-p}$ mẻ; trùng tên: nhân với hệ thức xác định, $A\cdot A=I$.
+  ~ 7 công tắc thì có 128 kiểu bật tắt, thử hết quá tốn. Thử một phần thôi, đổi lại vài hiệu ứng dính vào nhau, không tách được.
+  > 2^{k-p} | số mẻ phải làm
+  > A\cdot A=I | một công tắc nhân chính nó thì tự hủy
+  + k=5[3..8] p=1[0..2]
+  = 2^{[[k]]-[[p]]}=[[2**(k-p)]]\text{ mẻ thay cho }[[2**k]] | với $I=ABC$ thì $A=BC$: hai hiệu ứng này dính nhau
 - **Độ phân giải**: độ dài từ ngắn nhất trong hệ thức xác định.
+  ~ Hai hiệu ứng chính dính nhau thì rất tệ. Hiệu ứng chính dính với tương tác ba yếu tố thì gần như vô hại. Từ càng dài càng an toàn.
+  > độ dài từ ngắn nhất | càng dài thì những thứ quan trọng càng khó dính nhau
+  + r=4[3..6]
+  = \text{hiệu ứng chính dính với tương tác }[[r-1]]\text{ yếu tố} | độ phân giải $[[r]]$
 # Ví dụ
 **Đề.** $2^2$, $n=1$: $(1)=20$, $a=40$, $b=30$, $ab=52$. Tìm các hiệu ứng.
 

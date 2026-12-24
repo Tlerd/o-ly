@@ -27,9 +27,35 @@ Với mẫu lớn: gần như không chệch, phương sai gần nhỏ nhất c�
 Có niềm tin trước về $\theta$ thì kết hợp nó với số liệu. Kết quả là trung bình có trọng số giữa niềm tin cũ và số liệu mới. Số liệu nhiều thì niềm tin cũ mờ dần.
 # Công thức
 - **Độ chệch**: $E(\hat\Theta)-\theta$; **MSE** $=V(\hat\Theta)+\text{chệch}^2$.
+  ~ Hai xạ thủ. Người A bắn chụm nhưng lệch hẳn sang góc, người B quanh tâm nhưng tản mác. Sai tổng cộng gồm cả lệch và tản.
+  > E(\hat\Theta)-\theta | tâm chùm đạn cách hồng tâm bao xa
+  > V(\hat\Theta) | chùm đạn tản bao nhiêu
+  > \text{chệch}^2 | độ lệch, bình phương để cùng đơn vị
+  + b=2[-3..3/0.5] v=1[0.2..4/0.2]
+  = MSE=[[v]]+([[b]])^2=[[v+b*b]] | sai tổng cộng
+  # -5..5 -3.6..3.6 bare: circle 0,0,3; circle 0,0,1; circle b,0,sqrt(v) @1; line 0,0,b,0 @2; dot 0,0 @3
 - **Hợp lý**: $L(\theta)=\prod f(x_i;\theta)$, giải $\dfrac{d\ln L}{d\theta}=0$.
+  ~ Có vết chân trong vườn. Ai trong các nghi phạm khớp với vết chân nhất? Chọn $\theta$ làm cho dữ liệu đã thấy dễ xảy ra nhất.
+  > \prod f(x_i;\theta) | khả năng thấy đúng bộ dữ liệu này
+  > \dfrac{d\ln L}{d\theta} | bằng 0 là đang ở đỉnh
+  + k=7[1..9] p=0.5[0.05..0.95/0.05]
+  = L=[[p]]^{[[k]]}\cdot[[1-p]]^{[[10-k]]}=[[p**k*(1-p)**(10-k)]] | thấy $[[k]]$ ngửa trong 10 lần tung; đỉnh ở $\frac{[[k]]}{10}$
+  # 0..1 0..1.15 [p|L so với đỉnh]: curve (x*10/k)**k*((1-x)*10/(10-k))**(10-k) @1; dot p,(p*10/k)**k*((1-p)*10/(10-k))**(10-k) @2; dash k/10,0,k/10,1.1 @3
 - **MLE quen thuộc**: Bernoulli $\hat p=\bar x$; mũ $\hat\lambda=\dfrac1{\bar x}$; chuẩn $\hat\mu=\bar x$, $\hat\sigma^2=\dfrac{\sum(x_i-\bar x)^2}n$.
+  ~ Những đáp án nghe rất tự nhiên: tỉ lệ thật đoán bằng tỉ lệ thấy được, trung bình thật đoán bằng trung bình mẫu.
+  > \bar x | tỉ lệ hoặc trung bình thấy được
+  > \dfrac1{\bar x} | chờ trung bình 5 phút thì mỗi phút 1/5 lần
+  > \dfrac{\sum(x_i-\bar x)^2}n | chia $n$, hơi nhỏ hơn thật một chút
+  + m=5[1..20]
+  = \hat\lambda=\frac1{[[m]]}=[[1/m]] | mỗi phút, khi chờ trung bình $[[m]]$ phút
 - **Bayes cho trung bình chuẩn**: $\hat\mu=\dfrac{(\sigma^2/n)\mu_0+\sigma_0^2\bar x}{\sigma_0^2+\sigma^2/n}$.
+  ~ Trước khi đo bạn đã có ý kiến sẵn. Đo ít thì vẫn tin ý kiến cũ, đo nhiều thì tin số liệu. Kết quả nằm giữa hai bên.
+  > \mu_0 | ý kiến có sẵn
+  > \bar x | số liệu vừa đo
+  > \sigma_0^2 | ý kiến cũ mơ hồ cỡ nào
+  + n=4[1..50] x=10[0..20]
+  = \hat\mu=\frac{([[4/n]])\cdot5+1\cdot[[x]]}{1+[[4/n]]}=[[(4/n*5+x)/(1+4/n)]] | $\mu_0=5$, $\sigma_0=1$, $\sigma=2$
+  # -1..21 -1..1.5 bare: line 0,0,20,0; dot 5,0 @1; dot x,0 @2; dot (4/n*5+x)/(1+4/n),0.3 @3; text 5,-0.5,'ý kiến cũ' @1; text x,-0.8,'số liệu' @2
 # Ví dụ
 **Đề.** Thời gian chờ 5 khách: 2, 5, 1, 8, 4 phút, theo phân phối mũ. Tìm $\hat\lambda$ bằng hợp lý cực đại.
 

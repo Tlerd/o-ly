@@ -18,9 +18,32 @@ $H_0$ đúng thì hai tổng gần bằng nhau. Cần phân phối đối xứng
 Số liệu gần chuẩn: $t$ mạnh nhất. Đối xứng, đuôi dày: Wilcoxon, mất rất ít lực so với $t$ ngay cả khi số liệu chuẩn thật. Lệch mạnh hoặc chỉ có thứ bậc: kiểm định dấu.
 # Công thức
 - **Dấu**: $R^+\sim B(n,\frac12)$; $p=2P(R\le\min(R^+,R^-))$ (hai phía).
+  ~ Không cần biết hơn bao nhiêu, chỉ đếm ai hơn. Nếu hai loại trà ngon như nhau thì giống tung đồng xu.
+  > R^+ | số người thấy loại A ngon hơn
+  > B(n,\frac12) | tung $n$ đồng xu
+  > \min(R^+,R^-) | bên ít phiếu hơn
+  + n=12[6..30] r=2[0..6]
+  = p=2\cdot[[range(0,Math.min(r,floor(n/2))).reduce((s,k)=>s+binom(k,n,0.5),0)]]=[[Math.min(1,2*range(0,Math.min(r,floor(n/2))).reduce((s,k)=>s+binom(k,n,0.5),0))]] | bên ít phiếu có $[[r]]$ trong $[[n]]$ phiếu
 - **Wilcoxon**: $W^++W^-=\dfrac{n(n+1)}2$.
+  ~ Xếp hạng độ lệch từ nhỏ tới lớn: 1, 2, 3 tới $n$. Phe hơn và phe kém chia nhau các hạng, cộng lại không đổi.
+  > W^+ | tổng hạng của phe hơn
+  > W^- | tổng hạng của phe kém
+  > \dfrac{n(n+1)}2 | tổng $1+2+\dots+n$
+  + n=8[4..15] w=6[0..10]
+  = [[w]]+[[n*(n+1)/2-w]]=[[n*(n+1)/2]] | một phe quá ít thì đáng nghi
 - **Mẫu lớn** ($n>20$): $\mu_W=\dfrac{n(n+1)}4$, $\sigma_W^2=\dfrac{n(n+1)(2n+1)}{24}$.
+  ~ Nếu không ai hơn ai thì mỗi phe được một nửa tổng hạng. Nhiều người thì hình chuông lo phần còn lại.
+  > \dfrac{n(n+1)}4 | một nửa tổng hạng
+  > \dfrac{n(n+1)(2n+1)}{24} | độ tản quanh mức đó
+  + n=25[20..60] w=100[50..200/5]
+  = \mu=[[n*(n+1)/4]],\ \sigma=[[sqrt(n*(n+1)*(2*n+1)/24)]] | khi không ai hơn ai
+  = z=[[(w-n*(n+1)/4)/sqrt(n*(n+1)*(2*n+1)/24)]] | với $W=[[w]]$
 - **Dấu, mẫu lớn**: $z_0=\dfrac{R^+-0.5n}{0.5\sqrt n}$.
+  ~ Tung 100 đồng xu mong 50 ngửa, thường lệch 5. Số phiếu cũng vậy.
+  > 0.5n | mong đợi một nửa
+  > 0.5\sqrt n | mức lệch thường gặp
+  + r=62[30..70] n=100[80..140/10]
+  = z_0=\frac{[[r]]-[[n/2]]}{[[sqrt(n)/2]]}=[[(r-n/2)/(sqrt(n)/2)]] | quá 2 là khó do hên xui
 # Ví dụ
 **Đề.** 20 mẫu thép, 14 mẫu bền hơn 2000, 6 mẫu thấp hơn. Kiểm định trung vị bằng 2000, hai phía.
 

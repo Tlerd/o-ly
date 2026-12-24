@@ -24,10 +24,41 @@ Nhị thức có hai kết quả. Nhiều kết quả (loại A, B, C) thì dùn
 Mật độ hình quả đồi, đường đồng mức là elip, nghiêng theo $\rho$. Riêng trường hợp này, $\rho=0$ **đủ** để kết luận độc lập.
 # Công thức
 - **Trung bình**: $E\left(\sum c_iX_i\right)=\sum c_i\mu_i$.
+  ~ Mua 2 ly trà và 3 cái bánh. Tiền trung bình là 2 lần trà trung bình cộng 3 lần bánh trung bình, dù giá có liên quan nhau hay không.
+  > c_i | mua bao nhiêu
+  > \mu_i | giá trung bình
+  + a=2[0..5] b=3[0..5]
+  = [[a]]\cdot30+[[b]]\cdot20=[[30*a+20*b]] | trà trung bình 30, bánh trung bình 20 nghìn
 - **Phương sai**: $V\left(\sum c_iX_i\right)=\sum c_i^2\sigma_i^2+2\sum_{i<j}c_ic_j\sigma_{ij}$.
+  ~ Bỏ trứng vào hai giỏ. Hai giỏ hay rơi cùng lúc thì vẫn nguy hiểm, một rơi một không thì bù nhau. Số hạng cuối đo điều đó.
+  > c_i^2\sigma_i^2 | rủi ro riêng của từng giỏ
+  > \sigma_{ij} | hai giỏ cùng rơi hay bù nhau
+  > 2 | mỗi cặp tính hai chiều
+  + r=0[-1..1/0.1]
+  = 0.25\cdot4+0.25\cdot4+2\cdot0.25\cdot[[4*r]]=[[2+2*r]] | nửa vốn mỗi giỏ, $\sigma=2$, tương quan $[[r]]$
+  # -1..1 0..4.4 [tương quan|rủi ro]: curve 2+2*x; dot r,2+2*r @1
 - **Trung bình mẫu**: $E(\bar X)=\mu$, $V(\bar X)=\dfrac{\sigma^2}n$.
+  ~ Hỏi một người thì hên xui, hỏi 100 người rồi lấy trung bình thì chắc hơn nhiều. Tâm không đổi, chỉ hẹp lại.
+  > \mu | trung bình vẫn đúng chỗ
+  > \dfrac{\sigma^2}n | hỏi thêm người thì bớt thất thường
+  + n=4[1..50]
+  = \sigma_{\bar X}=\frac{1}{\sqrt{[[n]]}}=[[1/sqrt(n)]] | khi $\sigma=1$
+  # -4..4 0..3 [x|f]: curve exp(-x*x/2)/sqrt(2*pi); curve sqrt(n)*exp(-n*x*x/2)/sqrt(2*pi) @1
 - **Đa thức**: $P=\dfrac{n!}{x_1!\cdots x_k!}p_1^{x_1}\cdots p_k^{x_k}$.
+  ~ Gieo 6 lần xúc xắc: đúng 2 lần ra 6, 1 lần ra 5, 3 lần ra số khác. Giống nhị thức nhưng nhiều hơn hai loại kết quả.
+  > \dfrac{n!}{x_1!\cdots x_k!} | số kịch bản
+  > p_1^{x_1} | loại 1 xảy ra $x_1$ lần
+  > p_k^{x_k} | loại cuối xảy ra $x_k$ lần
+  + a=2[0..3] b=1[0..3]
+  = \frac{6!}{[[a]]!\,[[b]]!\,[[6-a-b]]!}\left(\tfrac16\right)^{[[a+b]]}\left(\tfrac46\right)^{[[6-a-b]]}=[[720/(fact(a)*fact(b)*fact(6-a-b))*(1/6)**(a+b)*(4/6)**(6-a-b)]] | 6 lần gieo
 - **Chuẩn hai chiều**: $E(Y|x)=\mu_Y+\rho\dfrac{\sigma_Y}{\sigma_X}(x-\mu_X)$, $V(Y|x)=\sigma_Y^2(1-\rho^2)$.
+  ~ Bố cao thì con thường cao, nhưng không cao bằng tỉ lệ đó. Con cái bị kéo về phía trung bình, vì $\rho$ nhỏ hơn 1.
+  > \rho | liên quan chặt cỡ nào
+  > x-\mu_X | bố hơn trung bình bao nhiêu
+  > 1-\rho^2 | phần vẫn không đoán được
+  + r=0.5[-1..1/0.1] x=180[150..190/5]
+  = 170+[[r]]\cdot([[x]]-170)=[[170+r*(x-170)]] | cm, đoán chiều cao con khi bố cao $[[x]]$
+  # 150..190 150..190 [bố|con]: line 150,170-20*r,190,170+20*r @1; dash 150,150,190,190; dot x,170+r*(x-170) @2
 # Ví dụ
 **Đề.** Trục có đường kính chuẩn $\mu=9.95$, $\sigma=0.02$ mm. Lỗ chuẩn $\mu=10$, $\sigma=0.03$ mm. Xác suất trục không lọt lỗ?
 

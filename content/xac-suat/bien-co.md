@@ -31,10 +31,38 @@ Tổ hợp bằng chỉnh hợp chia $k!$, vì mỗi nhóm $k$ người bị đ�
 Thấy chữ "ít nhất một", hãy nghĩ đến "không có cái nào". Tính cái bù thường nhanh hơn nhiều.
 # Công thức
 - **Đồng khả năng**: $P(A)=\dfrac{\text{số kết quả thuộc }A}{\text{số kết quả của }S}$.
+  ~ Rút một viên bi trong túi mà không nhìn. Túi có bao nhiêu phần bi đỏ thì cơ hội ra đỏ bấy nhiêu.
+  > \text{số kết quả thuộc }A | số viên bi đỏ
+  > \text{số kết quả của }S | tất cả bi trong túi
+  + a=3[0..10] n=10[10..20]
+  = \frac{[[a]]}{[[n]]}=[[a/n]] | cơ hội ra bi đỏ
 - **Bù**: $P(A')=1-P(A)$.
+  ~ Khả năng mưa 30% thì khả năng không mưa là 70%. Hai chuyện đó chia nhau trọn 100%.
+  > 1 | chắc chắn một trong hai
+  > P(A) | chuyện $A$ xảy ra
+  + p=0.3[0..1/0.05]
+  = 1-[[p]]=[[1-p]] | chuyện $A$ không xảy ra
 - **Cộng**: $P(A\cup B)=P(A)+P(B)-P(A\cap B)$.
+  ~ Lớp có người biết bơi, người biết đàn. Cộng hai danh sách thì ai biết cả hai bị đếm hai lần, phải trừ một lần.
+  > P(A) | biết bơi
+  > P(B) | biết đàn
+  > P(A\cap B) | biết cả hai, bị đếm lặp
+  + a=0.5[0.3..0.6/0.05] b=0.4[0.3..0.6/0.05] c=0.2[0..0.3/0.05]
+  = [[a]]+[[b]]-[[c]]=[[a+b-c]] | biết ít nhất một thứ
+  # -3.6..3.6 -2.2..2.2 bare: circle -0.9,0,1.6 @1; circle 0.9,0,1.6 @2; text -1.5,0,Math.round((a-c)*100)/100 @1; text 0,0,c @3; text 1.5,0,Math.round((b-c)*100)/100 @2
 - **Chỉnh hợp**: $P^n_k=\dfrac{n!}{(n-k)!}$. Có thứ tự.
+  ~ Trao huy chương vàng, bạc, đồng cho 8 người chạy. Người vàng có 8 cách, bạc còn 7, đồng còn 6. Đổi thứ tự là kết quả khác.
+  > n! | xếp hạng tất cả mọi người
+  > (n-k)! | bỏ thứ tự của người không có giải
+  + n=8[3..12] k=3[0..3]
+  = \frac{[[n]]!}{[[n-k]]!}=[[P(n,k)]] | cách trao
 - **Tổ hợp**: $\dbinom nk=\dfrac{n!}{k!(n-k)!}$. Không thứ tự.
+  ~ Chọn 3 bạn đi trực nhật trong 8 bạn. Chọn An rồi Bình hay Bình rồi An cũng là một nhóm, nên chia bớt số cách xếp.
+  > n! | xếp hàng tất cả
+  > k! | thứ tự trong nhóm được chọn không quan trọng
+  > (n-k)! | thứ tự nhóm còn lại cũng không quan trọng
+  + n=8[3..12] k=3[0..3]
+  = \frac{[[P(n,k)]]}{[[k]]!}=[[C(n,k)]] | nhóm
 # Ví dụ
 **Đề.** Lô 50 linh kiện có 3 cái hỏng. Lấy ngẫu nhiên 6 cái. Xác suất có đúng 2 cái hỏng là bao nhiêu?
 

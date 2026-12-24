@@ -20,8 +20,27 @@ Xem tương tác **trước**. Có tương tác mạnh thì "hiệu ứng chính
 $n=1$ thì không còn bậc nào cho sai số, không tách được tương tác khỏi nhiễu.
 # Công thức
 - **Bậc**: $A$: $a-1$; $B$: $b-1$; $AB$: $(a-1)(b-1)$; sai số: $ab(n-1)$.
+  ~ Pha cà phê: 2 loại hạt, 3 mức nước. Đếm thông tin cho từng câu hỏi: hạt nào, nước nào, và hạt với nước có hợp nhau không.
+  > (a-1)(b-1) | câu hỏi "có hợp nhau không"
+  > ab(n-1) | nhiễu, từ các lần pha lặp lại
+  + a=2[2..5] b=3[2..5] n=3[2..6]
+  = [[a-1]]+[[b-1]]+[[(a-1)*(b-1)]]+[[a*b*(n-1)]]=[[a*b*n-1]] | cộng lại đúng bằng tổng số lần pha trừ 1
 - **Thống kê**: $F_A=\dfrac{MS_A}{MS_E}$, $F_B=\dfrac{MS_B}{MS_E}$, $F_{AB}=\dfrac{MS_{AB}}{MS_E}$.
+  ~ Ba câu hỏi, một cách trả lời: chênh lệch của nó gấp mấy lần nhiễu. Hỏi câu "hợp nhau" trước tiên.
+  > \dfrac{MS_A}{MS_E} | loại hạt có quan trọng không
+  > \dfrac{MS_B}{MS_E} | lượng nước có quan trọng không
+  > \dfrac{MS_{AB}}{MS_E} | hai thứ có hợp nhau kiểu riêng không
+  + A=20[0..60] B=12[0..60] C=2[0..60] E=3[1..10]
+  = F_A=[[A/E]],\ F_B=[[B/E]],\ F_{AB}=[[C/E]] | quanh 1 là chỉ có nhiễu
 - **Tương tác tại ô**: $\bar y_{ij}-\bar y_{i.}-\bar y_{.j}+\bar y_{..}$.
+  ~ Hạt ngon thêm 2 điểm, nước ngon thêm 3 điểm, vậy cả hai phải thêm 5. Thực tế thêm 8 thì 3 điểm dư là do chúng hợp nhau.
+  > \bar y_{ij} | điểm thật của ô
+  > \bar y_{i.} | phần của hạt
+  > \bar y_{.j} | phần của nước
+  > \bar y_{..} | bị trừ hai lần nên cộng lại
+  + y=14[5..20]
+  = [[y]]-[[(8+y)/2]]-[[(9+y)/2]]+[[(5+8+9+y)/4]]=[[y-(8+y)/2-(9+y)/2+(22+y)/4]] | bốn ô là $5,9,8$ và $[[y]]$; bằng 0 khi ô cuối là 12
+  # -0.3..1.5 0..21 [nước ít, nhiều|điểm]: line 0,5,1,9 @1; line 0,8,1,y @2; dot 0,5,1,9 @1; dot 0,8,1,y @2
 # Ví dụ
 **Đề.** Độ bám của sơn lót: 3 loại sơn, 2 cách phun, mỗi ô 3 lần. $SS_A=4.58$, $SS_B=4.91$, $SS_{AB}=0.24$, $SS_E=0.99$.
 

@@ -42,7 +42,7 @@ Tốc độ $\sqrt{x'^2+y'^2}$. Độ dài là tích phân của tốc độ. Di
   > x'\,dt | bề rộng dải
   + r=1[0.5..1.5/0.5]
   = A=3\pi\cdot[[r]]^2=[[3*pi*r*r]] | dưới một nhịp của điểm trên vành bánh xe bán kính $[[r]]$
-  # -0.5..9.9 -0.5..3.6 bare: param r*(t-sin(t)), r*(1-cos(t)), 0, 6.283 @1; circle pi*r,r,r; line 0,0,9.6,0
+  # -0.5..9.9 -2..5.5 bare: param r*(t-sin(t)), r*(1-cos(t)), 0, 6.283 @1; circle pi*r,r,r; line 0,0,9.6,0
 - **Mặt tròn xoay quanh trục hoành**: $S=2\pi\displaystyle\int y\sqrt{x'^2+y'^2}\,dt$.
   ~ Xoay con đường của kiến quanh trục nằm ngang, dán giấy lên. Mỗi vòng giấy bán kính $y$.
   > 2\pi | cùng $y$ thành chu vi

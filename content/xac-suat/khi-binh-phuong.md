@@ -20,8 +20,24 @@ Xem **ô nào** đóng góp nhiều nhất. Đó là chỗ có chuyện.
 Chỉ dùng cho **số đếm**. Không dùng cho phần trăm hay trung bình.
 # Công thức
 - **Phù hợp**: $\chi_0^2=\sum\dfrac{(O_i-E_i)^2}{E_i}$, bậc $k-1-m$.
+  ~ Gieo xúc xắc 60 lần, mong mỗi mặt 10 lần. Mặt 6 ra 18 lần thì đáng nghi không? Cộng độ lệch của mọi mặt lại.
+  > O_i | đếm được
+  > E_i | mong đợi
+  + a=18[5..30]
+  = \frac{([[a]]-10)^2}{10}+5\cdot\frac{([[(60-a)/5]]-10)^2}{10}=[[(a-10)**2/10+5*((60-a)/5-10)**2/10]] | các mặt khác chia đều; vạch 5% là 11.07
+  # 0.3..6.7 0..32 [mặt|số lần]: bars k===6?a:(60-a)/5, 1, 6 @1; line 0.4,10,6.6,10 @2
 - **Độc lập**: $E_{ij}=\dfrac{R_iC_j}n$, bậc $(r-1)(c-1)$.
+  ~ Nam và nữ có thích trà sữa như nhau không? Nếu như nhau thì mỗi ô phải theo đúng tỉ lệ chung ở lề.
+  > R_i | tổng dòng, ví dụ số nữ
+  > C_j | tổng cột, ví dụ số người thích
+  > n | tổng cả bảng
+  + R=60[10..90/10] C=40[10..90/10]
+  = E=\frac{[[R]]\cdot[[C]]}{100}=[[R*C/100]] | số người mong đợi trong ô, khảo sát 100 người
 - **Điều kiện**: mọi $E\ge5$ (gần đúng).
+  ~ Ô chỉ mong 1 người mà có 3 người thì trông như lệch ghê gớm, thật ra chỉ là hên xui. Vì vậy ô nào cũng phải đủ đông.
+  > E\ge5 | mỗi ô mong ít nhất 5
+  + E=2[1..20]
+  = \frac{([[E+2]]-[[E]])^2}{[[E]]}=[[4/E]] | cùng dư 2 người, ô nhỏ bị phóng đại
 # Ví dụ
 **Đề.** Xúc xắc trên: 16, 7, 9, 6, 8, 14. Kiểm định ở mức 5%.
 

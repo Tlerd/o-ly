@@ -57,3 +57,26 @@ Quy tắc khi làm phim mới:
 - Có một thứ đứng yên để mắt bám vào, ví dụ giao điểm hai đường.
 - Cho người học đổi số (`params`, `choices` hoặc `seed`).
 - Hàm `draw(p, v, k, t)` chỉ phụ thuộc đầu vào. `k(j)` là tiến độ của bước `j`, từ 0 tới 1. Khung vẽ luôn là 560 x 400.
+
+## Giải thích công thức
+
+Mỗi gạch đầu dòng trong `# Công thức` phải có giải thích, thụt 2 dấu cách. Người học bấm vào công thức thì giải thích hiện ra từng bước. Công thức đó nằm ở chỗ khác trong bài thì cũng bấm được.
+
+```
+- **Tiếp tuyến tại $a$**: $y=f(a)+f'(a)(x-a)$.
+  ~ Phóng to đồ thị đủ gần thì đường cong trông như đường thẳng.
+  > f(a) | độ cao tại chỗ chạm
+  > f'(a) | độ dốc tại chỗ chạm
+  + a=1[-2..2/0.5]
+  = y=[[a*a]][[+2*a]](x[[+(-a)]]) | với $f(x)=x^2$
+  # -3..3 -2..6 [x|y]: curve x**2; curve a*a+2*a*(x-a) @2; dot a,a*a @1
+```
+
+- `~` chuyện đời thường, một tới ba câu. Bắt buộc.
+- `>` mẩu TeX và ý nghĩa. Bắt buộc. Mỗi mẩu một màu. Mẩu phải có nguyên văn trong công thức. Mẩu dài được tô trước, nên không chọn hai mẩu chồng lên nhau.
+- `+` thanh kéo: `tên=giá trị[nhỏ..lớn/bước]`.
+- `=` bước thay số. `[[ ]]` là biểu thức JavaScript, dùng được mọi hàm trong `server/mathlib.ts`. `[[+x]]` in kèm dấu.
+- `#` hình nhỏ: `x0..x1 y0..y1 [tên trục|tên trục]:` rồi các nét. Ghi `bare` để bỏ trục. `@1` tới `@6` là màu của mẩu thứ mấy.
+- Các nét: `curve`, `param`, `area`, `bars`, `sum`, `dots`, `dot`, `line`, `dash`, `vec`, `poly`, `circle`, `text`. Xem `server/explain.ts`.
+
+`npm run check` thử mọi thanh kéo ở hai đầu và báo lỗi nếu ra NaN, thiếu giải thích hoặc sai KaTeX. Viết nhiều một lúc thì dùng `node scripts/notes.ts <tệp>`.

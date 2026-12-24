@@ -24,9 +24,33 @@ Chọn hành động khi không chắc tương lai. Mỗi hành động và mỗ
 - **Minimin**: tốt nhất thì tốt nhất, cho người lạc quan.
 # Công thức
 - **CUSUM**: $s_H(i)=\max[0,\bar x_i-(\mu_0+K)+s_H(i-1)]$, $s_L(i)=\max[0,(\mu_0-K)-\bar x_i+s_L(i-1)]$.
+  ~ Vòi rỉ từng giọt, nhìn một giọt thì không thấy gì. Đặt cái xô hứng, lâu dần xô đầy là biết. Lệch nhỏ nhưng lệch mãi thì bị lộ.
+  > \mu_0+K | mức cho phép, dưới mức này thì xô vơi đi
+  > s_H(i-1) | nước đang có trong xô
+  > \max | xô không thể âm
+  + d=1[-1..3/0.1] n=8[1..15]
+  = s_H([[n]])=[[Math.max(0,(d-0.5)*n)]] | mỗi lần lệch $[[d]]\sigma$, $K=0.5\sigma$; quá 5 là báo động
+  # 0..15.5 0..12 [lần|xô]: dots Math.max(0,(d-0.5)*k), 1, 15 @1; dash 0,5,15.5,5 @3
 - **EWMA**: $z_t=\lambda\bar x_t+(1-\lambda)z_{t-1}$, $z_0=\mu_0$.
+  ~ Ấn tượng về một quán: lần này quan trọng nhất, các lần trước nhạt dần. $\lambda$ lớn là mau quên.
+  > \lambda\bar x_t | ấn tượng của lần này
+  > (1-\lambda)z_{t-1} | ấn tượng cũ, nhạt đi một chút
+  + L=0.2[0.05..1/0.05] x=9[0..10]
+  = [[L]]\cdot[[x]]+[[1-L]]\cdot5=[[L*x+(1-L)*5]] | ấn tượng cũ 5 điểm, lần này $[[x]]$ điểm
 - **Giới hạn EWMA**: $\mu_0\pm3\dfrac\sigma{\sqrt n}\sqrt{\dfrac\lambda{2-\lambda}[1-(1-\lambda)^{2t}]}$.
+  ~ Lúc mới theo dõi thì vạch hẹp, vì chưa kịp tích lũy thất thường. Về sau vạch nới dần rồi đứng yên.
+  > \dfrac\lambda{2-\lambda} | mức đứng yên về sau
+  > (1-\lambda)^{2t} | phần còn thiếu, tan rất nhanh
+  + L=0.2[0.05..1/0.05] t=3[1..20]
+  = \pm3\sqrt{\frac{[[L]]}{[[2-L]]}(1-[[1-L]]^{[[2*t]]})}=\pm[[3*sqrt(L/(2-L)*(1-(1-L)**(2*t)))]] | tính theo $\sigma/\sqrt n$, ở lần thứ $[[t]]$
+  # 0..20.5 -3.3..3.3 [lần|]: curve 3*sqrt(L/(2-L)*(1-(1-L)**(2*x))) @3; curve 0-3*sqrt(L/(2-L)*(1-(1-L)**(2*x))) @3; line 0,0,20.5,0; line t,0-3*sqrt(L/(2-L)*(1-(1-L)**(2*t))),t,3*sqrt(L/(2-L)*(1-(1-L)**(2*t))) @1
 - **Kỳ vọng**: $E(C)=\sum p_jC_{ij}$.
+  ~ Mang ô hay không? Mang thì hơi phiền, không mang mà mưa thì ướt hết. Nhân thiệt hại với khả năng rồi cộng, chọn cách nhỏ nhất.
+  > p_j | khả năng xảy ra tình huống $j$
+  > C_{ij} | thiệt hại nếu chọn $i$ mà gặp $j$
+  + p=0.3[0..1/0.05]
+  = \text{mang ô: }2,\quad\text{không mang: }[[p]]\cdot10=[[10*p]] | mưa với khả năng $[[p]]$; $[[10*p>2?'nên mang':'khỏi mang']]$
+  # 0..1 0..11 [khả năng mưa|thiệt hại]: line 0,2,1,2 @1; line 0,0,1,10 @2; dot p,10*p @2; dot p,2 @1
 # Ví dụ
 **Đề.** $\mu_0=100$, $K=1$, $H=8$. Số liệu: 102, 104, 101, 105. Tính CUSUM trên.
 

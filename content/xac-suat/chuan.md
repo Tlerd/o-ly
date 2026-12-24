@@ -22,10 +22,44 @@ Biết xác suất, tìm ngưỡng: tra $z$ rồi đổi lại $x=\mu+z\sigma$. 
 Nhị thức với $np>5$ và $n(1-p)>5$ có dáng gần chuông. Nhị thức là cột rời, chuông là đường liền, nên nới thêm nửa đơn vị: $P(X\le x)\approx\Phi\left(\dfrac{x+0.5-np}{\sqrt{np(1-p)}}\right)$. Poisson làm tương tự với $\lambda>5$.
 # Công thức
 - **Mật độ**: $f(x)=\dfrac1{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$.
+  ~ Chiều cao người lớn: đa số gần trung bình, càng cao hay càng thấp càng hiếm. Xếp cột lại thì ra hình chuông.
+  > \mu | đỉnh chuông nằm ở đâu
+  > \sigma | chuông rộng hay hẹp
+  + mu=0[-3..3/0.5] sigma=1[0.5..2.5/0.1]
+  = \text{cao nhất }\frac1{[[sigma]]\sqrt{2\pi}}=[[1/(sigma*sqrt(2*pi))]] | hẹp thì cao, rộng thì thấp, diện tích luôn 1
+  # -6..6 0..0.85 [x|f]: curve exp(-x*x/2)/sqrt(2*pi); curve exp(-((x-mu)**2)/(2*sigma*sigma))/(sigma*sqrt(2*pi)) @1
 - **Chuẩn hóa**: $P(X\le x)=\Phi\left(\dfrac{x-\mu}\sigma\right)$.
+  ~ 8 điểm Toán hay 7 điểm Văn giỏi hơn? So xem mỗi điểm cách trung bình lớp mấy lần độ lệch chuẩn.
+  > x-\mu | hơn trung bình bao nhiêu
+  > \sigma | đo theo đơn vị độ lệch chuẩn
+  > \Phi | tra xem giỏi hơn bao nhiêu phần lớp
+  + x=8[0..10/0.5] mu=6[4..8/0.5] sigma=1.5[0.5..3/0.5]
+  = z=\frac{[[x]]-[[mu]]}{[[sigma]]}=[[(x-mu)/sigma]] | số lần độ lệch chuẩn
+  = \Phi=[[Phi((x-mu)/sigma)]] | phần lớp có điểm thấp hơn
+  # -4..4 0..0.45 [z|]: area exp(-x*x/2)/sqrt(2*pi), -4, Math.min(4,Math.max(-4,(x-mu)/sigma)) @1; curve exp(-x*x/2)/sqrt(2*pi)
 - **Đối xứng**: $\Phi(-z)=1-\Phi(z)$.
+  ~ Chuông cân hai bên. Phần đuôi trái bằng phần đuôi phải, nên bảng chỉ cần in một nửa.
+  > \Phi(-z) | đuôi bên trái
+  > 1-\Phi(z) | đuôi bên phải
+  + z=1[0..3/0.1]
+  = [[Phi(-z)]]=1-[[Phi(z)]] | hai đuôi bằng nhau
+  # -4..4 0..0.45 [z|]: area exp(-x*x/2)/sqrt(2*pi), -4, -z @1; area exp(-x*x/2)/sqrt(2*pi), z, 4 @2; curve exp(-x*x/2)/sqrt(2*pi)
 - **Khoảng**: $P(a<X<b)=\Phi(z_b)-\Phi(z_a)$.
+  ~ Bao nhiêu người cao từ 160 tới 170? Lấy số người dưới 170 trừ số người dưới 160.
+  > \Phi(z_b) | mọi thứ tới mép phải
+  > \Phi(z_a) | bỏ phần trước mép trái
+  + a=-1[-3..0/0.1] b=1[0..3/0.1]
+  = [[Phi(b)]]-[[Phi(a)]]=[[Phi(b)-Phi(a)]] | từ 1 độ lệch chuẩn trở xuống mỗi bên là 68%
+  # -4..4 0..0.45 [z|]: area exp(-x*x/2)/sqrt(2*pi), a, b @1; curve exp(-x*x/2)/sqrt(2*pi)
 - **Xấp xỉ nhị thức**: $\mu=np$, $\sigma=\sqrt{np(1-p)}$, kèm hiệu chỉnh $\pm0.5$.
+  ~ Tung 100 đồng xu thì các cột xếp thành hình chuông. Cột có bề ngang 1 nên mép cột ở $\pm0.5$.
+  > np | tâm chuông
+  > \sqrt{np(1-p)} | bề rộng chuông
+  > \pm0.5 | nửa bề ngang một cột
+  + n=20[10..40] p=0.5[0.2..0.8/0.1] x=12[0..40]
+  = P(X\le[[x]])\approx\Phi\left(\tfrac{[[x+0.5]]-[[n*p]]}{[[sqrt(n*p*(1-p))]]}\right)=[[Phi((x+0.5-n*p)/sqrt(n*p*(1-p)))]] | dùng chuông
+  = [[range(0,Math.min(x,n)).reduce((s,k)=>s+binom(k,n,p),0)]] | tính đúng
+  # -0.7..40.7 0..0.3 [x|]: bars k>n?0:binom(k,n,p), 0, 40, 1 @2; curve exp(-((x-n*p)**2)/(2*n*p*(1-p)))/sqrt(2*pi*n*p*(1-p)) @1
 # Ví dụ
 **Đề.** Gói mì có khối lượng chuẩn, $\mu=75$ g, $\sigma=0.8$ g. Bao nhiêu phần trăm gói nhẹ hơn 74 g? Muốn chỉ 1% nhẹ hơn 74 g thì chỉnh $\mu$ thành bao nhiêu?
 

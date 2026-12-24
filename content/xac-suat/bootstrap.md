@@ -23,9 +23,31 @@ Khoảng chứa ít nhất 95% **mọi cá thể**, với độ tin cậy 95%. D
 Trung bình ở đâu? Tin cậy. Cái tiếp theo ở đâu? Dự đoán. Phần lớn sản phẩm ở đâu? Dung sai.
 # Công thức
 - **Bootstrap**: $\widehat{SE}=\operatorname{sd}(\hat\theta^*_1,\dots,\hat\theta^*_B)$.
+  ~ Chỉ có một rổ 10 quả táo. Bốc một quả, cân, bỏ lại, bốc tiếp cho đủ 10, ghi trung bình. Làm nghìn lần thì biết trung bình hay lệch cỡ nào.
+  > \hat\theta^*_1 | kết quả lần bốc lại thứ nhất
+  > \hat\theta^*_B | kết quả lần bốc lại cuối cùng
+  > \operatorname{sd} | các kết quả tản cỡ nào
+  + B=50[5..300/5]
+  = \widehat{SE}=[[(()=>{const r=rng(7),d=[4,7,8,9,12,15,16,20];const m=range(1,B).map(()=>mean(d.map(()=>d[floor(r()*8)])));return sd(m)})()]] | $[[B]]$ lần bốc lại từ 8 số đo; công thức $s/\sqrt n$ cho $[[sd([4,7,8,9,12,15,16,20])/sqrt(8)]]$
 - **Dự đoán**: $\bar x\pm t_{\alpha/2,n-1}\,s\sqrt{1+\dfrac1n}$.
+  ~ Đoán trung bình cả lớp thì dễ, đoán chiều cao người sắp bước vào cửa thì khó hơn nhiều. Số 1 trong căn là phần thất thường của riêng người đó.
+  > 1 | người mới tự lệch bao nhiêu
+  > \dfrac1n | trung bình của ta cũng lệch chút
+  > s | độ tản từng người
+  + n=20[2..100] s=6[1..12]
+  = \pm[[tinv(0.975,n-1)*s*sqrt(1+1/n)]] | đoán một người mới
+  = \pm[[tinv(0.975,n-1)*s*sqrt(1/n)]] | đoán trung bình
 - **Dung sai**: $\bar x\pm ks$, $k$ từ bảng.
+  ~ May áo sao cho 95% khách mặc vừa, chứ không phải chỉ vừa người trung bình. Vì vậy khoảng này rộng.
+  > k | lớn hơn $1.96$ để bù chỗ ta chưa biết chắc
+  > s | độ tản đo được
+  + k=2.75[2..4/0.05] s=6[1..12]
+  = 165\pm[[k]]\cdot[[s]]=([[165-k*s]];\ [[165+k*s]]) | cm; với 20 người, muốn trùm 95% thì $k\approx2.75$
 - **Số mẫu bootstrap khác nhau có thứ tự**: $n^n$.
+  ~ Mỗi lượt bốc có $n$ lựa chọn, và bốc $n$ lượt. Chỉ 10 quả táo đã có 10 tỉ cách bốc.
+  > n^n | $n$ lựa chọn, nhân với nhau $n$ lần
+  + n=5[2..10]
+  = [[n]]^{[[n]]}=[[n**n]] | cách bốc lại
 # Ví dụ
 **Đề.** $n=22$, $\bar x=13.71$, $s=3.55$. Tìm khoảng tin cậy và khoảng dự đoán 95%.
 

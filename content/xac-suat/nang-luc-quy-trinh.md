@@ -22,8 +22,28 @@ Giới hạn dưới ra âm thì lấy 0.
 Nhìn ARL: khi mọi thứ ổn thì muốn dài (ít báo nhầm), khi có dịch chuyển thì muốn ngắn. Shewhart bắt dịch chuyển lớn rất nhanh, nhưng chậm với dịch nhỏ dưới $1.5\sigma$.
 # Công thức
 - **Năng lực**: $C_p=\dfrac{USL-LSL}{6\sigma}$, $C_{pk}=\min\left(\dfrac{USL-\mu}{3\sigma};\dfrac{\mu-LSL}{3\sigma}\right)$.
+  ~ Đỗ xe vào nhà: cửa rộng gấp mấy lần xe? Đó là $C_p$. Xe rộng vừa mà đi lệch một bên thì vẫn quẹt, $C_{pk}$ tính cả chuyện lệch.
+  > USL-LSL | cửa rộng bao nhiêu
+  > 6\sigma | xe rộng bao nhiêu
+  > \min | nhìn bên sát tường hơn
+  + mu=50[44..56/0.5] sigma=1.5[0.5..4/0.1]
+  = C_p=\frac{56-44}{6\cdot[[sigma]]}=[[12/(6*sigma)]] | cửa từ 44 tới 56
+  = C_{pk}=[[Math.min((56-mu)/(3*sigma),(mu-44)/(3*sigma))]] | nên từ 1.33 trở lên
+  # 40..60 0..0.85 [x|]: curve exp(-((x-mu)**2)/(2*sigma*sigma))/(sigma*sqrt(2*pi)) @1; dash 44,0,44,0.8 @3; dash 56,0,56,0.8 @3
 - **P**: $\bar p\pm3\sqrt{\dfrac{\bar p(1-\bar p)}n}$.
+  ~ Mỗi ngày kiểm 100 cái bánh, đếm số cái hỏng. Tỉ lệ hỏng lên xuống bao nhiêu thì vẫn là bình thường?
+  > \bar p | tỉ lệ hỏng thường ngày
+  > \dfrac{\bar p(1-\bar p)}n | thất thường do chỉ kiểm $n$ cái
+  > 3 | ba lần độ lệch chuẩn
+  + p=0.05[0.01..0.3/0.01] n=100[20..500/20]
+  = [[p]]\pm[[3*sqrt(p*(1-p)/n)]]=(\,[[Math.max(0,p-3*sqrt(p*(1-p)/n))]];\ [[p+3*sqrt(p*(1-p)/n)]]\,) | số âm thì lấy 0
 - **U**: $\bar u\pm3\sqrt{\dfrac{\bar u}n}$; **C**: $\bar c\pm3\sqrt{\bar c}$.
+  ~ Đếm vết xước trên mỗi tấm kính. Vết xước xuất hiện lẻ tẻ như Poisson, nên trung bình cũng chính là phương sai.
+  > \bar u | số vết trung bình trên một đơn vị
+  > \bar c | số vết trung bình trên cả sản phẩm
+  > \sqrt{\bar c} | Poisson: độ lệch chuẩn là căn của trung bình
+  + c=9[1..30]
+  = [[c]]\pm3\sqrt{[[c]]}=([[Math.max(0,c-3*sqrt(c))]];\ [[c+3*sqrt(c)]]) | vết mỗi tấm
 # Ví dụ
 **Đề.** Yêu cầu $20\pm0.6$ mm. Quy trình ổn định, $\mu=20.2$, $\sigma=0.15$. Tính chỉ số và lời khuyên.
 

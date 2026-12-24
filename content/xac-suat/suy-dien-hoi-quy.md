@@ -22,9 +22,34 @@ Tại $x_0$: khoảng tin cậy cho **trung bình** hẹp, khoảng dự đoán 
 Vẽ phần dư theo $\hat y$. Đẹp là một dải ngang lộn xộn. Hình phễu: phương sai thay đổi. Hình chữ U: thiếu số hạng cong. Một điểm bay xa: kiểm tra lại số liệu.
 # Công thức
 - **Kiểm định độ dốc**: $t_0=\dfrac{\hat\beta_1-\beta_{1,0}}{\sqrt{\hat\sigma^2/S_{xx}}}$, $n-2$ bậc.
+  ~ Các chấm trông như đi lên. Đi lên thật hay chỉ là hên xui? So độ dốc với mức lệch thường gặp của nó.
+  > \hat\beta_1-\beta_{1,0} | dốc hơn mức giả định bao nhiêu
+  > \sqrt{\hat\sigma^2/S_{xx}} | độ dốc thường lệch cỡ này
+  + b=2[0..5/0.1] s=3[1..10/0.5] S=20[5..100/5]
+  = t_0=\frac{[[b]]-0}{\sqrt{[[s*s]]/[[S]]}}=[[b/sqrt(s*s/S)]] | giả định không dốc; quá khoảng 2 là dốc thật
 - **ANOVA**: $SS_R=\hat\beta_1S_{xy}$, $F_0=\dfrac{MS_R}{MS_E}=t_0^2$.
+  ~ Chia độ tản của $y$ làm hai phần: đường thẳng lo được, và nhiễu. Phần lo được gấp nhiều lần nhiễu thì đường thẳng có ích.
+  > MS_R | phần đường thẳng lo được
+  > MS_E | phần nhiễu
+  > t_0^2 | với một biến, hai cách kiểm định là một
+  + R=80[0..200/5] E=5[1..20]
+  = F_0=\frac{[[R]]}{[[E]]}=[[R/E]]=([[sqrt(R/E)]])^2 | gấp bao nhiêu lần nhiễu
 - **Trung bình tại $x_0$**: $\hat\mu\pm t\sqrt{\hat\sigma^2\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}$.
+  ~ Đoán giá trung bình của các cuốc 5 km. Đoán giữa vùng dữ liệu thì chắc, đoán ra rìa thì run như đầu cây sào.
+  > \frac1n | độ cao của đường cũng chưa chắc
+  > \frac{(x_0-\bar x)^2}{S_{xx}} | càng xa giữa, càng run
+  + x=5[0..10/0.5]
+  = \sqrt{\frac1{10}+\frac{([[x]]-5)^2}{40}}=[[sqrt(0.1+(x-5)**2/40)]] | nhân với $t\hat\sigma$; $n=10$, $\bar x=5$, $S_{xx}=40$
+  # 0..10 -2..14 [x|y]: area 2+x+2.3*sqrt(0.1+(x-5)**2/40), 0, 10, 2+x-2.3*sqrt(0.1+(x-5)**2/40) @2; line 0,2,10,12 @1; line x,2+x-2.3*sqrt(0.1+(x-5)**2/40),x,2+x+2.3*sqrt(0.1+(x-5)**2/40) @3
 - **Giá trị mới**: thêm 1: $\sqrt{\hat\sigma^2\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}$.
+  ~ Đoán giá đúng một cuốc xe sắp tới thì khó hơn đoán trung bình nhiều, vì cuốc đó có thất thường của riêng nó.
+  > 1 | thất thường riêng của lần mới
+  > \frac1n | đường chưa chắc về độ cao
+  > \frac{(x_0-\bar x)^2}{S_{xx}} | và về độ nghiêng
+  + x=5[0..10/0.5]
+  = \sqrt{1+\frac1{10}+\frac{([[x]]-5)^2}{40}}=[[sqrt(1.1+(x-5)**2/40)]] | đoán một lần mới
+  = \sqrt{\frac1{10}+\frac{([[x]]-5)^2}{40}}=[[sqrt(0.1+(x-5)**2/40)]] | đoán trung bình
+  # 0..10 -2..14 [x|y]: area 2+x+2.3*sqrt(1.1+(x-5)**2/40), 0, 10, 2+x-2.3*sqrt(1.1+(x-5)**2/40) @3; area 2+x+2.3*sqrt(0.1+(x-5)**2/40), 0, 10, 2+x-2.3*sqrt(0.1+(x-5)**2/40) @2; line 0,2,10,12 @1
 # Ví dụ
 **Đề.** $n=20$, $\hat\beta_1=14.947$, $S_{xx}=0.68088$, $\hat\sigma^2=1.18$. Độ dốc có ý nghĩa không?
 

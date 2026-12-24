@@ -19,8 +19,26 @@ Chưa biết $p$ thì dùng $p=0.5$: trường hợp xấu nhất, an toàn nh�
 Hỏi: tham số là **gì** ($\mu$, $\sigma^2$ hay $p$)? Có biết $\sigma$ không? Số liệu có gần chuẩn không? Ba câu trả lời dẫn tới đúng một công thức.
 # Công thức
 - **Phương sai**: $\left(\dfrac{(n-1)s^2}{\chi^2_{\alpha/2,n-1}};\ \dfrac{(n-1)s^2}{\chi^2_{1-\alpha/2,n-1}}\right)$.
+  ~ Máy đóng gói lúc nhiều lúc ít. Muốn biết nó thất thường cỡ nào thì cũng giăng lưới, nhưng lưới lệch: bên phải dài hơn bên trái.
+  > (n-1)s^2 | tổng bình phương độ lệch
+  > \chi^2_{\alpha/2,n-1} | chia số lớn thì ra đầu nhỏ
+  > \chi^2_{1-\alpha/2,n-1} | chia số nhỏ thì ra đầu lớn
+  + n=20[5..60] s=2[0.5..5/0.5]
+  = \left(\frac{[[(n-1)*s*s]]}{[[chi2inv(0.975,n-1)]]};\ \frac{[[(n-1)*s*s]]}{[[chi2inv(0.025,n-1)]]}\right)=([[(n-1)*s*s/chi2inv(0.975,n-1)]];\ [[(n-1)*s*s/chi2inv(0.025,n-1)]]) | tin cậy 95% cho $\sigma^2$, có $s^2=[[s*s]]$
 - **Tỉ lệ**: $\hat p\pm z_{\alpha/2}\sqrt{\dfrac{\hat p(1-\hat p)}n}$.
+  ~ Khảo sát trước bầu cử: "42%, sai số 3 điểm". Con số 3 điểm từ đây mà ra.
+  > \hat p | tỉ lệ thấy trong mẫu
+  > \hat p(1-\hat p) | gần 50-50 thì khó đoán nhất
+  > z_{\alpha/2} | 1.96 cho 95%
+  + p=0.42[0.05..0.95/0.01] n=1000[100..3000/100]
+  = [[p]]\pm1.96\sqrt{\frac{[[p*(1-p)]]}{[[n]]}}=[[p]]\pm[[1.96*sqrt(p*(1-p)/n)]] | tức là khoảng $[[196*sqrt(p*(1-p)/n)]]$ điểm phần trăm
 - **Cỡ mẫu**: $n=\left(\dfrac{z_{\alpha/2}}E\right)^2p(1-p)$, lớn nhất khi $p=0.5$.
+  ~ Phải hỏi bao nhiêu người? Chưa biết $p$ thì cứ lấy 0.5, trường hợp tốn người nhất, để chắc chắn đủ.
+  > \dfrac{z_{\alpha/2}}E | muốn chắc và hẹp cỡ nào
+  > p(1-p) | lớn nhất là 0.25 khi $p=0.5$
+  + E=0.03[0.01..0.1/0.01] p=0.5[0.1..0.9/0.1]
+  = \left(\frac{1.96}{[[E]]}\right)^2\cdot[[p*(1-p)]]=[[(1.96/E)**2*p*(1-p)]] | làm tròn lên $[[ceil((1.96/E)**2*p*(1-p))]]$ người
+  # 0..1 0..0.3 [p|p(1-p)]: curve x*(1-x); dot p,p*(1-p) @1
 # Ví dụ
 **Đề.** 85 ổ trục, 10 cái bị lỗi. Tìm khoảng tin cậy 95% cho tỉ lệ lỗi.
 

@@ -19,9 +19,31 @@ $Q_1$, $Q_2$, $Q_3$ cắt số liệu thành bốn phần bằng nhau. $IQR=Q_3-
 - **Tần số tích lũy**: đọc phần trăm dễ dàng.
 # Công thức
 - **Trung bình**: $\bar x=\dfrac{\sum x_i}n$.
+  ~ Đặt mỗi số đo thành một quả cân trên thước. Chỗ kê tay cho thước thăng bằng là trung bình.
+  > \sum x_i | cộng tất cả
+  > n | chia đều
+  + a=9[3..20]
+  = \frac{2+4+[[a]]}3=[[(6+a)/3]] | một số rất lớn kéo cả trung bình đi
+  # 0..21 -1..1.4 bare: line 0,0,21,0; dot 2,0.2,4,0.2,a,0.2 @1; poly (6+a)/3,0,(6+a)/3-0.5,-0.6,(6+a)/3+0.5,-0.6 @2
 - **Phương sai mẫu**: $s^2=\dfrac{\sum(x_i-\bar x)^2}{n-1}=\dfrac{\sum x_i^2-(\sum x_i)^2/n}{n-1}$.
+  ~ Điểm của lớp tản ra cỡ nào quanh trung bình? Đo từng khoảng cách, bình phương cho hết dấu âm, rồi lấy trung bình.
+  > \sum(x_i-\bar x)^2 | tổng bình phương khoảng cách
+  > n-1 | biết trung bình thì số cuối bị khóa, nên bớt một
+  + d=2[0..5/0.5]
+  = s^2=\frac{[[d]]^2+0^2+[[d]]^2}{3-1}=[[d*d]],\ s=[[d]] | số đo $[[10-d]],10,[[10+d]]$
 - **Tứ phân vị**: $Q_1$ ở vị trí $\dfrac{n+1}4$, $Q_3$ ở vị trí $\dfrac{3(n+1)}4$ của dãy đã xếp.
+  ~ Xếp hàng từ thấp tới cao, chia hàng làm bốn khúc bằng nhau. $Q_1$ và $Q_3$ là hai người đứng ở vạch một phần tư và ba phần tư.
+  > \dfrac{n+1}4 | người đứng ở vạch một phần tư
+  > \dfrac{3(n+1)}4 | người đứng ở vạch ba phần tư
+  + n=11[3..39/4]
+  = Q_1:\ \frac{[[n+1]]}4=[[(n+1)/4]],\quad Q_3:\ [[3*(n+1)/4]] | số thứ tự trong hàng
 - **Bất thường**: ngoài $[Q_1-1.5\,IQR;\ Q_3+1.5\,IQR]$.
+  ~ Hộp là nửa giữa của lớp. Ai đứng xa hộp hơn một hộp rưỡi thì đáng hỏi lại: đo nhầm hay đặc biệt thật?
+  > Q_1-1.5\,IQR | ranh dưới; $IQR=Q_3-Q_1$ là chiều dài hộp
+  > Q_3+1.5\,IQR | ranh trên
+  + a=20[10..25] b=30[26..45]
+  = [\,[[a-1.5*(b-a)]];\ [[b+1.5*(b-a)]]\,] | ngoài khoảng này là bất thường
+  # -20..75 -1..1.4 bare: poly a,-0.4,a,0.4,b,0.4,b,-0.4 @1; dash a-1.5*(b-a),-0.8,a-1.5*(b-a),0.8 @3; dash b+1.5*(b-a),-0.8,b+1.5*(b-a),0.8 @3; line a-1.5*(b-a),0,a,0; line b,0,b+1.5*(b-a),0
 # Ví dụ
 **Đề.** Số liệu: 12, 15, 11, 18, 14, 13, 40. Tìm trung bình, trung vị, và xét số 40.
 

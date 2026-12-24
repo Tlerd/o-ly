@@ -22,8 +22,27 @@ $\sigma$: từng người khác nhau bao nhiêu. $\dfrac\sigma{\sqrt n}$: các *
 $\bar X_1-\bar X_2$ có trung bình $\mu_1-\mu_2$, phương sai $\dfrac{\sigma_1^2}{n_1}+\dfrac{\sigma_2^2}{n_2}$.
 # Công thức
 - **Sai số chuẩn**: $\sigma_{\bar X}=\dfrac\sigma{\sqrt n}$, ước lượng bằng $\dfrac s{\sqrt n}$.
+  ~ Hỏi 100 người thì trung bình lệch ít hơn hỏi 1 người 10 lần. Muốn chính xác gấp đôi thì phải hỏi gấp bốn.
+  > \sigma | một người thường lệch bao nhiêu
+  > \sqrt n | hỏi gấp 4 mới giảm một nửa
+  + s=10[1..20] n=25[1..400]
+  = \frac{[[s]]}{\sqrt{[[n]]}}=[[s/sqrt(n)]] | trung bình thường lệch cỡ này
+  # 0..400 0..12 [n|sai số]: curve 10/sqrt(x), 1, 400; dot n,10/sqrt(n) @1
 - **CLT**: $Z=\dfrac{\bar X-\mu}{\sigma/\sqrt n}\to N(0,1)$.
+  ~ Quay một vòng số: chỗ nào cũng như nhau. Trung bình của nhiều lần quay: tự nhiên thành hình chuông. Bất kể lúc đầu hình gì.
+  > \bar X-\mu | trung bình lệch khỏi số thật
+  > \sigma/\sqrt n | mức lệch thường gặp
+  > N(0,1) | cái chuông chuẩn
+  + n=2[1..12]
+  = \sigma_{\bar X}=\frac{1.732}{\sqrt{[[n]]}}=[[sqrt(3/n)]] | trung bình của $[[n]]$ lần quay, vòng số từ 0.5 tới 6.5
+  # 0.5..6.5 0..1.3 [trung bình|]: curve range(0,floor(n*(x-0.5)/6)).reduce((s,k)=>s+(-1)**k*C(n,k)*(n*(x-0.5)/6-k)**(n-1),0)/fact(n-1)*n/6, 0.501, 6.499 @1
 - **Hai mẫu**: $Z=\dfrac{\bar X_1-\bar X_2-(\mu_1-\mu_2)}{\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}}$.
+  ~ Hai lớp dạy hai cách. Lớp A hơn lớp B 3 điểm, là nhờ cách dạy hay hên xui? So 3 điểm với mức lệch thường gặp của cả hai lớp.
+  > \bar X_1-\bar X_2 | hơn nhau bao nhiêu trong mẫu
+  > \mu_1-\mu_2 | hơn nhau bao nhiêu theo giả định
+  > \sigma_1^2/n_1+\sigma_2^2/n_2 | cả hai lớp đều góp phần thất thường
+  + d=3[0..10] n=25[5..100/5]
+  = Z=\frac{[[d]]}{\sqrt{\frac{100}{[[n]]}+\frac{100}{[[n]]}}}=[[d/sqrt(200/n)]] | $\sigma=10$ mỗi lớp; quá 2 là khó do hên xui
 # Ví dụ
 **Đề.** Thời gian phục vụ một khách lệch phải, $\mu=4$ phút, $\sigma=3$ phút. Tính xác suất trung bình của 36 khách vượt 5 phút.
 

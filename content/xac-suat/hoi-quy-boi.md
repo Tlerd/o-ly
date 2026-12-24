@@ -21,9 +21,30 @@ Bỏ thử $r$ biến, xem $SS_E$ tăng bao nhiêu: $F_0=\dfrac{(SS_E^{rút}-SS_
 Thêm biến rác thì $R^2$ vẫn tăng. $R^2_{adj}=1-\dfrac{SS_E/(n-p)}{SS_T/(n-1)}$ có phạt, nên giảm khi biến mới vô dụng.
 # Công thức
 - **Ước lượng**: $\hat\beta=(X^TX)^{-1}X^Ty$, $\hat\sigma^2=\dfrac{SS_E}{n-p}$.
+  ~ Giá nhà theo diện tích, số phòng và khoảng cách cùng lúc. Vẫn là thả dây dọi xuống mặt phẳng gần nhất, chỉ nhiều chiều hơn.
+  > X^TX | các yếu tố đo lẫn nhau
+  > X^Ty | mỗi yếu tố đi theo giá cỡ nào
+  > n-p | số căn nhà trừ số hệ số phải đoán
+  + S=90[10..300/10] n=20[8..60] p=3[2..6]
+  = \hat\sigma^2=\frac{[[S]]}{[[n]]-[[p]]}=[[S/(n-p)]] | phần còn chưa giải thích, chia đều
 - **F**: $F_0=\dfrac{SS_R/k}{SS_E/(n-p)}$, bậc $k,\ n-p$.
+  ~ Cả nhóm yếu tố có ích gì không? Lấy phần cả nhóm giải thích được, tính trên mỗi yếu tố, so với nhiễu.
+  > SS_R/k | mỗi yếu tố giải thích được bao nhiêu
+  > SS_E/(n-p) | nhiễu
+  + R=200[0..400/10] k=2[1..5] E=90[10..300/10]
+  = F_0=\frac{[[R]]/[[k]]}{[[E]]/[[20-k-1]]}=[[R/k/(E/(20-k-1))]] | $n=20$, $p=k+1$
 - **t**: $t_0=\dfrac{\hat\beta_j}{\sqrt{\hat\sigma^2C_{jj}}}$, $n-p$ bậc.
+  ~ Đã có diện tích rồi, thêm số phòng có ích thêm không? Hỏi riêng từng yếu tố, khi các yếu tố khác đã có mặt.
+  > \hat\beta_j | hệ số của yếu tố $j$
+  > C_{jj} | yếu tố $j$ có bị trùng với cái khác không
+  + b=2[-5..5/0.5] c=0.05[0.01..0.5/0.01]
+  = t_0=\frac{[[b]]}{\sqrt{4\cdot[[c]]}}=[[b/sqrt(4*c)]] | $\hat\sigma^2=4$
 - **Hiệu chỉnh**: $R^2_{adj}=1-(1-R^2)\dfrac{n-1}{n-p}$.
+  ~ Thêm yếu tố nào vào thì $R^2$ cũng tăng, kể cả số giày của chủ nhà. Công thức này phạt mỗi yếu tố thêm vào.
+  > 1-R^2 | phần chưa giải thích
+  > \dfrac{n-1}{n-p} | tiền phạt, $p$ lớn thì phạt nặng
+  + r=0.8[0..1/0.02] p=4[2..15] n=20[16..60]
+  = 1-[[1-r]]\cdot\frac{[[n-1]]}{[[n-p]]}=[[1-(1-r)*(n-1)/(n-p)]] | thấp hơn $[[r]]$; thêm yếu tố vô ích thì giảm
 # Ví dụ
 **Đề.** 25 mẫu dây hàn, 2 biến giải thích. $SS_R=5990.8$, $SS_E=115.2$. Kiểm định tổng thể.
 

@@ -22,10 +22,38 @@ Mỗi lần chỉ có một số: dùng biên độ trượt $MR=|x_i-x_{i-1}|$,
 Không điểm nào ra ngoài nhưng 8 điểm liền cùng một phía cũng đáng ngờ, như tung đồng xu 8 lần toàn ngửa.
 # Công thức
 - **X-bar**: $\bar{\bar x}\pm A_2\bar r$, $A_2=\dfrac3{d_2\sqrt n}$.
+  ~ Quán đo nhiệt độ 5 ly mỗi giờ, ghi trung bình lên biểu đồ. Ở giữa hai vạch là chuyện thường. Ra ngoài thì đi tìm nguyên nhân.
+  > \bar{\bar x} | trung bình của mọi giờ
+  > \bar r | trong một giờ, các ly thường chênh bao nhiêu
+  > A_2 | đổi độ chênh đó thành 3 lần mức lệch của trung bình
+  + r=4[1..10] n=5[2..5]
+  = A_2=\frac3{[[([1.128,1.693,2.059,2.326].at(n-2))]]\sqrt{[[n]]}}=[[3/(([1.128,1.693,2.059,2.326].at(n-2))*sqrt(n))]] | mỗi lần đo $[[n]]$ ly
+  = 70\pm[[3/(([1.128,1.693,2.059,2.326].at(n-2))*sqrt(n))*r]] | hai vạch, độ C
+  # 0..13 50..90 [giờ|°C]: line 0,70,13,70; dash 0,70+3/(([1.128,1.693,2.059,2.326].at(n-2))*sqrt(n))*r,13,70+3/(([1.128,1.693,2.059,2.326].at(n-2))*sqrt(n))*r @3; dash 0,70-3/(([1.128,1.693,2.059,2.326].at(n-2))*sqrt(n))*r,13,70-3/(([1.128,1.693,2.059,2.326].at(n-2))*sqrt(n))*r @3; dots 70+2*sin(k*2.4), 1, 12 @1
 - **R**: $D_3\bar r$ và $D_4\bar r$.
+  ~ Trung bình ổn mà ly nóng ly nguội thì vẫn dở. Biểu đồ này canh độ chênh giữa các ly trong cùng một giờ.
+  > D_3\bar r | vạch dưới
+  > D_4\bar r | vạch trên
+  + r=4[1..10]
+  = 0\cdot[[r]]=0,\quad2.114\cdot[[r]]=[[2.114*r]] | hai vạch khi mỗi lần đo 5 ly
 - **Hằng số $d_2$**: $n=2$: 1.128; $n=3$: 1.693; $n=4$: 2.059; $n=5$: 2.326.
+  ~ Đo càng nhiều ly thì chênh giữa ly nóng nhất và nguội nhất càng lớn. $d_2$ cho biết độ chênh đó thường bằng mấy lần $\sigma$.
+  > d_2 | độ chênh trung bình, tính theo $\sigma$
+  + r=4[1..10] n=5[2..5]
+  = \hat\sigma=\frac{[[r]]}{[[([1.128,1.693,2.059,2.326].at(n-2))]]}=[[r/([1.128,1.693,2.059,2.326].at(n-2))]] | đổi độ chênh thành $\sigma$
 - **Riêng lẻ**: $\bar x\pm3\dfrac{\overline{MR}}{1.128}$.
+  ~ Mỗi ngày chỉ đo được một số thì lấy chênh lệch giữa hôm nay với hôm qua thay cho độ chênh trong nhóm.
+  > \overline{MR} | hai ngày liền nhau thường chênh bao nhiêu
+  > 1.128 | $d_2$ của nhóm hai số
+  > 3 | ba lần độ lệch chuẩn
+  + m=2[0.5..6/0.5]
+  = 50\pm3\cdot\frac{[[m]]}{1.128}=50\pm[[3*m/1.128]] | hai vạch
 - **ARL** $=\dfrac1p$, $p$ là xác suất một điểm ra ngoài.
+  ~ Chuông báo nhầm trung bình bao lâu một lần? Mỗi điểm có 0.27% khả năng ra ngoài vạch thì khoảng 370 điểm mới nhầm một lần.
+  > p | khả năng một điểm ra ngoài vạch
+  + d=0[0..4/0.1]
+  = p=[[1-Phi(3-d)+Phi(-3-d)]] | khi trung bình lệch đi $[[d]]\sigma_{\bar X}$
+  = ARL=[[1/(1-Phi(3-d)+Phi(-3-d))]] | số điểm trung bình tới lúc chuông kêu
 # Ví dụ
 **Đề.** 20 nhóm cỡ 5: $\bar{\bar x}=33.3$, $\bar r=5.8$. Tìm giới hạn cho X-bar và ước lượng $\sigma$.
 

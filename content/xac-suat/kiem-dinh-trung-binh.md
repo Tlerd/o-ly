@@ -26,9 +26,33 @@ Muốn chứng minh **giống nhau** (thuốc nội tương đương thuốc ngo
 Nhiều nghiên cứu nhỏ độc lập, gộp theo Fisher: $-2\sum\ln p_i$ theo khi bình phương $2m$ bậc.
 # Công thức
 - **z**: $z_0=\dfrac{\bar x-\mu_0}{\sigma/\sqrt n}$; **t**: $t_0=\dfrac{\bar x-\mu_0}{s/\sqrt n}$, $n-1$ bậc.
+  ~ Hộp sữa ghi 180 ml, đo 25 hộp trung bình chỉ 178. Hãng gian hay hên xui? Xem 2 ml đó bằng mấy lần mức lệch thường gặp.
+  > \bar x-\mu_0 | lệch khỏi lời quảng cáo bao nhiêu
+  > \sigma/\sqrt n | mức lệch thường gặp, khi biết $\sigma$
+  > s/\sqrt n | mức lệch thường gặp, đoán từ mẫu
+  + x=178[174..186/0.5] s=5[1..10] n=25[4..100]
+  = t_0=\frac{[[x]]-180}{[[s]]/\sqrt{[[n]]}}=[[(x-180)/(s/sqrt(n))]] | lần mức lệch thường gặp
 - **Bác bỏ hai phía**: $|t_0|>t_{\alpha/2,n-1}$.
+  ~ Vẽ hai vạch, giữa hai vạch là "bình thường". Ra ngoài vạch, bên nào cũng được, thì kết luận là khác thật.
+  > |t_0| | cách giữa bao xa, không kể bên nào
+  > t_{\alpha/2,n-1} | vị trí vạch
+  + t=2.3[-4..4/0.1] n=10[3..60]
+  = |[[t]]|=[[abs(t)]],\quad\text{vạch }[[tinv(0.975,n-1)]] | $[[abs(t)>tinv(0.975,n-1)?'ngoài vạch: bác bỏ':'trong vạch: chưa đủ bằng chứng']]$
+  # -4.5..4.5 0..0.45 [t|]: area exp(-x*x/2)/sqrt(2*pi), 0-tinv(0.975,n-1), tinv(0.975,n-1) @2; curve exp(-x*x/2)/sqrt(2*pi); line t,0,t,0.4 @1
 - **Cỡ mẫu**: $n\approx\dfrac{(z_{\alpha/2}+z_\beta)^2\sigma^2}{\delta^2}$ (một phía: thay $z_{\alpha/2}$ bằng $z_\alpha$).
+  ~ Muốn nghe tiếng muỗi thì cần phòng rất yên. Muốn phát hiện lệch nhỏ thì phải đo rất nhiều.
+  > z_{\alpha/2} | để ít kết tội oan
+  > z_\beta | để ít bỏ sót
+  > \delta^2 | lệch nhỏ một nửa thì cần gấp bốn
+  + d=0.5[0.1..2/0.1]
+  = n\approx\frac{(1.96+1.28)^2}{[[d]]^2}=[[(1.96+1.2816)**2/(d*d)]] | $\alpha=0.05$, bỏ sót 10%, $\sigma=1$
 - **Fisher**: $\chi_0^2=-2\sum\ln p_i$, $2m$ bậc.
+  ~ Nhiều nhân chứng, ai cũng hơi nghi nhưng không ai chắc. Gộp các mối nghi lại có khi thành chắc chắn.
+  > \ln p_i | mối nghi của từng nghiên cứu
+  > 2m | $m$ nghiên cứu, mỗi cái góp 2 bậc
+  + a=0.08[0.01..1/0.01] b=0.1[0.01..1/0.01] c=0.07[0.01..1/0.01]
+  = \chi_0^2=-2(\ln[[a]]+\ln[[b]]+\ln[[c]])=[[-2*(ln(a)+ln(b)+ln(c))]] | 6 bậc
+  = p=[[1-chi2cdf(-2*(ln(a)+ln(b)+ln(c)),6)]] | gộp lại
 # Ví dụ
 **Đề.** 15 đầu gậy golf có hệ số nảy trung bình 0.83725, $s=0.02456$. Có bằng chứng $\mu>0.82$ không, mức 5%?
 

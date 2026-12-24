@@ -28,9 +28,30 @@ Số liệu theo thời gian cần được vẽ theo thứ tự. Quy trình có
 Mô hình **cơ học** suy ra từ định luật, như $I=U/R$. Mô hình **thực nghiệm** khớp từ số liệu, như đường thẳng hồi quy. Kỹ sư dùng cả hai.
 # Công thức
 - **Trung bình mẫu**: $\bar x=\dfrac{x_1+\cdots+x_n}{n}$. Chia đều cho mọi số đo.
+  ~ Ba người góp tiền ăn, 30, 50 và 70 nghìn. Chia đều lại thì mỗi người 50. Đó là trung bình.
+  > x_1+\cdots+x_n | gom tất cả lại
+  > n | chia đều cho bấy nhiêu phần
+  + a=30[0..100/10] b=50[0..100/10] c=70[0..100/10]
+  = \frac{[[a]]+[[b]]+[[c]]}3=[[(a+b+c)/3]] | đường ngang trong hình
+  # 0..4 0..110 [người|nghìn]: bars [a,b,c][k-1], 1, 3 @2; line 0.4,(a+b+c)/3,3.6,(a+b+c)/3 @1
 - **Mô hình số đo**: $X=\mu+\varepsilon$. Giá trị thật cộng nhiễu.
+  ~ Cân cùng một quả táo năm lần ra năm số hơi khác. Quả táo không đổi, chỉ cái cân run tay.
+  > \mu | cân nặng thật
+  > \varepsilon | phần run tay, lúc cộng lúc trừ
+  + m=200[150..250/10] e=3[-8..8]
+  = X=[[m]][[+e]]=[[m+e]] | gam, số hiện trên cân
 - **Tần suất**: $\hat p=\dfrac{\text{số lần xảy ra}}{n}$. Phần của mẫu có tính chất ta quan tâm.
+  ~ Hỏi 200 khách, 30 người thích món mới. Vậy khoảng 15% khách thích.
+  > \text{số lần xảy ra} | đếm được bao nhiêu
+  > n | hỏi bao nhiêu người
+  + x=30[0..200/5] n=200[200..500/50]
+  = \hat p=\frac{[[x]]}{[[n]]}=[[x/n]] | tức là $[[100*x/n]]\%$
 - **Độ rộng**: $\max-\min$. Thước đo biến thiên thô nhất.
+  ~ Người cao nhất trừ người thấp nhất. Tính rất nhanh nhưng chỉ nhìn hai người, bỏ qua cả lớp.
+  > \max | số lớn nhất
+  > \min | số nhỏ nhất
+  + a=150[140..160] b=175[165..190]
+  = [[b]]-[[a]]=[[b-a]] | cm
 # Ví dụ
 **Đề.** Hai công thức keo dán, mỗi loại thử 4 mẫu. Lực kéo đứt (N): loại A là 21, 23, 22, 22; loại B là 18, 29, 20, 27.
 

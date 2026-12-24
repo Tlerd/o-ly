@@ -22,8 +22,24 @@ Khoảng tin cậy cho $p_1-p_2$ thì **không** gộp, vì ở đó không gi�
 - Không chuẩn: Wilcoxon.
 # Công thức
 - **F**: $f_0=\dfrac{s_1^2}{s_2^2}$, bậc $n_1-1,\ n_2-1$; $f_{1-\alpha,u,v}=\dfrac1{f_{\alpha,v,u}}$.
+  ~ Hai máy rót, máy nào thất thường hơn? Lấy độ tản máy này chia máy kia. Gần 1 là như nhau.
+  > \dfrac{s_1^2}{s_2^2} | gần 1 là như nhau
+  > f_{\alpha,v,u} | đổi vai hai máy thì lật ngược phân số
+  + a=3[1..6/0.5] b=2[1..6/0.5] n=15[5..40]
+  = f_0=\frac{[[a*a]]}{[[b*b]]}=[[a*a/(b*b)]] | vạch trên 2.5% là $[[Finv(0.975,n-1,n-1)]]$
 - **Khoảng tin cậy cho $\sigma_1^2/\sigma_2^2$**: $\left(\dfrac{s_1^2}{s_2^2}f_{1-\alpha/2,n_2-1,n_1-1};\ \dfrac{s_1^2}{s_2^2}f_{\alpha/2,n_2-1,n_1-1}\right)$.
+  ~ Giăng lưới quanh tỉ số. Lưới không chứa 1 thì hai máy khác nhau thật.
+  > \dfrac{s_1^2}{s_2^2} | tỉ số thấy trong mẫu
+  > f_{1-\alpha/2,n_2-1,n_1-1} | kéo về đầu dưới
+  > f_{\alpha/2,n_2-1,n_1-1} | kéo về đầu trên
+  + q=2.25[0.2..6/0.05] n=15[5..60]
+  = ([[q*Finv(0.025,n-1,n-1)]];\ [[q*Finv(0.975,n-1,n-1)]]) | tỉ số mẫu $[[q]]$, tin cậy 95%
 - **Hai tỉ lệ**: $z_0$ với $\hat p$ gộp; khoảng tin cậy với hai $\hat p$ riêng.
+  ~ Quảng cáo A có 40/200 người bấm, B có 25/200. Khi kiểm định "như nhau" thì gộp chung một tỉ lệ. Khi hỏi "hơn bao nhiêu" thì để riêng.
+  > \hat p | tỉ lệ người bấm
+  > z_0 | lệch mấy lần mức thường gặp
+  + a=40[5..100] b=25[5..100]
+  = z_0=\frac{[[a/200]]-[[b/200]]}{[[sqrt((a+b)/400*(1-(a+b)/400)*2/200)]]}=[[(a-b)/200/sqrt((a+b)/400*(1-(a+b)/400)*2/200)]] | gộp $\hat p=[[(a+b)/400]]$
 # Ví dụ
 **Đề.** Nhóm dùng thảo dược: 27 trong 100 người khỏi. Nhóm giả dược: 19 trong 100. Có khác nhau không?
 
