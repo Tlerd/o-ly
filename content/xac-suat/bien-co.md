@@ -49,7 +49,7 @@ Thấy chữ "ít nhất một", hãy nghĩ đến "không có cái nào". Tính
   > P(A\cap B) | biết cả hai, bị đếm lặp
   + a=0.5[0.3..0.6/0.05] b=0.4[0.3..0.6/0.05] c=0.2[0..0.3/0.05]
   = [[a]]+[[b]]-[[c]]=[[a+b-c]] | biết ít nhất một thứ
-  # -3.6..3.6 -2.2..2.2 bare: circle -0.9,0,1.6 @1; circle 0.9,0,1.6 @2; text -1.5,0,Math.round((a-c)*100)/100 @1; text 0,0,c @3; text 1.5,0,Math.round((b-c)*100)/100 @2
+  # -3.6..3.6 -2.6..2.6 bare: circle -0.9,0,1.6 @1; circle 0.9,0,1.6 @2; text -1.5,0,Math.round((a-c)*100)/100 @1; text 0,0,c @3; text 1.5,0,Math.round((b-c)*100)/100 @2
 - **Chỉnh hợp**: $P^n_k=\dfrac{n!}{(n-k)!}$. Có thứ tự.
   ~ Trao huy chương vàng, bạc, đồng cho 8 người chạy. Người vàng có 8 cách, bạc còn 7, đồng còn 6. Đổi thứ tự là kết quả khác.
   > n! | xếp hạng tất cả mọi người

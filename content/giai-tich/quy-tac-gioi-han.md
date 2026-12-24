@@ -57,7 +57,7 @@ Với góc nhỏ tính bằng radian, $\sin\theta$ gần bằng chính $\theta$.
   > 1-\cos\theta | phần lõm vào, nhỏ hơn cung rất nhiều
   + t=0.8[0.05..1.5/0.05]
   = \frac{[[sin(t)]]}{[[t]]}=[[sin(t)/t]] | kéo góc về 0 thì tiến tới 1
-  # -0.3..1.7 -0.1..1.15 bare: circle 0,0,1; line 0,0,1,0; line 0,0,cos(t),sin(t); line cos(t),0,cos(t),sin(t) @1
+  # -0.3..1.7 -0.15..1.28 bare: circle 0,0,1; line 0,0,1,0; line 0,0,cos(t),sin(t); line cos(t),0,cos(t),sin(t) @1
 # Ví dụ
 **Đề.** Tính $\displaystyle\lim_{x\to0}\frac{\sin5x}{\sin2x}$.
 

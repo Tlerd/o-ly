@@ -41,7 +41,7 @@ Trong mặt phẳng, hai đường không song song thì cắt nhau. Trong khôn
   > \|v\| | chiều dài của nó
   + x=3[1..5] y=4[-4..5]
   = \left([[x/Math.hypot(x,y)]];[[y/Math.hypot(x,y)]]\right) | dài đúng 1
-  # -1..7 -4.5..5.5 bare: circle 0,0,1; vec 0,0,x,y @1; vec 0,0,x/Math.hypot(x,y),y/Math.hypot(x,y) @2
+  # -5..9 -4.5..5.5 bare: circle 0,0,1; vec 0,0,x,y @1; vec 0,0,x/Math.hypot(x,y),y/Math.hypot(x,y) @2
 - **Đường thẳng**: $x=x_0+at,\ y=y_0+bt,\ z=z_0+ct$.
   ~ Máy bay cất cánh ở $(x_0;y_0;z_0)$, mỗi phút đi thêm $(a;b;c)$. Biết phút thứ mấy là biết ở đâu.
   > x_0 | điểm xuất phát
