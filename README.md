@@ -21,7 +21,7 @@ Mỗi bài kiểm tra có hai phần:
 
 ## Học ngay trên mạng
 
-Mở <https://o-ly.vercel.app>. Tiến độ được lưu theo trình duyệt. Muốn học tiếp trên máy khác thì đặt tên và mật khẩu trong **Sổ của tôi**.
+Mở <https://o-ly.vercel.app>. Tiến độ được lưu theo trình duyệt. Muốn học tiếp trên máy khác thì tạo tài khoản trong mục **Của tôi**.
 
 ## Chạy trên máy
 
@@ -32,7 +32,7 @@ npm install
 npm start
 ```
 
-Mở <http://localhost:4321>. Dữ liệu học tập nằm ở `data/oly.db` trên máy bạn. Không cần tài khoản. Muốn học tiếp trên máy khác cùng mạng thì đặt tên và mật khẩu trong **Sổ của tôi**.
+Mở <http://localhost:4321>. Dữ liệu học tập nằm ở `data/oly.db` trên máy bạn. Không cần tài khoản. Muốn học tiếp trên máy khác cùng mạng thì tạo tài khoản trong mục **Của tôi**.
 
 Mặc định chỉ máy bạn vào được. Muốn mở cho điện thoại cùng mạng, đặt biến môi trường `HOST=0.0.0.0` trước khi chạy.
 

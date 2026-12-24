@@ -19,13 +19,13 @@ function Home({ courses }: { courses: Course[] }) {
   useTitle();
   const { data: d } = useApi<Dashboard>('/dashboard');
   return <>
+    {d && (d.last || d.due.length > 0) && <section className="today">
+      {d.last && <p><A className="btn main" href={`/bai/${d.last.id}`}>Học tiếp: {d.last.title}</A></p>}
+      {d.due.length > 0 && <p>Đến hạn ôn: {d.due.slice(0, 4).map((l, i) => <span key={l.id}>{i > 0 && ', '}<A href={`/bai/${l.id}`}>{l.title}</A></span>)}</p>}
+    </section>}
     <section className="hero"><Body>{'@sim hero'}</Body></section>
     <div className="page">
-      {d && (d.last || d.due.length > 0) && <section className="today">
-        {d.last && <p>Bài gần nhất: <A href={`/bai/${d.last.id}`}>{d.last.title}</A></p>}
-        {d.due.length > 0 && <p>Đến hạn ôn: {d.due.slice(0, 4).map((l, i) => <span key={l.id}>{i > 0 && ', '}<A href={`/bai/${l.id}`}>{l.title}</A></span>)}</p>}
-      </section>}
-      <h2>Chọn một quyển vở</h2>
+      <h2 id="mon">Chọn môn học</h2>
       <div className="books">{courses.map((c) => { const ls = lessonsOf(c), done = ls.filter((l) => l.readAt || l.best != null).length; return (
         <A key={c.id} href={`/mon/${c.id}`} className={`book ${c.id}`}><div className="label"><h3>{c.title}</h3><p>{c.chapters.length} chương, {ls.length} bài</p><p>{done ? `Đã học ${done} bài` : 'Chưa học bài nào'}</p></div></A>); })}</div>
       <section className="how"><h2>Mỗi bài học theo một nhịp</h2>
@@ -39,11 +39,11 @@ function CoursePage({ c }: { c: Course }) {
   return <div className="page">
     <h1>{c.title}</h1><p className="source">Theo {c.source.replace(/^Theo /, '')}</p>
     <TestMaker scope={c.id} label={`Kiểm tra cả môn ${c.title}`} count={15} />
-    {c.chapters.map((h) => <section key={h.no} className="chapter" id={`c${h.no}`}>
+    <div className="chapters">{c.chapters.map((h) => <section key={h.no} className="chapter" id={`c${h.no}`}>
       <h2><span>Chương {h.no}</span> {h.title}</h2>
       <ol>{h.lessons.map((l) => <li key={l.id}>{l.ready ? <A href={`/bai/${l.id}`}>{l.title}</A> : <span className="soon">{l.title} (đang soạn)</span>}<span className="dots" />{l.ready ? <Mark l={l} /> : null}</li>)}</ol>
       {h.lessons.some((l) => l.ready) && <TestMaker scope={`${c.id}:${h.no}`} label="Kiểm tra chương này" count={10} />}
-    </section>)}
+    </section>)}</div>
   </div>;
 }
 
@@ -106,8 +106,8 @@ function TestPage({ id, refresh }: { id: string; refresh: () => void }) {
   return <div className="page test">
     <h1>Kiểm tra: {t.title}</h1>
     {done ? <p className="score"><b className="grade">{score(t.score)}</b><span>{t.questions.filter((q) => q.result!.correct).length} trên {t.questions.length} câu đúng. Bài sẽ hiện lại ở mục đến hạn ôn.</span></p> : <Clock t={t} skew={skew} />}
-    <div className="tabs" role="tablist"><Tab v="kien-thuc">Phần 1. Kiến thức cần</Tab>{!done && <Tab v="de">Làm bài</Tab>}<Tab v="dap-an" off={!done}>Phần 2. Đáp án{done ? '' : ' (mở sau khi nộp)'}</Tab></div>
-    {tab === 'kien-thuc' && <section className="know">{know.map((qs) => <div key={qs[0].lesson}><h2><A href={`/bai/${qs[0].lesson}`}>{qs[0].lessonTitle}</A></h2><ul>{[...new Set(qs.map((q) => q.know))].map((k) => <li key={k}><Text>{k}</Text></li>)}</ul></div>)}{!done && <button className="main" onClick={() => { setTab('de'); scrollTo(0, 0); }}>Vào làm bài</button>}</section>}
+    <div className="tabs" role="tablist"><Tab v="kien-thuc">1. Kiến thức</Tab>{!done && <Tab v="de">Làm bài</Tab>}<Tab v="dap-an" off={!done}>2. Đáp án</Tab></div>
+    {tab === 'kien-thuc' && <section className="know">{know.map((qs) => <div key={qs[0].lesson}><h2><A href={`/bai/${qs[0].lesson}`}>{qs[0].lessonTitle}</A></h2><ul>{[...new Set(qs.map((q) => q.know))].map((k) => <li key={k}><Text>{k}</Text></li>)}</ul></div>)}{!done && <button className="main" onClick={() => { setTab('de'); scrollTo(0, 0); }}>Vào làm bài</button>}{!done && <p className="source">Phần đáp án mở ra sau khi bạn nộp bài.</p>}</section>}
     {tab !== 'kien-thuc' && <section className="paper"><ol className="sheet">{t.questions.map((q) => <li key={q.id} className={`question ${q.result ? (q.result.correct ? 'ok' : 'no') : ''}`}>
       <Text>{q.stem}</Text><Answer q={q} name={'t' + q.id} given={done ? q.given : answers[q.id] ?? []} result={q.result} onChange={(g) => { setSure(false); setAnswers((a) => ({ ...a, [q.id]: g })); }} />
       {q.result && <><p className="mark">{q.result.correct ? 'Đúng.' : q.given.some((g) => g) ? 'Sai.' : 'Bỏ trống.'}</p><Result r={q.result} open={!q.result.correct} /></>}</li>)}</ol>
@@ -116,24 +116,51 @@ function TestPage({ id, refresh }: { id: string; refresh: () => void }) {
   </div>;
 }
 
-function Mine({ name, setName }: { name: string | null; setName: (n: string | null) => void }) {
-  useTitle('Sổ của tôi');
+function Account({ hasWork, onDone }: { hasWork: boolean; onDone: (name: string) => void }) {
+  const [mode, setMode] = useState<'register' | 'login'>('register'), [err, setErr] = useState<string>(), [busy, setBusy] = useState(false), [plain, setPlain] = useState(false);
+  const isNew = mode === 'register';
+  const send = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault(); setErr(undefined); setBusy(true);
+    try { onDone((await api<{ name: string }>('/' + mode, Object.fromEntries(new FormData(e.currentTarget)))).name); } catch (x: any) { setErr(x.message); setBusy(false); }
+  };
+  const pick = (m: typeof mode) => { setMode(m); setErr(undefined); };
+  return <section className="account" id="tai-khoan">
+    <h2>Tài khoản (không bắt buộc)</h2>
+    <p>Bạn học được ngay mà không cần tài khoản. Tạo tài khoản khi muốn mở lại tiến độ trên điện thoại hoặc máy tính khác.</p>
+    <div className="switch" role="group" aria-label="Chọn việc cần làm"><button type="button" aria-pressed={isNew} onClick={() => pick('register')}>Tạo tài khoản</button><button type="button" aria-pressed={!isNew} onClick={() => pick('login')}>Đăng nhập</button></div>
+    <form onSubmit={send}>
+      <label htmlFor="acc-name">Tên đăng nhập</label>
+      <input id="acc-name" name="name" required minLength={2} maxLength={30} autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} aria-describedby={isNew ? 'acc-name-tip' : undefined} />
+      {isNew && <small id="acc-name-tip">Bạn tự đặt, từ 2 đến 30 ký tự. Ví dụ: minh.anh</small>}
+      <label htmlFor="acc-pass">Mật khẩu</label>
+      <div className="secret"><input id="acc-pass" name="password" type={plain ? 'text' : 'password'} required minLength={8} maxLength={200} autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete={isNew ? 'new-password' : 'current-password'} aria-describedby={isNew ? 'acc-pass-tip' : undefined} /><button type="button" aria-pressed={plain} onClick={() => setPlain(!plain)}>{plain ? 'Ẩn' : 'Hiện'}</button></div>
+      {isNew && <small id="acc-pass-tip">Bạn tự đặt, ít nhất 8 ký tự. Hãy ghi lại, vì chưa có cách lấy lại mật khẩu đã quên.</small>}
+      {!isNew && hasWork && <p className="warn">Tiến độ đang có trên máy này sẽ không gộp vào tài khoản cũ. Muốn giữ nó thì chọn Tạo tài khoản.</p>}
+      {err && <p className="notice" role="alert">{err}</p>}
+      <button className="main" disabled={busy}>{busy ? 'Đang gửi…' : isNew ? 'Tạo tài khoản' : 'Đăng nhập'}</button>
+    </form></section>;
+}
+
+function Mine({ name, setName, courses }: { name: string | null; setName: (n: string | null) => void; courses: Course[] }) {
+  useTitle('Của tôi');
   const { data: d, error, reload } = useApi<Dashboard>('/dashboard');
-  const [mode, setMode] = useState<'register' | 'login'>('register'), [err, setErr] = useState<string>();
-  const send = async (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); setErr(undefined); try { setName((await api<{ name: string }>('/' + mode, Object.fromEntries(new FormData(e.currentTarget)))).name); reload(); } catch (x: any) { setErr(x.message); } };
   const max = Math.max(1, ...(d?.days.map((x) => x.total) ?? []));
-  return <div className="page"><h1>Sổ của tôi</h1>
-    {name ? <p>Đang ghi vào sổ của <b>{name}</b>. <button onClick={async () => { await api('/logout', {}); setName(null); reload(); }}>Đăng xuất</button></p> :
-      <form className="account" onSubmit={send}><p>{mode === 'register' ? 'Tiến độ đang lưu theo trình duyệt này. Đặt tên và mật khẩu để mở lại sổ ở nơi khác.' : 'Đăng nhập sẽ mở sổ đã lưu theo tên của bạn.'}</p>
-        <label>Tên <input name="name" required minLength={2} maxLength={30} autoComplete="username" /></label>
-        <label>Mật khẩu <input name="password" type="password" required minLength={8} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} /></label>
-        {err && <p className="notice" role="alert">{err}</p>}
-        <div className="row"><button className="main">{mode === 'register' ? 'Lưu sổ' : 'Đăng nhập'}</button><button type="button" onClick={() => { setErr(undefined); setMode(mode === 'register' ? 'login' : 'register'); }}>{mode === 'register' ? 'Tôi đã có sổ' : 'Tạo sổ mới'}</button></div></form>}
-    {!d ? <Status error={error} retry={reload} /> : <>
-      <h2>Đến hạn ôn</h2>{d.due.length ? <ul>{d.due.map((l) => <li key={l.id}><A href={`/bai/${l.id}`}>{l.title}</A></li>)}</ul> : <p>Chưa có bài nào đến hạn. Sau mỗi bài kiểm tra, lịch ôn tự đặt lại: 1, 3, 7, 14 rồi 30 ngày.</p>}
-      {d.weak.length > 0 && <><h2>Nên luyện thêm</h2><ul>{d.weak.map((l) => <li key={l.id}><A href={`/bai/${l.id}`}>{l.title}</A>: đúng {l.correct} trên {l.total} câu</li>)}</ul></>}
-      {d.days.length > 0 && <><h2>Số câu đã làm, 60 ngày qua</h2><div className="days">{d.days.map((x) => <div key={x.day} title={`${x.day}: đúng ${x.correct}/${x.total}`}><i style={{ height: `${(100 * x.total) / max}%` }}><i style={{ height: `${(100 * x.correct) / x.total}%` }} /></i><small>{x.day.slice(8)}/{x.day.slice(5, 7)}</small></div>)}</div><p className="source">Phần đậm là câu đúng.</p></>}
-      <h2>Bài kiểm tra</h2>{d.tests.length ? <table><thead><tr><th>Bài</th><th>Ngày</th><th>Điểm</th></tr></thead><tbody>{d.tests.map((t) => <tr key={t.id}><td><A href={`/kiem-tra/${t.id}`}>{t.title}</A></td><td>{new Date(t.createdAt).toLocaleDateString('vi-VN')}</td><td>{t.submittedAt ? <b className="grade">{score(t.score)}</b> : 'đang làm'}</td></tr>)}</tbody></table> : <p>Chưa làm bài nào. Mở một bài học rồi bấm "Kiểm tra bài này".</p>}</>}
+  const books = courses.map((c) => { const ls = lessonsOf(c); return { c, all: ls.length, done: ls.filter((l) => l.readAt || l.best != null).length }; });
+  const hasWork = !!d && (d.tests.length > 0 || d.days.length > 0 || books.some((b) => b.done > 0));
+  return <div className="page mine"><h1>{name ? `Chào ${name}` : 'Tiến độ của tôi'}</h1>
+    {!d ? <Status error={error} retry={reload} /> : <div className="cols"><div>
+      {!hasWork && <div className="empty"><p>Bạn chưa học bài nào. Đọc xong một bài hoặc làm một bài kiểm tra thì kết quả hiện ở đây.</p><A className="btn main" href="/#mon">Chọn môn học</A></div>}
+      {hasWork && !name && <p className="saved">Tiến độ đang lưu trong trình duyệt này. <a href="#tai-khoan">Lưu vào tài khoản</a></p>}
+      {hasWork && <>
+        {d.last && <p><A className="btn main" href={`/bai/${d.last.id}`}>Học tiếp: {d.last.title}</A></p>}
+        <ul className="books-done">{books.map(({ c, all, done }) => <li key={c.id}><A href={`/mon/${c.id}`}>{c.title}</A><span>{done} trên {all} bài</span><progress aria-label={c.title} max={all} value={done} /></li>)}</ul>
+        <h2>Đến hạn ôn</h2>{d.due.length ? <ul className="rows">{d.due.map((l) => <li key={l.id}><A href={`/bai/${l.id}`}>{l.title}</A></li>)}</ul> : <p>Hôm nay không có bài nào cần ôn. Sau mỗi bài kiểm tra, web hẹn bạn ôn lại sau 1, 3, 7, 14 rồi 30 ngày.</p>}
+        {d.weak.length > 0 && <><h2>Nên luyện thêm</h2><ul className="rows">{d.weak.map((l) => <li key={l.id}><A href={`/bai/${l.id}`}>{l.title}</A><span>đúng {l.correct} trên {l.total} câu</span></li>)}</ul></>}
+        {d.tests.length > 0 && <><h2>Bài kiểm tra đã làm</h2><ul className="rows">{d.tests.map((t) => <li key={t.id}><A href={`/kiem-tra/${t.id}`}>{t.title}</A><span>{new Date(t.createdAt).toLocaleDateString('vi-VN')}</span>{t.submittedAt ? <b className="grade">{score(t.score)}</b> : <span>đang làm</span>}</li>)}</ul></>}
+        {d.days.length > 0 && <><h2>Số câu đã làm, 60 ngày qua</h2><div className="days">{d.days.map((x) => <div key={x.day} title={`${x.day}: đúng ${x.correct}/${x.total}`}><i style={{ height: `${(100 * x.total) / max}%` }}><i style={{ height: `${(100 * x.correct) / x.total}%` }} /></i><small>{x.day.slice(8)}/{x.day.slice(5, 7)}</small></div>)}</div><p className="source">Phần đậm là câu đúng.</p></>}
+      </>}</div>
+      {name ? <section className="account"><h2>Tài khoản</h2><p>Bạn đang đăng nhập bằng tên <b>{name}</b>. Tiến độ được lưu vào tài khoản này.</p><button onClick={async () => { await api('/logout', {}); setName(null); reload(); }}>Đăng xuất</button></section>
+        : <Account hasWork={hasWork} onDone={(n) => { setName(n); reload(); scrollTo(0, 0); }} />}</div>}
   </div>;
 }
 
@@ -160,7 +187,7 @@ function Search() {
 function App() {
   const url = new URL(usePath(), location.origin), [, a, b, c] = url.pathname.split('/');
   const { data: courses, error, reload } = useApi<Course[]>('/courses'), { data: me, set } = useApi<{ name: string | null }>(courses ? '/me' : null);
-  useEffect(() => { if (location.hash && courses) document.getElementById(location.hash.slice(1))?.scrollIntoView(); }, [courses, a, b]);
+  useEffect(() => { if (location.hash && courses) document.getElementById(location.hash.slice(1))?.scrollIntoView(); }, [courses, a, b, c]);
   const find = (id: string) => courses?.find((x) => x.id === id);
   let page: ReactNode;
   if (!courses) page = <div className="page"><Status error={error} retry={reload} /></div>;
@@ -170,9 +197,17 @@ function App() {
   else if (a === 'kiem-tra' && b) page = <TestPage key={b} id={b} refresh={reload} />;
   else if (a === 'phim') page = <FilmPage />;
   else if (a === 'bang') page = <Board />;
-  else if (a === 'so') page = <Mine name={me?.name ?? null} setName={(name) => { set({ name }); reload(); }} />;
+  else if (a === 'so') page = <Mine courses={courses} name={me?.name ?? null} setName={(name) => { set({ name }); reload(); }} />;
   else page = <div className="page"><h1>Không có trang này</h1><p><A href="/">Về trang đầu</A> để chọn môn học.</p></div>;
-  return <><header><A href="/" className="logo">Ô Ly</A><nav aria-label="Chính">{courses?.map((x) => <A key={x.id} href={`/mon/${x.id}`} aria-current={b === x.id ? 'page' : undefined}>{x.title}</A>)}<A href="/phim" aria-current={a === 'phim' ? 'page' : undefined}>Phim ngắn</A><A href="/bang" aria-current={a === 'bang' ? 'page' : undefined}>Bảng thử</A><A href="/so" aria-current={a === 'so' ? 'page' : undefined}>{me?.name ?? 'Sổ của tôi'}</A></nav><Search /></header>
+  const at = (on: boolean) => (on ? 'page' as const : undefined);
+  const tabs: [string, string, boolean, string][] = [
+    ['/', 'Môn học', !a || ['mon', 'bai', 'kiem-tra'].includes(a), 'M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z'],
+    ['/phim', 'Phim ngắn', a === 'phim', 'M3 5h18v14H3zM10 9v6l5-3z'],
+    ['/bang', 'Bảng thử', a === 'bang', 'M4 7h9M17 7h3M15 5v4M4 12h3M11 12h9M9 10v4M4 17h11M19 17h1M17 15v4'],
+    ['/so', 'Của tôi', a === 'so', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6'],
+  ];
+  return <><header><A href="/" className="logo">Ô Ly</A><nav aria-label="Chính">{courses?.map((x) => <A key={x.id} href={`/mon/${x.id}`} aria-current={at(b === x.id)}>{x.title}</A>)}{tabs.slice(1).map(([to, t, on]) => <A key={to} href={to} aria-current={at(on)}>{t}</A>)}</nav><Search /></header>
+    <nav className="bar" aria-label="Chính, trên điện thoại">{tabs.map(([to, t, on, icon]) => <A key={to} href={to} aria-current={at(on)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg>{t}</A>)}</nav>
     <main>{page}</main><footer>Nội dung tự soạn, theo trình tự chủ đề của OpenStax Calculus 1 và 2, Nicholson (Linear Algebra with Applications), Montgomery và Runger.</footer></>;
 }
 createRoot(document.getElementById('root')!).render(<App />);

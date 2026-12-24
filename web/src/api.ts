@@ -11,7 +11,7 @@ export interface Dashboard { due: { id: string; title: string }[]; tests: { id: 
 export async function api<T>(path: string, body?: unknown): Promise<T> {
   let r: Response;
   try { r = await fetch('/api' + path, body === undefined ? {} : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); }
-  catch { throw new Error('Không nối được máy chủ. Kiểm tra cửa sổ đang chạy lệnh npm start.'); }
+  catch { throw new Error('Không nối được máy chủ. Kiểm tra mạng rồi thử lại.'); }
   const data = await r.json().catch(() => ({ error: 'Máy chủ trả lời không đúng định dạng.' }));
   if (!r.ok) throw new Error(data.error);
   return data;

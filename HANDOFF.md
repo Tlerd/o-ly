@@ -11,6 +11,11 @@ Repo public: https://github.com/Tlerd/o-ly (người dùng yêu cầu tạo và 
 - `server/db.ts` có một giao diện bất đồng bộ cho cả SQLite (trên máy) và Postgres (trên mạng). `server/app.test.ts` chạy mọi test trên cả hai. SQL phải chạy được ở cả hai: bí danh viết hoa cần dấu ngoặc kép, không dùng bí danh trong `HAVING`.
 - Khách chỉ có hồ sơ khi ghi lần đầu (đọc thì không).
 
+## Giao diện theo khổ màn hình
+- Dưới 60rem (điện thoại, máy tính bảng): thanh menu dưới (`.bar`), ô tìm kiếm ở trên, dải mục của bài dính dưới header. Từ 60rem: menu trên header.
+- Từ 56rem: trang môn chia hai cột, trang **Của tôi** có cột tài khoản bên phải. Từ 100rem: chữ to hơn 18%.
+- Tài khoản không bắt buộc. Chưa có cách lấy lại mật khẩu.
+
 ## Đã xong
 - `server/`: DB, API, sinh đề, chấm, `mathlib.ts`; 8 test đạt.
 - `scripts/check.ts`: kiểm tra nội dung, tính lại đáp án, sinh `docs/SYLLABUS.md`.
