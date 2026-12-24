@@ -5,6 +5,12 @@ STATUS: DONE
 Đọc: `docs/PLAN.md`, `docs/CONTENT.md`, `docs/SYLLABUS.md`. Kiểm tra: `npm run check`. Chạy: `npm start`, mở http://localhost:4321.
 Repo public: https://github.com/Tlerd/o-ly (người dùng yêu cầu tạo và push lên đó, 2026-12-24).
 
+## Bản trên mạng
+- https://o-ly.vercel.app, project Vercel `o-ly` (team `group4-s-projects`), database Neon `o-ly-db` gói miễn phí ở Singapore, chỉ nối với production.
+- Cập nhật: `vercel deploy --prod --yes`. Vercel chạy `scripts/vercel.ts`: build web, gói `server/vercel.ts` thành một hàm, tạo bảng và ghi bài học vào Postgres. Push lên GitHub chưa tự cập nhật web.
+- `server/db.ts` có một giao diện bất đồng bộ cho cả SQLite (trên máy) và Postgres (trên mạng). `server/app.test.ts` chạy mọi test trên cả hai. SQL phải chạy được ở cả hai: bí danh viết hoa cần dấu ngoặc kép, không dùng bí danh trong `HAVING`.
+- Khách chỉ có hồ sơ khi ghi lần đầu (đọc thì không).
+
 ## Đã xong
 - `server/`: DB, API, sinh đề, chấm, `mathlib.ts`; 8 test đạt.
 - `scripts/check.ts`: kiểm tra nội dung, tính lại đáp án, sinh `docs/SYLLABUS.md`.

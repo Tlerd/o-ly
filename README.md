@@ -19,6 +19,10 @@ Mỗi bài kiểm tra có hai phần:
 1. **Kiến thức cần**: xem được trước và trong lúc làm.
 2. **Đáp án**: lời giải từng câu, mở sau khi nộp.
 
+## Học ngay trên mạng
+
+Mở <https://o-ly.vercel.app>. Tiến độ được lưu theo trình duyệt. Muốn học tiếp trên máy khác thì đặt tên và mật khẩu trong **Sổ của tôi**.
+
 ## Chạy trên máy
 
 Cần [Node.js](https://nodejs.org) 24 trở lên.

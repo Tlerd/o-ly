@@ -2,3 +2,5 @@ node_modules
 dist
 data
 sources
+.vercel
+.env*

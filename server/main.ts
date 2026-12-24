@@ -4,10 +4,11 @@ import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { createApp } from './app.ts';
 import { loadContent, ROOT } from './content.ts';
-import { openDb } from './db.ts';
+import { openSqlite, sync } from './db.ts';
 
 const port = Number(process.env.PORT ?? 4321), hostname = process.env.HOST ?? '127.0.0.1';
-const db = openDb(process.env.OLY_DB ?? join(ROOT, 'data/oly.db'), loadContent());
+const db = await openSqlite(process.env.OLY_DB ?? join(ROOT, 'data/oly.db'));
+await sync(db, loadContent());
 const app = createApp(db);
 const dist = join(ROOT, 'dist');
 if (existsSync(dist)) {
