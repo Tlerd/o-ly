@@ -70,21 +70,21 @@ Tệp này do `npm run check` sinh ra.
 
 ### 9. Dãy và chuỗi
 
-- [ ] `giai-tich/day-so` Dãy số (T2: 5.1)
-- [ ] `giai-tich/chuoi-so` Chuỗi số và chuỗi hình học (T2: 5.2)
-- [ ] `giai-tich/kiem-tra-hoi-tu` Kiểm tra phân kỳ, tích phân, so sánh (T2: 5.3, 5.4)
-- [ ] `giai-tich/dan-dau-ti-so` Chuỗi đan dấu, tiêu chuẩn tỉ số và căn (T2: 5.5, 5.6)
+- [x] `giai-tich/day-so` Dãy số (T2: 5.1)
+- [x] `giai-tich/chuoi-so` Chuỗi số và chuỗi hình học (T2: 5.2)
+- [x] `giai-tich/kiem-tra-hoi-tu` Kiểm tra phân kỳ, tích phân, so sánh (T2: 5.3, 5.4)
+- [x] `giai-tich/dan-dau-ti-so` Chuỗi đan dấu, tiêu chuẩn tỉ số và căn (T2: 5.5, 5.6)
 
 ### 10. Chuỗi lũy thừa
 
-- [ ] `giai-tich/chuoi-luy-thua` Chuỗi lũy thừa (T2: 6.1, 6.2)
-- [ ] `giai-tich/taylor` Chuỗi Taylor và Maclaurin (T2: 6.3, 6.4)
+- [x] `giai-tich/chuoi-luy-thua` Chuỗi lũy thừa (T2: 6.1, 6.2)
+- [x] `giai-tich/taylor` Chuỗi Taylor và Maclaurin (T2: 6.3, 6.4)
 
 ### 11. Tham số và tọa độ cực
 
-- [ ] `giai-tich/tham-so` Đường cong tham số (T2: 7.1, 7.2)
-- [ ] `giai-tich/toa-do-cuc` Tọa độ cực (T2: 7.3, 7.4)
-- [ ] `giai-tich/conic` Các đường conic (T2: 7.5)
+- [x] `giai-tich/tham-so` Đường cong tham số (T2: 7.1, 7.2)
+- [x] `giai-tich/toa-do-cuc` Tọa độ cực (T2: 7.3, 7.4)
+- [x] `giai-tich/conic` Các đường conic (T2: 7.5)
 
 ## Đại số tuyến tính
 
