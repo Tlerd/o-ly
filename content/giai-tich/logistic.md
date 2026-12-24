@@ -24,7 +24,6 @@ $$P(t)=\frac K{1+Ae^{-rt}},\qquad A=\frac{K-P_0}{P_0}$$
 - **Phương trình**: $P'=rP\left(1-\dfrac PK\right)$.
   ~ Cá trong ao: ít cá thì sinh sôi nhanh, đông quá thì hết thức ăn. Ao chỉ nuôi được $K$ con.
   > rP | tăng tự nhiên, càng đông càng đẻ nhiều
-  > \dfrac PK | ao đã đầy bao nhiêu phần
   > 1-\dfrac PK | chỗ trống còn lại
   + P=200[0..1200/50]
   = P'=0.5\cdot[[P]]\cdot(1-\frac{[[P]]}{1000})=[[0.5*P*(1-P/1000)]] | con mỗi tháng, ao nuôi 1000 con

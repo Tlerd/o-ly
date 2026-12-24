@@ -19,9 +19,31 @@ Tìm giá trị lớn nhất của $q(x)$ trên vòng tròn $\|x\|=1$: đúng b�
 Ràng buộc là elip? Đổi biến để nó thành vòng tròn rồi làm như trên.
 # Công thức
 - **Dạng**: $q(x)=x^TAx$, $A$ đối xứng, $a_{ij}=\frac12\cdot$ hệ số của $x_ix_j$.
+  ~ Giấu đa thức hai ẩn vào một bảng số đối xứng. Số hạng $xy$ chia đôi cho hai ô chéo nhau.
+  > x^TAx | nhân ra thì đúng đa thức ban đầu
+  > \frac12 | chia đều cho hai ô chéo nhau
+  + a=1[-3..4] b=4[-6..6] c=3[-3..4]
+  = [[a]]x^2[[+b]]xy[[+c]]y^2\ \to\ \begin{bmatrix}[[a]]&[[b/2]]\\[[b/2]]&[[c]]\end{bmatrix} | hệ số của $xy$ chia đôi
 - **Trục chính**: $x=Py\Rightarrow q=\sum\lambda_iy_i^2$.
+  ~ Xoay đầu nhìn hình bầu dục nằm nghiêng cho nó nằm thẳng. Lúc đó số hạng $xy$ biến mất.
+  > x=Py | xoay góc nhìn
+  > \lambda_iy_i^2 | mỗi trục một bình phương, không trộn
+  + b=2[-3..3]
+  = 2x^2[[+b]]xy+2y^2=[[2+b/2]]y_1^2[[+2-b/2]]y_2^2 | $\lambda=[[2+b/2]],[[2-b/2]]$
+  # -2.6..2.6 -1.9..1.9 bare: param cos(t)/sqrt(2+b/2)*0.707-sin(t)/sqrt(2-b/2)*0.707, cos(t)/sqrt(2+b/2)*0.707+sin(t)/sqrt(2-b/2)*0.707, 0, 6.283 @3; line -1.3,-1.3,1.3,1.3 @1; line -1.3,1.3,1.3,-1.3 @2
 - **Trên $\|x\|=1$**: $\max q=\lambda_{\max}$, $\min q=\lambda_{\min}$.
+  ~ Đi một vòng tròn quanh yên ngựa. Chỗ cao nhất và thấp nhất trên vòng nằm đúng theo hai hướng riêng.
+  > \|x\|=1 | chỉ đi trên vòng tròn bán kính 1
+  > \lambda_{\max} | cao nhất
+  > \lambda_{\min} | thấp nhất
+  + d=20[0..180/5]
+  = q=2+\sin[[2*d]]^\circ=[[2+sin(2*d*pi/180)]] | $q=2x^2+2xy+2y^2$ theo góc $[[d]]^\circ$; $\lambda=3$ và 1
+  # 0..180 0..3.5 [góc|q]: curve 2+sin(2*x*pi/180); dot d,2+sin(2*d*pi/180) @1; dot 45,3,135,1 @3
 - **Quán tính**: hạng và chỉ số không đổi qua $A\to U^TAU$.
+  ~ Bóp méo cái bát thì nó vẫn là cái bát, không thành yên ngựa được. Số hướng lên và số hướng xuống không đổi.
+  > A\to U^TAU | bóp méo, không ép dẹp
+  + u=2[1..4/0.5] v=3[1..4/0.5]
+  = x^2-y^2\to[[u*u]]x^2-[[v*v]]y^2 | các số đổi, nhưng vẫn một dương một âm
 # Ví dụ
 **Đề.** Nhận dạng $5x^2+4xy+2y^2=6$.
 

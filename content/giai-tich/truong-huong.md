@@ -24,7 +24,6 @@ Bước nhỏ thì chính xác hơn và tốn công hơn. Giảm $h$ một nửa
 - **Euler**: $x_{n+1}=x_n+h$, $y_{n+1}=y_n+hf(x_n,y_n)$.
   ~ Đi trong sương mù với la bàn. Nhìn mũi tên ở chỗ đang đứng, bước một bước theo nó, rồi nhìn lại.
   > h | độ dài bước
-  > f(x_n,y_n) | mũi tên chỉ dốc bao nhiêu ở đây
   > hf(x_n,y_n) | lên cao thêm bao nhiêu trong bước này
   + n=4[1..40]
   = y(2)\approx(1+[[2/n]])^{[[n]]}=[[(1+2/n)**n]] | $y'=y$, $y(0)=1$, đi $[[n]]$ bước; số đúng $e^2\approx7.389$

@@ -19,9 +19,34 @@ Với $y=a+bx$: cột đầu toàn số 1, cột hai là các $x$. Muốn khớp
 Trừ trung bình khỏi hai dãy số, ta được hai vectơ. Tương quan $r$ là **cosin của góc** giữa chúng! Cùng hướng: 1. Vuông góc: 0. Ngược hướng: $-1$. Bất đẳng thức Cauchy cho ngay $|r|\le1$.
 # Công thức
 - **Phương trình chuẩn**: $A^TAx=A^Tb$.
+  ~ Không có đường thẳng qua hết mọi điểm. Vậy tìm điểm gần nhất, giống thả dây dọi: phần lệch phải vuông góc với mọi thứ ta với tới được.
+  > A^TA | các cột đo lẫn nhau
+  > A^Tb | các cột đo với dữ liệu
+  + a=1[0..4] b=3[0..6] c=4[0..8]
+  = x=\frac{[[a]]+[[b]]+[[c]]}3=[[(a+b+c)/3]] | đo cùng một vật ba lần: đáp số chính là trung bình
 - **Đường thẳng**: $b=\dfrac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}$, $a=\bar y-b\bar x$.
+  ~ Giá taxi theo số km: tìm đường thẳng sao cho tổng các ô vuông lệch nhỏ nhất.
+  > \bar x | số km trung bình
+  > \bar y | giá trung bình
+  > a | giá mở cửa
+  + p=5[1..9]
+  = b=\frac{(-1)(2-\bar y)+0+1\cdot([[p]]-\bar y)}2=[[(p-2)/2]] | ba điểm $(1;2),(2;3),(3;[[p]])$
+  = a=[[(5+p)/3]]-[[(p-2)/2]]\cdot2=[[(5+p)/3-(p-2)]] | đường luôn đi qua điểm trung bình
+  # 0..4 -1..10 [x|y]: dot 1,2,2,3,3,p @1; line 0,(5+p)/3-(p-2),4,(5+p)/3+(p-2) @2; dot 2,(5+p)/3 @3
 - **Tương quan**: $r=\dfrac{(x-\bar x)\cdot(y-\bar y)}{\|x-\bar x\|\,\|y-\bar y\|}$.
+  ~ Hai người nhún nhảy cùng nhịp thì số này gần 1, ngược nhịp thì gần $-1$, không liên quan thì gần 0. Nó là cos của góc giữa hai dãy số.
+  > (x-\bar x)\cdot(y-\bar y) | cùng lên cùng xuống nhiều hay ít
+  > \|x-\bar x\| | $x$ nhún mạnh cỡ nào
+  > \|y-\bar y\| | $y$ nhún mạnh cỡ nào
+  + p=5[-3..9]
+  = r=[[corr([1,2,3],[2,3,p])]] | ba điểm $(1;2),(2;3),(3;[[p]])$
+  # 0..4 -4..10 [x|y]: dot 1,2,2,3,3,p @1
 - **Phương sai mẫu**: $s^2=\dfrac{\|x-\bar x\|^2}{n-1}$.
+  ~ Hai lớp cùng điểm trung bình 7, nhưng một lớp ai cũng 7, lớp kia có 4 có 10. Phương sai đo độ tản đó.
+  > \|x-\bar x\|^2 | tổng bình phương các độ lệch
+  > n-1 | biết trung bình rồi thì một số bị khóa
+  + d=2[0..3/0.5]
+  = s^2=\frac{[[d]]^2+0+[[d]]^2}{2}=[[d*d]] | điểm $[[7-d]],7,[[7+d]]$
 # Ví dụ
 **Đề.** Khớp đường thẳng qua $(1;1)$, $(2;3)$, $(3;4)$.
 

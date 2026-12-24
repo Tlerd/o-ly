@@ -43,7 +43,6 @@ Có giai thừa hoặc $c^n$ thì nghĩ tới tỉ số ngay. Có $(\dots)^n$ th
   = \frac{[[x]]^{n+1}/(n+1)!}{[[x]]^n/n!}=\frac{[[x]]}{[[n+1]]}=[[x/(n+1)]] | với $\frac{[[x]]^n}{n!}$, về 0
 - **Tuyệt đối kéo theo hội tụ**: $\sum|a_n|<\infty\Rightarrow\sum a_n$ hội tụ.
   ~ Ví dù chỉ toàn chi, không thu, mà tổng vẫn hữu hạn thì khi có thu bù vào lại càng ổn.
-  > |a_n| | bỏ dấu, tính mọi khoản là dương
   > \sum|a_n|<\infty | trường hợp xấu nhất vẫn hữu hạn
   + N=20[1..100]
   = \sum\frac1{n^2}=[[range(1,N).reduce((s,k)=>s+1/k**2,0)]] | bỏ dấu, $[[N]]$ số đầu

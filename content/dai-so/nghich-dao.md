@@ -34,10 +34,40 @@ Với ma trận vuông $A$ cỡ $n$, các câu sau cùng đúng hoặc cùng sai
 5. $A$ có hạng $n$.
 # Công thức
 - **2×2**: $A^{-1}=\dfrac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$ khi $ad-bc\ne0$.
+  ~ Ảnh chụp giấy bị nghiêng. Muốn kéo thẳng lại thì phải làm ngược đúng phép đã làm nghiêng nó.
+  > ad-bc | diện tích phóng lên bao nhiêu; bằng 0 là hết cứu
+  > \dfrac1{ad-bc} | thu nhỏ lại cho vừa
+  > \begin{bmatrix}d&-b\\-c&a\end{bmatrix} | đổi chỗ $a$ và $d$, đổi dấu $b$ và $c$
+  + a=2[1..3/0.5] b=1[-1..2/0.5]
+  = ad-bc=[[a]]\cdot1-[[b]]\cdot0.5=[[a-0.5*b]] | với $c=0.5$, $d=1$
+  = A^{-1}=\begin{bmatrix}[[1/(a-0.5*b)]]&[[0-b/(a-0.5*b)]]\\[[0-0.5/(a-0.5*b)]]&[[a/(a-0.5*b)]]\end{bmatrix} | nhân với $A$ thì ra $I$
+  # -1.8..5.6 -0.8..2.6 bare: poly 0,0,1,0,1,1,0,1 @2; poly 0,0,a,0.5,a+b,1.5,b,1 @1; vec 0,0,a,0.5 @1; vec 0,0,b,1 @3
 - **Tích**: $(AB)^{-1}=B^{-1}A^{-1}$. Mang tất rồi giày; tháo giày rồi tất.
+  ~ Mang tất rồi giày. Lúc cởi thì cởi giày trước, tất sau.
+  > B^{-1} | gỡ $B$, đứng bên trái nên làm sau cùng
+  > A^{-1} | gỡ $A$, làm trước
+  + x=3[1..9]
+  = [[x]]\xrightarrow{+1}[[x+1]]\xrightarrow{\times2}[[2*x+2]] | làm: cộng rồi nhân
+  = [[2*x+2]]\xrightarrow{:2}[[x+1]]\xrightarrow{-1}[[x]] | gỡ: chia trước, trừ sau
 - **Chuyển vị**: $(A^T)^{-1}=(A^{-1})^T$.
+  ~ Lật ảnh qua đường chéo rồi gỡ nghiêng, hay gỡ nghiêng rồi lật: cùng một tấm ảnh.
+  > (A^T)^{-1} | lật rồi gỡ
+  > (A^{-1})^T | gỡ rồi lật
+  + b=3[-4..4]
+  = \begin{bmatrix}1&[[b]]\\0&1\end{bmatrix}^{-1}=\begin{bmatrix}1&[[0-b]]\\0&1\end{bmatrix} | lật cả hai vế thì vẫn đúng
 - **Số**: $(kA)^{-1}=\dfrac1kA^{-1}$ với $k\ne0$.
+  ~ Phóng to gấp 4 thì gỡ bằng cách thu nhỏ 4 lần.
+  > k | phóng to
+  > \dfrac1k | thu nhỏ lại
+  + k=4[1..8]
+  = [[k]]\cdot\frac1{[[k]]}=1 | làm rồi gỡ thì như chưa làm
 - **Thuật toán**: $[A\,|\,I]\to[I\,|\,A^{-1}]$.
+  ~ Dắt hai người cùng đi: mọi bước làm trên $A$ thì làm luôn trên $I$. Khi $A$ thành $I$, người kia đã gom đủ các bước, chính là $A^{-1}$.
+  > A | thứ đang được nắn thẳng
+  > I | sổ ghi lại mọi bước
+  > A^{-1} | sổ ghi khi đã nắn xong
+  + a=2[1..5]
+  = [\,[[a]]\,|\,1\,]\to[\,1\,|\,[[1/a]]\,] | cỡ 1: chia dòng cho $[[a]]$
 # Ví dụ
 **Đề.** Giải $2x+y=5,\ x+y=3$ bằng ma trận nghịch đảo.
 

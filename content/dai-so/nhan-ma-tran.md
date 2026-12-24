@@ -28,10 +28,39 @@ Chuyển vị đảo thứ tự: $(AB)^T=B^TA^T$.
 Vẽ các thành phố và đường nối. Cho $a_{ij}=1$ nếu có đường từ $j$ đến $i$. Khi đó ô $(i,j)$ của $A^k$ đếm số cách đi từ $j$ đến $i$ bằng đúng $k$ chặng. Phép nhân tự cộng qua mọi điểm trung chuyển.
 # Công thức
 - **Ô của tích**: $(AB)_{ij}=\sum_ka_{ik}b_{kj}$. Dòng nhân cột.
+  ~ An mua 1 trà 3 bánh. Quán bán trà 35, bánh 30. Ghép từng món với đúng giá của nó, nhân rồi cộng.
+  > a_{ik} | dòng $i$: số lượng món $k$ của người $i$
+  > b_{kj} | cột $j$: giá món $k$ ở quán $j$
+  > \sum_k | cộng qua mọi món
+  + a=1[0..5] b=3[0..5]
+  = [[a]]\cdot35+[[b]]\cdot30=[[35*a+30*b]] | tiền của người này ở quán 1
 - **Cỡ**: $(m\times n)(n\times p)\to m\times p$.
+  ~ Chuyến bay nối: nơi đến của chặng 1 phải là nơi đi của chặng 2. Số $n$ ở giữa là sân bay nối.
+  > n | phải khớp nhau
+  > m | còn lại bên trái
+  > p | còn lại bên phải
+  + m=2[1..5] n=3[1..5] p=4[1..5]
+  = ([[m]]\times[[n]])([[n]]\times[[p]])\to[[m]]\times[[p]] | số ở giữa biến mất
 - **Kết hợp**: $A(BC)=(AB)C$.
+  ~ Đi A tới B tới C tới D. Gộp hai chặng đầu hay hai chặng sau thành một thì vẫn cùng chuyến đi. Chỉ không được đổi thứ tự.
+  > A(BC) | gộp hai việc sau
+  > (AB)C | gộp hai việc trước
+  + a=2[1..5] b=3[1..5] c=4[1..5]
+  = [[a]]\cdot([[b]]\cdot[[c]])=[[a*b*c]]=([[a]]\cdot[[b]])\cdot[[c]] | với cỡ 1×1 thì là phép nhân thường
 - **Chuyển vị**: $(AB)^T=B^TA^T$.
+  ~ Mang tất rồi mang giày. Nhìn trong gương lật ngược, thứ tự cũng bị đảo.
+  > B^T | người vào sau lên trước
+  > A^T | người vào trước ra sau
+  + m=2[1..5] n=3[1..5] p=4[1..5]
+  = ([[p]]\times[[n]])([[n]]\times[[m]])\to[[p]]\times[[m]] | chỉ thứ tự này mới khớp cỡ
 - **Nhìn chung**: $AB\neq BA$.
+  ~ Xoay rồi kéo giãn khác với kéo giãn rồi xoay. Như mặc áo rồi tắm khác với tắm rồi mặc áo.
+  > AB | làm $B$ trước, $A$ sau
+  > BA | làm $A$ trước, $B$ sau
+  + k=2[1..3/0.5]
+  = \text{kéo rồi xoay: }(1;0)\to([[k]];0)\to(0;[[k]]) | mũi tên vàng
+  = \text{xoay rồi kéo: }(1;0)\to(0;1)\to(0;1) | mũi tên xanh, ngắn hơn
+  # -2.5..4 -0.8..3.5 bare: vec 0,0,1,0; vec -0.1,0,-0.1,k @1; vec 0.1,0,0.1,1 @2
 # Ví dụ
 **Đề.** Cho $A=\begin{bmatrix}1&2\\0&1\end{bmatrix}$, $B=\begin{bmatrix}3&0\\1&2\end{bmatrix}$. Tính $AB$ và $BA$.
 

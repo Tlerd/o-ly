@@ -23,10 +23,36 @@ Nếu gặp số 0 ở vị trí trụ, ta phải đổi dòng, và $A$ có th�
 Ghi chú: nhiều sách chia trụ thành 1 trong $U$ và để các trụ nằm ở $L$. Hai cách ghi đều đúng. Bài này đặt số 1 ở $L$.
 # Công thức
 - **Phân tích**: $A=LU$, $L$ tam giác dưới với đường chéo 1, $U$ tam giác trên.
+  ~ Nấu nước lèo sẵn một nồi to, khách gọi gì thì chế thêm. $LU$ là nồi nước lèo: làm một lần, dùng cho mọi vế phải.
+  > L | ghi lại các bước khử
+  > U | kết quả sau khi khử
+  + m=3[-3..5]
+  = \begin{bmatrix}2&1\\[[2*m]]&[[m+4]]\end{bmatrix}=\begin{bmatrix}1&0\\[[m]]&1\end{bmatrix}\begin{bmatrix}2&1\\0&4\end{bmatrix} | số $[[m]]$ trong $L$ là bội số đã dùng
 - **Giải hệ**: $L\mathbf y=\mathbf b$ rồi $U\mathbf x=\mathbf y$.
+  ~ Mở hai lớp cửa thay vì phá một bức tường. Mỗi lớp là hệ tam giác, thay dần từng ẩn là xong.
+  > L\mathbf y=\mathbf b | cửa ngoài: thay từ trên xuống
+  > U\mathbf x=\mathbf y | cửa trong: thay từ dưới lên
+  + p=4[1..9] q=14[1..20]
+  = y=([[p]];\ [[q]]-3\cdot[[p]])=([[p]];[[q-3*p]]) | với $L=\begin{bmatrix}1&0\\3&1\end{bmatrix}$
+  = x_2=\frac{[[q-3*p]]}4=[[(q-3*p)/4]],\ x_1=[[(p-(q-3*p)/4)/2]] | với $U=\begin{bmatrix}2&1\\0&4\end{bmatrix}$
 - **Bội số**: $\ell_{ij}=\dfrac{\text{số cần xóa}}{\text{trụ}}$.
+  ~ Muốn xóa 6 bằng dòng có 2 đứng đầu thì phải trừ 3 lần dòng đó. Số 3 là bội số, ghi vào $L$.
+  > \text{số cần xóa} | số đang đứng dưới trụ
+  > \text{trụ} | số đứng đầu dòng dùng để xóa
+  + a=6[-9..9] p=2[1..4]
+  = \ell=\frac{[[a]]}{[[p]]}=[[a/p]],\quad[[a]]-[[a/p]]\cdot[[p]]=0 | xóa xong
 - **Có đổi dòng**: $PA=LU$.
+  ~ Trụ bằng 0 thì không chia được. Đổi chỗ hai dòng trước, và ghi lại việc đổi đó vào $P$.
+  > P | sổ ghi thứ tự dòng mới
+  > LU | phân tích như thường sau khi đổi
+  + a=3[1..9]
+  = \begin{bmatrix}0&1\\1&0\end{bmatrix}\begin{bmatrix}0&2\\[[a]]&5\end{bmatrix}=\begin{bmatrix}[[a]]&5\\0&2\end{bmatrix} | đổi xong thì trụ là $[[a]]$, khác 0
 - **Chi phí**: phân tích cỡ $\frac23n^3$ phép tính, mỗi vế phải mới chỉ $2n^2$.
+  ~ Nấu nồi nước lèo mất cả buổi sáng, còn chan một tô chỉ mất một phút.
+  > \frac23n^3 | phần nặng, chỉ làm một lần
+  > 2n^2 | phần nhẹ, làm cho mỗi vế phải
+  + n=1000[100..5000/100]
+  = \frac{\frac23n^3}{2n^2}=\frac{[[n]]}3=[[n/3]] | giải thêm một vế phải rẻ hơn chừng này lần
 # Ví dụ
 **Đề.** Phân tích $A=\begin{bmatrix}2&1\\6&5\end{bmatrix}$, rồi giải $A\mathbf x=\begin{bmatrix}4\\16\end{bmatrix}$.
 

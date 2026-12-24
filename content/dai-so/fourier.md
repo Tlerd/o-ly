@@ -24,9 +24,35 @@ Giữ $N$ sóng đầu là **phép chiếu** của $f$: không cách phối nào
 Ở chỗ nhảy, tổng riêng luôn vọt lố khoảng 9% độ cao bước nhảy, dù $N$ lớn đến đâu. Gai chỉ hẹp lại, không thấp xuống. Hãy tăng $N$ trong mô phỏng để thấy.
 # Công thức
 - **Chuỗi**: $f(x)\approx a_0+\displaystyle\sum_{k=1}^N(a_k\cos kx+b_k\sin kx)$.
+  ~ Bản nhạc nào cũng là nhiều nốt đơn chồng lên nhau. $a_k$, $b_k$ là âm lượng của nốt thứ $k$.
+  > a_0 | mức nền, trung bình
+  > a_k\cos kx | nốt thứ $k$, kiểu cos
+  > b_k\sin kx | nốt thứ $k$, kiểu sin
+  + a=1[-1..1/0.1] b=0.5[-1..1/0.1]
+  = [[a]]\sin x[[+b]]\sin3x | trộn hai nốt
+  # -3.2..3.2 -2.2..2.2 [x|]: curve a*sin(x) @2; curve b*sin(3*x) @3; curve a*sin(x)+b*sin(3*x) @1
 - **Sóng vuông** ($-1$ rồi $1$): $\dfrac4\pi\left(\sin x+\dfrac{\sin3x}3+\dfrac{\sin5x}5+\dots\right)$.
+  ~ Bật tắt công tắc cho ra sóng vuông. Ghép dần các sóng tròn 1, 3, 5 nhịp thì góc vuông hiện ra.
+  > \sin x | nốt chính
+  > \dfrac{\sin3x}3 | nhanh gấp 3, nhỏ còn một phần ba
+  > \dfrac4\pi | chỉnh cho cao đúng 1
+  + N=3[1..15]
+  = \text{dùng }[[N]]\text{ sóng, nhanh nhất }\sin[[2*N-1]]x | thêm sóng thì vuông hơn
+  # -3.2..3.2 -1.6..1.6 [x|]: curve x<0?-1:1 @2; curve 4/pi*range(1,N).reduce((s,k)=>s+sin((2*k-1)*x)/(2*k-1),0) @1
 - **$f(x)=x$**: $2\left(\sin x-\dfrac{\sin2x}2+\dfrac{\sin3x}3-\dots\right)$.
+  ~ Răng cưa: đi lên đều rồi rơi thẳng xuống. Lần này cần mọi nhịp, dấu cộng trừ xen kẽ.
+  > \sin x | nốt chính
+  > \dfrac{\sin2x}2 | nhanh gấp đôi, trừ đi
+  > \dfrac{\sin3x}3 | nhanh gấp ba, cộng vào
+  + N=4[1..20]
+  = \text{tại }x=1:\ [[2*range(1,N).reduce((s,k)=>s+(k%2?1:-1)*sin(k)/k,0)]] | $[[N]]$ sóng; số đúng là 1
+  # -3.2..3.2 -4..4 [x|]: curve x @2; curve 2*range(1,N).reduce((s,k)=>s+(k%2?1:-1)*sin(k*x)/k,0) @1
 - **Parseval**: $\dfrac1\pi\displaystyle\int_{-\pi}^\pi f^2=2a_0^2+\sum(a_k^2+b_k^2)$.
+  ~ Hóa đơn điện của cả bản nhạc bằng tổng hóa đơn của từng nốt. Đó là Pythagoras cho âm thanh.
+  > \int_{-\pi}^\pi f^2 | năng lượng cả bản nhạc
+  > a_k^2+b_k^2 | năng lượng nốt thứ $k$
+  + a=3[0..5] b=4[0..5]
+  = [[a]]^2+[[b]]^2=[[a*a+b*b]] | $f=[[a]]\sin x+[[b]]\sin2x$
 # Ví dụ
 **Đề.** Tìm $b_k$ của $f(x)=x$ trên $[-\pi,\pi]$.
 

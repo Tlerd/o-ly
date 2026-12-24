@@ -21,9 +21,32 @@ Bội hình học luôn từ 1 tới bội đại số. Chéo hóa được khi 
 Ma trận đối xứng thực luôn có đủ trị riêng thực và luôn chéo hóa được. Các vectơ riêng còn vuông góc với nhau. Chương 8 sẽ dùng điều này rất nhiều.
 # Công thức
 - **Đồng dạng**: $B=P^{-1}AP$; khi đó $B^k=P^{-1}A^kP$.
+  ~ Cùng một món ăn, viết bằng tiếng Việt hay tiếng Anh. $P$ là người phiên dịch. $A$ và $B$ là một phép, chỉ khác tiếng nói.
+  > P | dịch sang tiếng kia
+  > P^{-1} | dịch trở về
+  > A^k | làm $k$ lần liền bên tiếng kia
+  + k=3[1..6]
+  = B^{[[k]]}=P^{-1}A(PP^{-1})A\cdots P=P^{-1}A^{[[k]]}P | các cặp $PP^{-1}$ ở giữa tự hủy
 - **Bất biến**: $\det$, $\operatorname{tr}$, $\operatorname{rank}$, đa thức đặc trưng, trị riêng.
+  ~ Đổi tiếng nói thì tên món đổi, nhưng lượng calo không đổi. Những số này là calo của ma trận.
+  > \det | diện tích phóng to bao nhiêu
+  > \operatorname{tr} | tổng các trị riêng
+  > \operatorname{rank} | còn bao nhiêu chiều
+  + p=2[-3..4]
+  = B=\begin{bmatrix}1&[[p]]\\0&1\end{bmatrix}^{-1}\begin{bmatrix}2&0\\0&5\end{bmatrix}\begin{bmatrix}1&[[p]]\\0&1\end{bmatrix}=\begin{bmatrix}2&[[-3*p]]\\0&5\end{bmatrix} | vết vẫn 7, định thức vẫn 10
 - **Vết của tích**: $\operatorname{tr}(AB)=\operatorname{tr}(BA)$.
+  ~ Vòng tay hạt: cắt ở chỗ nào thì đọc ra dãy khác, nhưng vẫn là một vòng tay. Vết không để ý ta bắt đầu từ đâu.
+  > AB | bắt đầu từ $A$
+  > BA | bắt đầu từ $B$
+  + a=2[-3..5] b=3[-3..5]
+  = A=([[a]]\ 1),\ B=\begin{pmatrix}[[b]]\\4\end{pmatrix}:\ AB=[[a*b+4]] | một số
+  = \operatorname{tr}(BA)=[[a*b]]+4=[[a*b+4]] | ma trận 2×2, vẫn cùng tổng đường chéo
 - **Điều kiện chéo hóa**: $\dim E_\lambda=$ bội đại số của $\lambda$, với mọi $\lambda$.
+  ~ Trị riêng lặp hai lần thì phải có đủ hai hướng riêng cho nó. Thiếu hướng thì không xoay về dạng chéo được.
+  > \dim E_\lambda | có bao nhiêu hướng riêng
+  > \lambda | trị riêng đang xét
+  + b=1[0..3]
+  = A=\begin{bmatrix}2&[[b]]\\0&2\end{bmatrix}:\ \dim E_2=[[b?1:2]] | cần 2 hướng; chỉ đủ khi số góc trên bằng 0
 # Ví dụ
 **Đề.** $A=\begin{bmatrix}2&1&1\\0&3&0\\0&0&3\end{bmatrix}$ có chéo hóa được không?
 

@@ -20,8 +20,26 @@ Phép quay có vết $1+2\cos\theta$. Trục là vectơ riêng ứng với 1.
 Hai phép quay cho phép quay. Hai phép lật cho một **phép quay** gấp đôi góc giữa hai gương.
 # Công thức
 - **Quay**: $R_\theta=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}$; **lật**: $Q=\begin{bmatrix}\cos2\varphi&\sin2\varphi\\\sin2\varphi&-\cos2\varphi\end{bmatrix}$.
+  ~ Tờ giấy cứng trên bàn: chỉ có thể xoay nó, hoặc lật úp nó. Không còn cách nào khác giữ gốc đứng yên.
+  > R_\theta | xoay góc $\theta$
+  > Q | lật qua đường nghiêng góc $\varphi$
+  > 2\varphi | lật qua gương nghiêng $\varphi$ thì quay đi gấp đôi
+  + f=30[0..180/10]
+  = (1;0)\to([[cos(2*f*pi/180)]];[[sin(2*f*pi/180)]]) | lật qua đường nghiêng $[[f]]^\circ$
+  # -1.8..1.8 -1.3..1.3 bare: circle 0,0,1; line -1.5*cos(f*pi/180),-1.5*sin(f*pi/180),1.5*cos(f*pi/180),1.5*sin(f*pi/180); vec 0,0,1,0 @1; vec 0,0,cos(2*f*pi/180),sin(2*f*pi/180) @2
 - **Đẳng cự**: $T^{-1}=T^T$, $\det T=\pm1$.
+  ~ Không phóng to thu nhỏ gì cả thì diện tích giữ nguyên. Dấu cộng là chỉ xoay, dấu trừ là có lật úp.
+  > T^{-1}=T^T | gỡ bằng cách lật bảng
+  > \pm1 | cộng là xoay, trừ là lật
+  + d=40[0..360/10]
+  = \cos^2[[d]]^\circ+\sin^2[[d]]^\circ=[[1]] | định thức của phép xoay
 - **Góc quay cỡ 3**: $\cos\theta=\dfrac{\operatorname{tr}A-1}2$.
+  ~ Quả địa cầu xoay kiểu gì thì cũng có một trục đứng yên. Tổng đường chéo cho biết nó xoay bao nhiêu độ quanh trục đó.
+  > \operatorname{tr}A | trục góp 1, phần xoay góp $2\cos\theta$
+  > 1 | phần của trục đứng yên
+  + d=60[0..180/10]
+  = \operatorname{tr}A=1+2\cos[[d]]^\circ=[[1+2*cos(d*pi/180)]] | từ góc ra vết
+  = \cos\theta=\frac{[[1+2*cos(d*pi/180)]]-1}2=[[cos(d*pi/180)]] | từ vết ra góc
 # Ví dụ
 **Đề.** $A=\begin{bmatrix}0&0&1\\1&0&0\\0&1&0\end{bmatrix}$ là phép gì?
 

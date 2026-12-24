@@ -24,10 +24,41 @@ $u\times v$ vuông góc với cả $u$ và $v$, theo quy tắc bàn tay phải. 
 $w\cdot(u\times v)=\det[w\ u\ v]$ là thể tích hộp có ba cạnh đó (kèm dấu). Bằng 0 khi ba vectơ nằm trên một mặt phẳng.
 # Công thức
 - **Góc**: $\cos\theta=\dfrac{u\cdot v}{\|u\|\|v\|}$.
+  ~ Máy gợi ý phim so sở thích hai người bằng góc giữa hai mũi tên. Góc nhỏ là hợp gu, góc vuông là chẳng liên quan.
+  > u\cdot v | cùng hướng nhiều hay ít
+  > \|u\|\|v\| | bỏ ảnh hưởng của chiều dài
+  + d=40[0..180/5]
+  = \cos\theta=[[cos(d*pi/180)]] | góc $[[d]]^\circ$
+  # -4..5 -0.8..4.5 bare: vec 0,0,4,0 @1; vec 0,0,3*cos(d*pi/180),3*sin(d*pi/180) @2
 - **Hình chiếu**: $\operatorname{proj}_du=\dfrac{u\cdot d}{\|d\|^2}d$.
+  ~ Mặt trời chiếu từ trên xuống, cây gậy nghiêng đổ bóng lên đường. Bóng đó là hình chiếu.
+  > \dfrac{u\cdot d}{\|d\|^2} | bóng dài bằng mấy lần $d$
+  > d | hướng con đường
+  > u | cây gậy
+  + x=3[-3..5] y=3[-1..5]
+  = \frac{[[x]]\cdot4+[[y]]\cdot1}{17}=[[(4*x+y)/17]] | lần của $d=(4;1)$
+  # -4..7 -1.8..5.8 bare: line -4,-1,7,1.75; vec 0,0,4,1 @2; vec 0,0,x,y @3; dash x,y,(4*x+y)/17*4,(4*x+y)/17 @4; vec 0,0,(4*x+y)/17*4+0.001,(4*x+y)/17 @1
 - **Tích có hướng**: $u\times v=(u_2v_3-u_3v_2;\ u_3v_1-u_1v_3;\ u_1v_2-u_2v_1)$.
+  ~ Vặn ốc: tay quay từ $u$ sang $v$, con ốc tiến theo hướng vuông góc với cả hai. Tích có hướng cho đúng hướng con ốc.
+  > u_2v_3-u_3v_2 | che tọa độ 1, tính định thức nhỏ
+  > u_3v_1-u_1v_3 | che tọa độ 2, chú ý thứ tự
+  > u_1v_2-u_2v_1 | che tọa độ 3
+  + a=2[-3..4] b=3[-3..4]
+  = ([[a]];1;0)\times(0;[[b]];1)=(1;[[0-a]];[[a*b]]) | vuông góc với cả hai
+  = ([[a]];1;0)\cdot(1;[[0-a]];[[a*b]])=0 | kiểm tra: tích vô hướng bằng 0
 - **Độ dài**: $\|u\times v\|=\|u\|\|v\|\sin\theta$. Lagrange: $\|u\times v\|^2=\|u\|^2\|v\|^2-(u\cdot v)^2$.
+  ~ Mở cửa: đẩy vuông góc với cánh cửa thì khỏe nhất, đẩy dọc theo cánh thì vô ích. $\sin\theta$ đo đúng điều đó.
+  > \|u\|\|v\|\sin\theta | diện tích hình bình hành
+  > (u\cdot v)^2 | phần cùng hướng, bị trừ đi
+  + d=50[0..180/5]
+  = 4\cdot3\cdot\sin[[d]]^\circ=[[12*sin(d*pi/180)]] | diện tích
+  # -3.5..7.5 -0.6..4 bare: poly 0,0,4,0,4+3*cos(d*pi/180),3*sin(d*pi/180),3*cos(d*pi/180),3*sin(d*pi/180) @3; vec 0,0,4,0 @1; vec 0,0,3*cos(d*pi/180),3*sin(d*pi/180) @2
 - **Khoảng cách từ điểm tới mặt phẳng** $ax+by+cz=d$: $\dfrac{|ax_0+by_0+cz_0-d|}{\sqrt{a^2+b^2+c^2}}$.
+  ~ Bóng đèn treo cách sàn bao xa? Thả dây dọi thẳng góc với sàn rồi đo dây.
+  > ax_0+by_0+cz_0-d | điểm lệch khỏi mặt bao nhiêu
+  > \sqrt{a^2+b^2+c^2} | chiều dài pháp tuyến, đổi về mét
+  + z=5[-5..9]
+  = \frac{|1+2\cdot2+2\cdot[[z]]-3|}{\sqrt{1+4+4}}=\frac{[[abs(2+2*z)]]}3=[[abs(2+2*z)/3]] | từ $(1;2;[[z]])$ tới $x+2y+2z=3$
 # Ví dụ
 **Đề.** Viết mặt phẳng qua $A(1;0;0)$, $B(0;2;0)$, $C(0;0;3)$.
 

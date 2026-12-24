@@ -20,9 +20,34 @@ Thử $f=e^{\lambda x}$: được $\lambda^2+a\lambda+b=0$.
 - Nghiệm phức $p\pm qi$: $e^{px}\cos qx,\ e^{px}\sin qx$. Đây là dao động.
 # Công thức
 - **Lagrange**: $p(x)=\sum b_i\delta_i(x)$, $\delta_i(x)=\prod_{j\ne i}\dfrac{x-a_j}{a_i-a_j}$.
+  ~ Mỗi điểm có một "công tắc" chỉ sáng tại đúng điểm đó, tắt ở mọi điểm khác. Nhân công tắc với độ cao rồi cộng thì đồ thị qua hết các điểm.
+  > b_i | độ cao cần đạt ở điểm $i$
+  > \delta_i(x) | công tắc: 1 tại $a_i$, 0 tại các điểm khác
+  > x-a_j | làm cho nó bằng 0 tại điểm $j$
+  + p=1[-3..4] q=3[-3..4] r=2[-3..4]
+  = p(3)=1\cdot([[p]])-3\cdot([[q]])+3\cdot([[r]])=[[p-3*q+3*r]] | qua $(0;[[p]]),(1;[[q]]),(2;[[r]])$ rồi đoán tại 3
+  # -0.8..3 -5..7 [x|y]: curve p*(x-1)*(x-2)/2-q*x*(x-2)+r*x*(x-1)/2 @2; dot 0,p,1,q,2,r @1
 - **Taylor cho đa thức**: $p(x)=\sum\dfrac{p^{(k)}(a)}{k!}(x-a)^k$.
+  ~ Đứng ở chỗ khác mà tả cùng một ngôi nhà. Đa thức không đổi, chỉ đổi điểm đứng từ 0 sang $a$.
+  > p^{(k)}(a) | đứng tại $a$ mà đo các đạo hàm
+  > (x-a)^k | khoảng cách tính từ $a$
+  + a=1[-3..3]
+  = x^2=[[a*a]][[+2*a]](x[[+(-a)]])+(x[[+(-a)]])^2 | cùng một đa thức, nhìn từ $[[a]]$
 - **Phương trình bậc hai**: $f''+af'+bf=0\to\lambda^2+a\lambda+b=0$.
+  ~ Thử nghiệm dạng $e^{\lambda x}$: mỗi lần lấy đạo hàm chỉ nhân thêm $\lambda$. Phương trình khó thành phương trình bậc hai.
+  > f'' | thành $\lambda^2$
+  > af' | thành $a\lambda$
+  > bf | thành $b$
+  + a=3[-4..5] b=2[-4..2]
+  = \lambda=\frac{[[0-a]]\pm\sqrt{[[a*a-4*b]]}}2 | trong căn âm thì nghiệm lượn sóng
 - **Dao động điều hòa**: $f''=-\omega^2f\Rightarrow f=c_1\cos\omega x+c_2\sin\omega x$.
+  ~ Xích đu: càng lệch xa càng bị kéo về mạnh. Vì thế nó đu qua đu lại mãi.
+  > -\omega^2f | lực kéo về, tỉ lệ với độ lệch
+  > \cos\omega x | thả tay từ chỗ lệch nhất
+  > \sin\omega x | đẩy một cái từ giữa
+  + w=2[1..5] c=1[-2..2/0.5] d=1[-2..2/0.5]
+  = f=[[c]]\cos[[w]]x[[+d]]\sin[[w]]x | biên độ $[[Math.hypot(c,d)]]$
+  # 0..6.3 -3.2..3.2 [thời gian|lệch]: curve c*cos(w*x)+d*sin(w*x) @1
 # Ví dụ
 **Đề.** Giải $f''+f'-6f=0$ với $f(0)=0$, $f'(0)=5$.
 

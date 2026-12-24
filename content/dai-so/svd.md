@@ -23,9 +23,37 @@ $A=\sigma_1u_1v_1^T+\sigma_2u_2v_2^T+\dots$ Các mảnh xếp từ quan trọng 
 Số liệu nhiều cột, trừ trung bình, lập ma trận hiệp phương sai (đối xứng). Vectơ riêng ứng với trị riêng lớn nhất là hướng số liệu **trải dài nhất**. Chiếu lên vài hướng đầu: ít chiều mà giữ được hầu hết thông tin.
 # Công thức
 - **SVD**: $A=U\Sigma V^T$, $\sigma_i=\sqrt{\lambda_i(A^TA)}$, $Av_i=\sigma_iu_i$.
+  ~ Phép biến đổi nào cũng chỉ là: xoay, kéo dài theo hai trục, rồi xoay nữa. Vòng tròn thành hình bầu dục.
+  > V^T | xoay lần đầu
+  > \Sigma | kéo dài theo từng trục
+  > \sigma_i | kéo dài bao nhiêu
+  > U | xoay lần cuối
+  + p=3[0..4/0.5] q=1[0..4/0.5] d=30[0..180/10]
+  = \sigma=[[p]],\ [[q]] | hai nửa trục của hình bầu dục
+  # -6..6 -4.3..4.3 bare: circle 0,0,1; param p*cos(t)*cos(d*pi/180)-q*sin(t)*sin(d*pi/180), p*cos(t)*sin(d*pi/180)+q*sin(t)*cos(d*pi/180), 0, 6.283 @3; vec 0,0,p*cos(d*pi/180)+0.001,p*sin(d*pi/180) @1; vec 0,0,0.001-q*sin(d*pi/180),q*cos(d*pi/180) @2
 - **Xấp xỉ hạng $k$**: $A_k=\displaystyle\sum_{i\le k}\sigma_iu_iv_i^T$, sai số$^2=\displaystyle\sum_{i>k}\sigma_i^2$.
+  ~ Nén ảnh: giữ vài lớp đậm nhất, bỏ các lớp mờ. Mắt gần như không nhận ra.
+  > \sigma_iu_iv_i^T | lớp ảnh thứ $i$
+  > k | giữ bao nhiêu lớp
+  > \sum_{i>k}\sigma_i^2 | phần đã bỏ đi
+  + k=2[0..5]
+  = \text{sai số}^2=[[[10,6,3,1,0.5].slice(k).reduce((s,x)=>s+x*x,0)]] | với $\sigma=10,6,3,1,0.5$
+  = \text{còn giữ }[[(1-[10,6,3,1,0.5].slice(k).reduce((s,x)=>s+x*x,0)/146.25)*100]]\% | năng lượng của ảnh
+  # 0.3..5.7 0..11 [lớp|σ]: bars [10,6,3,1,0.5][k-1], 1, 5; bars [10,6,3,1,0.5][k-1], 1, k @1
 - **Chuẩn**: $\sum a_{ij}^2=\sum\sigma_i^2$; cỡ vuông: $|\det A|=\prod\sigma_i$.
+  ~ Tổng "năng lượng" của mọi điểm ảnh bằng tổng năng lượng các lớp. Tách lớp không làm mất gì.
+  > \sum a_{ij}^2 | cộng bình phương mọi ô
+  > \sum\sigma_i^2 | cộng bình phương các lớp
+  > \prod\sigma_i | diện tích phóng to bao nhiêu
+  + a=3[0..5] b=4[0..5]
+  = [[a]]^2+[[b]]^2=[[a*a+b*b]] | $\begin{bmatrix}[[a]]&0\\0&[[b]]\end{bmatrix}$ có $\sigma=[[a]],[[b]]$
 - **PCA**: tỉ lệ giữ lại $\dfrac{\lambda_1+\dots+\lambda_k}{\lambda_1+\dots+\lambda_n}$.
+  ~ Đám ong bay thành vệt dài. Chỉ cần tả "xa bao nhiêu dọc theo vệt" là gần đủ, bề ngang của vệt không đáng kể.
+  > \lambda_1+\dots+\lambda_k | độ tản giữ lại được
+  > \lambda_1+\dots+\lambda_n | độ tản của cả đám
+  + a=8[1..10] b=1[0..10/0.5]
+  = \frac{[[a]]}{[[a]]+[[b]]}=[[a/(a+b)*100]]\% | giữ lại khi chỉ dùng một trục
+  # -6..6 -4.3..4.3 bare: vec 0,0,1.6*sqrt(a)*0.8,1.6*sqrt(a)*0.6 @1; vec 0,0,0.001-1.6*sqrt(b)*0.6,1.6*sqrt(b)*0.8 @2; param 1.6*sqrt(a)*cos(t)*0.8-1.6*sqrt(b)*sin(t)*0.6, 1.6*sqrt(a)*cos(t)*0.6+1.6*sqrt(b)*sin(t)*0.8, 0, 6.283 @3
 # Ví dụ
 **Đề.** Tìm giá trị kỳ dị của $A=\begin{bmatrix}3&0\\4&5\end{bmatrix}$.
 

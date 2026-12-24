@@ -40,7 +40,6 @@ Một hàm chỉ có **một** chuỗi lũy thừa tại mỗi tâm. Tìm bằng
   # -1..1 -0.5..6 [x|]: curve 1/(1-x) @2; curve (1-x**(N+1))/(1-x) @1; dot x,1/(1-x) @3
 - $\ln(1+x)=\sum_{n\ge1}\dfrac{(-1)^{n+1}x^n}n$, $-1<x\le1$.
   ~ Máy tính bấm $\ln$ thế nào khi nó chỉ biết cộng và nhân? Nó dùng tổng kiểu này.
-  > (-1)^{n+1} | cộng rồi trừ xen kẽ
   > \dfrac{(-1)^{n+1}x^n}n | số hạng thứ $n$
   + x=0.5[-0.9..1/0.1] N=4[1..20]
   = \text{tổng}=[[range(1,N).reduce((s,k)=>s+(k%2?1:-1)*x**k/k,0)]] | $[[N]]$ số hạng

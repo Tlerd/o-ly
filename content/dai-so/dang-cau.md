@@ -19,8 +19,23 @@ $ST$ nghĩa là làm $T$ **trước**, rồi $S$. Thứ tự quan trọng. Trên
 $T$ đẳng cấu thì có $T^{-1}$ tuyến tính, với $T^{-1}T=1_V$, $TT^{-1}=1_W$. Và $(ST)^{-1}=T^{-1}S^{-1}$: đi tất rồi đi giày, lúc cởi thì giày trước.
 # Công thức
 - **Đẳng cấu**: $V\cong W\iff\dim V=\dim W$.
+  ~ Bàn cờ gỗ và bàn cờ trên điện thoại: nhìn khác nhưng chơi y hệt. Hai không gian cùng số núm vặn thì là một trò chơi.
+  > V\cong W | chơi y hệt nhau
+  > \dim V=\dim W | cùng số núm vặn
+  + a=2[-3..3] b=1[-3..3] c=3[-3..3]
+  = [[a]][[+b]]x[[+c]]x^2\ \leftrightarrow\ ([[a]];[[b]];[[c]]) | đa thức bậc 2 và bộ ba số là một
 - **Cùng chiều hữu hạn**: một-một $\iff$ toàn ánh $\iff$ khả nghịch.
+  ~ 30 học sinh, 30 ghế. Không ai ngồi chung thì chắc chắn kín ghế. Kín ghế thì chắc chắn không ai ngồi chung.
+  > \iff | có một điều là có luôn điều kia
+  + n=30[10..40] g=30[10..40]
+  = [[n]]\text{ người},\ [[g]]\text{ ghế} | $[[n===g?'bằng nhau: một-một thì cũng toàn ánh':'khác nhau: hai điều không còn đi cùng']]$
 - **Hợp thành**: $(ST)(v)=S(T(v))$; $(ST)^{-1}=T^{-1}S^{-1}$.
+  ~ Mang tất rồi mang giày. Cởi thì giày trước, tất sau.
+  > S(T(v)) | $T$ làm trước
+  > T^{-1}S^{-1} | gỡ $S$ trước, gỡ $T$ sau
+  + v=4[1..9]
+  = [[v]]\xrightarrow{T:\times2}[[2*v]]\xrightarrow{S:\times5}[[10*v]] | làm
+  = [[10*v]]\xrightarrow{:5}[[2*v]]\xrightarrow{:2}[[v]] | gỡ
 # Ví dụ
 **Đề.** $T:P_1\to\mathbb R^2$, $T(p)=(p(0);p(1))$ có phải đẳng cấu không? Tìm $T^{-1}(3;5)$.
 

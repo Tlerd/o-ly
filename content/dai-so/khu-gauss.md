@@ -42,9 +42,33 @@ Với ba ẩn, hãy nhìn ba mặt phẳng. Đẩy mặt hồng để thấy ngh
 @sim planes {}
 # Công thức
 - **Ba phép biến đổi**: $R_i\leftrightarrow R_j$; $kR_i$ với $k\ne0$; $R_i+kR_j$.
+  ~ Hai hóa đơn quán trà. Đổi chỗ hai tờ, nhân đôi một tờ, hay trừ tờ này cho tờ kia thì giá món vẫn không đổi.
+  > R_i\leftrightarrow R_j | đổi chỗ hai hóa đơn
+  > kR_i | nhân cả hóa đơn lên $k$ lần
+  > R_i+kR_j | cộng thêm $k$ lần hóa đơn khác
+  + k=-3[-3..3]
+  = (3;1\,|\,9)[[+k]](1;2\,|\,8)=([[3+k]];[[1+2*k]]\,|\,[[9+8*k]]) | giao điểm vẫn ở $(2;3)$
+  # -1..7 -1..7 [trà|bánh]: line -1,4.5,7,0.5 @1; param 2+t*(1+2*k), 3-t*(3+k), -9, 9 @2; dot 2,3 @4
 - **Số tham số**: $n-r$. Số ẩn trừ hạng.
+  ~ Mỗi điều kiện khóa một lựa chọn. Còn bao nhiêu lựa chọn tự do thì có bấy nhiêu tham số.
+  > n | số thứ được chọn
+  > r | số điều kiện thật sự, không trùng
+  + n=5[1..8] r=3[0..5]
+  = [[n]]-[[r]]=[[Math.max(0,n-r)]] | tham số tự do
 - **Vô nghiệm**: khi xuất hiện dòng $0=c$ với $c\ne0$.
+  ~ Một hóa đơn nói 1 trà 1 bánh là 5 nghìn, tờ khác nói đúng như vậy là 7 nghìn. Hai tờ cãi nhau, không giá nào đúng cả hai.
+  > 0=c | "không mua gì mà tốn tiền"
+  > c\ne0 | dấu hiệu hai tờ cãi nhau
+  + c=2[0..4]
+  = (1;1\,|\,[[5+c]])-(1;1\,|\,5)=(0;0\,|\,[[c]]) | khác 0 là vô nghiệm; bằng 0 là hai đường trùng nhau
+  # -1..8 -1..10 [x|y]: line -1,6,6,-1 @1; line -1,6+c,6+c,-1 @2
 - **Hệ hai ẩn** $ax+by=c,\ dx+ey=f$ có một nghiệm khi $ae-bd\ne0$.
+  ~ Hai con đường không song song thì cắt nhau đúng một chỗ. Số này đo xem chúng có song song không.
+  > ae-bd | bằng 0 là hai đường song song
+  > \ne0 | cắt nhau đúng một điểm
+  + d=1[-2..3] e=1[-2..3]
+  = 1\cdot[[e]]-2\cdot([[d]])=[[e-2*d]] | với $x+2y=4$ và $[[d]]x[[+e]]y=3$
+  # -5..7 -3..6 [x|y]: line -5,4.5,7,-1.5 @1; param 3*d/(d*d+e*e+1e-9)+t*e, 3*e/(d*d+e*e+1e-9)-t*d, -12, 12 @2
 # Ví dụ
 **Đề.** Giải $\ x+2y=5,\ \ 3x+4y=11$.
 

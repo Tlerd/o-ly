@@ -18,9 +18,34 @@ $V=U\oplus W$ khi mỗi $v$ viết được **đúng một cách** thành $u+w$.
 $T^2=1$: mọi vectơ tách thành phần giữ nguyên và phần đổi dấu, $v=\frac{v+Tv}2+\frac{v-Tv}2$. Hàm số tách thành phần chẵn và phần lẻ cũng là chuyện này.
 # Công thức
 - **Bất biến**: $T(U)\subseteq U$.
+  ~ Đi trên cầu thang cuốn: máy chở bạn đi, nhưng bạn vẫn ở trên cầu thang. $U$ là chỗ mà $T$ không đẩy ai ra ngoài.
+  > T(U) | mọi người trong $U$ sau khi bị đẩy
+  > U | vẫn ở trong đó
+  + t=2[-3..3/0.5]
+  = \begin{bmatrix}2&1\\1&2\end{bmatrix}([[t]];[[t]])=([[3*t]];[[3*t]]) | đường $y=x$ bất biến
+  # -9.5..9.5 -6.8..6.8 bare: line -7,-7,7,7; vec 0,0,3*t+0.001,3*t @3; vec 0,0,t+0.001,t @1
 - **Khối**: $\det\begin{bmatrix}A&B\\0&C\end{bmatrix}=\det A\cdot\det C$.
+  ~ Hai phòng làm việc độc lập, phòng này chỉ gửi giấy một chiều sang phòng kia. Diện tích phóng to của cả nhà là tích của hai phòng.
+  > \det A | phòng thứ nhất
+  > \det C | phòng thứ hai
+  > 0 | không có đường gửi ngược lại
+  + a=3[-3..5] c=2[-3..5] b=7[-9..9]
+  = \det\begin{bmatrix}[[a]]&[[b]]\\0&[[c]]\end{bmatrix}=[[a]]\cdot[[c]]=[[a*c]] | $B=[[b]]$ không ảnh hưởng gì
 - **Tổng trực tiếp**: $U\oplus W=V\iff U+W=V,\ U\cap W=0$; $\dim V=\dim U+\dim W$.
+  ~ Chia việc: người đi ngang, người đi dọc. Đi đâu cũng tách được thành hai phần, và chỉ có một cách tách.
+  > U+W=V | đi được khắp nơi
+  > U\cap W=0 | không ai làm trùng việc của ai
+  > \dim U+\dim W | cộng thẳng, khỏi trừ phần chung
+  + x=4[-3..6] y=3[-3..5]
+  = ([[x]];[[y]])=[[x-y]](1;0)[[+y]](1;1) | cách tách duy nhất
+  # -7..9 -3.8..5.8 bare: vec 0,0,x-y+0.001,0 @1; vec x-y,0,x,y @2; vec 0,0,x+0.001,y @3
 - **Lũy đẳng** $E^2=E$: $V=\operatorname{im}E\oplus\ker E$.
+  ~ Chụp ảnh của một bức ảnh thì được đúng bức ảnh đó. Chiếu hai lần như chiếu một lần.
+  > E^2=E | làm lần hai không đổi gì thêm
+  > \operatorname{im}E | phần còn thấy trên ảnh
+  > \ker E | phần bị mất
+  + x=3[-3..5] y=2[-3..4]
+  = ([[x]];[[y]])\to([[x]];0)\to([[x]];0) | chiếu xuống trục ngang hai lần
 # Ví dụ
 **Đề.** Tách $f(x)=e^x$ thành phần chẵn và phần lẻ.
 

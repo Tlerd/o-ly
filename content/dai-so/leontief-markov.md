@@ -21,10 +21,40 @@ $$\mathbf x-E\mathbf x=\mathbf d\quad\Longrightarrow\quad\mathbf x=(I-E)^{-1}\ma
 Khai triển $(I-E)^{-1}=I+E+E^2+\cdots$ cho thấy từng vòng: nhu cầu, rồi nguyên liệu cho nhu cầu, rồi nguyên liệu cho nguyên liệu.
 # Công thức
 - **Chuyển bước**: $\mathbf s_{m+1}=P\mathbf s_m$. Cột của $P$ có tổng 1.
+  ~ Khách của hai hãng mạng. Mỗi tháng một số người đổi hãng. Bảng $P$ ghi tỉ lệ đổi, nhân một lần là qua một tháng.
+  > P | bảng tỉ lệ đổi hãng, mỗi cột cộng lại bằng 1
+  > \mathbf s_m | khách tháng này
+  > \mathbf s_{m+1} | khách tháng sau
+  + s=0.8[0..1/0.1]
+  = 0.9\cdot[[s]]+0.2\cdot[[1-s]]=[[0.9*s+0.2*(1-s)]] | phần của hãng 1 tháng sau: giữ 90%, hút 20% từ hãng 2
 - **Trạng thái dừng**: $(I-P)\mathbf s=\mathbf0$, tổng các phần tử bằng 1.
+  ~ Người vẫn đổi hãng mỗi tháng, nhưng số đi bằng số đến nên thị phần đứng yên.
+  > (I-P)\mathbf s | phần đi trừ phần đến
+  > \mathbf0 | cân bằng, không đổi nữa
+  + n=10[0..30] s=1[0..1/0.1]
+  = s_{[[n]]}=[[2/3+(s-2/3)*0.7**n]] | sau $[[n]]$ tháng; bắt đầu từ đâu cũng về $\frac23$
+  # 0..30.5 0..1.1 [tháng|thị phần]: dots 2/3+(s-2/3)*0.7**k, 0, 30 @1; dash 0,2/3,30.5,2/3 @2
 - **Hai trạng thái**: rời 1 với xác suất $a$, rời 2 với xác suất $b$ thì $\mathbf s=\left(\dfrac b{a+b};\ \dfrac a{a+b}\right)$.
+  ~ Nơi nào khách ít bỏ đi thì lâu dài đông hơn. Phần của 1 tỉ lệ với tốc độ rời bỏ 2.
+  > a | mỗi tháng bao nhiêu phần rời 1
+  > b | mỗi tháng bao nhiêu phần rời 2
+  > a+b | chia để tổng bằng 1
+  + a=0.1[0.05..1/0.05] b=0.2[0.05..1/0.05]
+  = \left([[b/(a+b)]];\ [[a/(a+b)]]\right) | thị phần lâu dài
+  = [[b/(a+b)]]\cdot[[a]]=[[a/(a+b)]]\cdot[[b]]=[[a*b/(a+b)]] | số đi bằng số đến
 - **Leontief mở**: $\mathbf x=(I-E)^{-1}\mathbf d$.
+  ~ Muốn bán 100 kg thép thì phải làm hơn 100, vì chính nhà máy cũng dùng thép để làm thép.
+  > \mathbf d | khách cần mua
+  > E | mỗi ngành ngốn hàng của ngành khác bao nhiêu
+  > \mathbf x | phải làm ra bao nhiêu
+  + e=0.2[0..0.9/0.1] d=100[10..200/10]
+  = x=\frac{[[d]]}{1-[[e]]}=[[d/(1-e)]] | một ngành, tự dùng $[[e*100]]\%$ hàng của mình
 - **Leontief đóng**: $E\mathbf p=\mathbf p$, mọi thứ làm ra được dùng hết trong hệ.
+  ~ Làng tự cung tự cấp: người trồng lúa, người dệt vải, người dựng nhà đổi cho nhau. Giá phải làm sao để ai cũng thu bằng chi.
+  > E\mathbf p | tiền mỗi người chi ra
+  > \mathbf p | tiền mỗi người thu vào
+  + a=0.4[0.1..0.9/0.1] b=0.3[0.1..0.9/0.1]
+  = p_1:p_2=[[b]]:[[a]] | người 1 mua của người 2 $[[a]]$ phần thu nhập, người 2 mua của người 1 $[[b]]$ phần
 # Ví dụ
 **Đề.** Trời nắng hôm nay thì mai nắng với xác suất 0.7. Trời mưa hôm nay thì mai nắng với xác suất 0.4. Về lâu dài, bao nhiêu phần ngày là nắng?
 

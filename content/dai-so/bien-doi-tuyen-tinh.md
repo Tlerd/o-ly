@@ -29,10 +29,41 @@ Làm $T$ (ma trận $B$) rồi làm $S$ (ma trận $A$): phép nối $S\circ T$ 
 Phép chiếu làm hai lần cũng như một lần: $P^2=P$. Phép đối xứng làm hai lần thì về chỗ cũ: $Q^2=I$.
 # Công thức
 - **Tuyến tính**: $T(a\mathbf x+b\mathbf y)=aT(\mathbf x)+bT(\mathbf y)$.
+  ~ Kéo tấm lưới cao su mà các đường vẫn thẳng, vẫn cách đều. Biết hai mũi tên đi đâu là biết mọi điểm đi đâu.
+  > a\mathbf x+b\mathbf y | đi $a$ lần mũi tên này, $b$ lần mũi tên kia
+  > aT(\mathbf x) | mũi tên đầu sau khi biến đổi
+  > bT(\mathbf y) | mũi tên sau sau khi biến đổi
+  + a=2[-2..3] b=1[-2..3]
+  = T=[[a]](2;1)[[+b]](-1;1)=([[2*a-b]];[[a+b]]) | khi $T(\mathbf x)=(2;1)$, $T(\mathbf y)=(-1;1)$
+  # -7..9 -5..7 [|]: vec 0,0,2*a,a @1; vec 2*a,a,2*a-b,a+b @2; vec 0,0,2*a-b,a+b @3
 - **Ma trận của $T$**: $A=[\,T(\mathbf e_1)\ \cdots\ T(\mathbf e_n)\,]$.
+  ~ Không cần hỏi máy về mọi điểm. Chỉ hỏi "mũi tên ngang đi đâu, mũi tên dọc đi đâu" rồi ghi hai câu trả lời thành hai cột.
+  > T(\mathbf e_1) | cột 1: mũi tên ngang đi tới đâu
+  > T(\mathbf e_n) | cột cuối: mũi tên cuối đi tới đâu
+  + d=40[0..360/10]
+  = A=\begin{bmatrix}[[cos(d*pi/180)]]&[[0-sin(d*pi/180)]]\\[[sin(d*pi/180)]]&[[cos(d*pi/180)]]\end{bmatrix} | phép quay $[[d]]^\circ$
+  # -1.7..1.7 -1.2..1.2 bare: circle 0,0,1; vec 0,0,cos(d*pi/180),sin(d*pi/180) @1; vec 0,0,0-sin(d*pi/180),cos(d*pi/180) @2
 - **Hợp**: ma trận của $S\circ T$ là $AB$.
+  ~ Hai bộ lọc ảnh nối nhau có thể gộp thành một bộ lọc. Bộ lọc gần ảnh nhất làm trước.
+  > T | làm trước, ma trận $B$
+  > S | làm sau, ma trận $A$
+  > AB | đọc từ phải sang trái
+  + p=30[0..90/15] q=45[0..90/15]
+  = R_{[[p]]^\circ}R_{[[q]]^\circ}=R_{[[p+q]]^\circ} | quay hai lần gộp thành một lần
 - **Ngược**: ma trận của $T^{-1}$ là $A^{-1}$.
+  ~ Tua ngược đoạn phim. Phép quay trái 30 độ thì ngược lại là quay phải 30 độ.
+  > T^{-1} | làm ngược
+  > A^{-1} | ma trận của việc làm ngược
+  + d=30[0..180/10]
+  = R_{[[d]]^\circ}^{-1}=R_{-[[d]]^\circ} | quay lại đúng chỗ cũ
 - **Đối xứng và chiếu**: $Q=2P-I$. Đi đến bóng, rồi đi thêm một quãng nữa.
+  ~ Soi gương: từ bạn đi tới mặt gương là bóng chiếu. Đi thêm đúng một quãng như vậy nữa là tới ảnh trong gương.
+  > 2P | chiếu là $P$; đi hai lần như vậy
+  > I | trừ đi vị trí lúc đầu
+  + x=1[-3..4] y=3[-3..4]
+  = P=([[(x+y)/2]];[[(x+y)/2]]) | chiếu $([[x]];[[y]])$ lên đường $y=x$
+  = 2P-v=([[y]];[[x]]) | ảnh trong gương
+  # -6..7 -4..5 [x|y]: line -5,-5,6,6; dot x,y @1; dot (x+y)/2,(x+y)/2 @2; dot y,x @3; dash x,y,y,x
 # Ví dụ
 **Đề.** Xoay điểm $(4;2)$ một góc $90^\circ$ ngược chiều kim đồng hồ, rồi đối xứng qua trục $x$. Tìm một ma trận làm cả hai.
 

@@ -21,9 +21,34 @@ $$\mathbf f(t)=c_1x_1e^{\lambda_1t}+c_2x_2e^{\lambda_2t}$$
 Ở đây ranh giới là 0: $\lambda<0$ tắt dần, $\lambda>0$ nổ ra.
 # Công thức
 - **Truy hồi bậc hai**: $x_{k+2}=ax_{k+1}+bx_k$ có phương trình đặc trưng $\lambda^2=a\lambda+b$.
+  ~ Tháng sau phụ thuộc hai tháng trước. Đoán rằng mỗi tháng nhân cùng một số $\lambda$, rồi hỏi số đó là bao nhiêu.
+  > ax_{k+1} | ảnh hưởng của tháng vừa rồi
+  > bx_k | ảnh hưởng của tháng trước nữa
+  > \lambda | mỗi tháng nhân bao nhiêu
+  + a=1[1..4] b=2[1..6]
+  = \lambda=\frac{[[a]]\pm\sqrt{[[a*a+4*b]]}}2=[[(a+sqrt(a*a+4*b))/2]],\ [[(a-sqrt(a*a+4*b))/2]] | hai cách tăng
 - **Nghiệm**: $x_k=c_1\lambda_1^k+c_2\lambda_2^k$ khi $\lambda_1\ne\lambda_2$.
+  ~ Hai người cùng đẩy xe: một người khỏe dần, một người yếu dần. Lâu dài chỉ thấy sức của người khỏe.
+  > \lambda_1^k | người khỏe hơn
+  > \lambda_2^k | người yếu hơn
+  > c_1 | lúc đầu góp bao nhiêu
+  + k=5[0..12]
+  = \frac{2^{[[k]]}-(-1)^{[[k]]}}3=[[(2**k-(-1)**k)/3]] | với $x_{k+2}=x_{k+1}+2x_k$, bắt đầu 0, 1
+  = \frac{2^{[[k]]}}3=[[2**k/3]] | chỉ giữ số trội cũng gần đúng
 - **Hệ động lực**: $v_k=A^kv_0=\sum c_i\lambda_i^kx_i$.
+  ~ Tách đoàn quân thành các nhóm đi thẳng. Mỗi nhóm mỗi ngày dài thêm $\lambda$ lần, rồi ghép lại.
+  > \lambda_i^k | nhóm $i$ sau $k$ bước
+  > x_i | hướng đi của nhóm $i$
+  > c_i | nhóm $i$ lúc đầu mạnh cỡ nào
+  + k=2[0..5]
+  = A^{[[k]]}(1;0)=\tfrac12\cdot3^{[[k]]}(1;1)+\tfrac12(1;-1)=([[(3**k+1)/2]];[[(3**k-1)/2]]) | với $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$
 - **Hệ vi phân**: $\mathbf f(t)=\sum c_ix_ie^{\lambda_it}$, với $c$ lấy từ $\mathbf f(0)$.
+  ~ Như trên nhưng thời gian chảy liên tục, nên nhân từng bước được thay bằng $e$ mũ.
+  > e^{\lambda_it} | nhóm $i$ lớn lên liên tục
+  > \mathbf f(0) | lúc bắt đầu, cho biết $c$
+  + L=-0.5[-2..1/0.5] t=2[0..5/0.5]
+  = e^{[[L]]\cdot[[t]]}=[[exp(L*t)]] | $\lambda$ âm thì tắt dần, dương thì bùng lên
+  # 0..5 0..5 [t|]: curve exp(L*x) @1; dot t,exp(L*t) @2
 # Ví dụ
 **Đề.** Cho $x_0=1$, $x_1=4$, $x_{k+2}=x_{k+1}+6x_k$. Tìm công thức.
 

@@ -18,9 +18,32 @@ Vi phân: thử $e^{\lambda x}$. Truy hồi: thử $\lambda^n$. Cả hai cho cù
 Gọi $S$ là phép "bỏ số đầu, dồn lên". Truy hồi viết thành $p(S)x=0$. Phân tích $p$ thành nhân tử cũng là phân tích bài toán, y như với toán tử đạo hàm $D$.
 # Công thức
 - **Truy hồi bậc 2**: $x_{n+2}=ax_{n+1}+bx_n\to\lambda^2=a\lambda+b$.
+  ~ Đoán mỗi bước nhân cùng một số $\lambda$. Thế $\lambda^n$ vào rồi chia bớt thì chỉ còn phương trình bậc hai.
+  > x_{n+2} | thành $\lambda^2$
+  > ax_{n+1} | thành $a\lambda$
+  > bx_n | thành $b$
+  + a=3[1..6] b=4[1..6]
+  = \lambda^2-[[a]]\lambda-[[b]]=0:\ \lambda=[[(a+sqrt(a*a+4*b))/2]],\ [[(a-sqrt(a*a+4*b))/2]] | hai cách tăng
 - **Phân biệt**: $x_n=c_1\lambda_1^n+c_2\lambda_2^n$; **kép**: $x_n=(c_1+c_2n)\lambda^n$.
+  ~ Hai nghiệm khác nhau là hai người chạy khác tốc độ. Trùng nhau thì cần thêm người thứ hai chạy kiểu khác, nhân thêm $n$.
+  > c_1\lambda_1^n+c_2\lambda_2^n | hai tốc độ khác nhau
+  > c_1+c_2n | hai tốc độ trùng nhau thì thêm $n$
+  + n=4[0..10]
+  = (1+[[n]])\cdot2^{[[n]]}=[[(1+n)*2**n]] | với $x_{n+2}=4x_{n+1}-4x_n$, $x_0=1$, $x_1=4$
 - **Fibonacci**: $F_n=\dfrac{\varphi^n-\psi^n}{\sqrt5}$, $\varphi=\dfrac{1+\sqrt5}2$.
+  ~ Thỏ đẻ theo dãy 1, 1, 2, 3, 5, 8. Công thức đầy căn 5 mà lúc nào cũng ra số nguyên.
+  > \varphi^n | phần lớn dần, mỗi bước nhân 1.618
+  > \psi^n | phần tắt dần về 0
+  > \sqrt5 | chỉnh cho đúng lúc đầu
+  + n=10[1..20]
+  = \frac{\varphi^{[[n]]}}{\sqrt5}=[[((1+sqrt(5))/2)**n/sqrt(5)]] | bỏ phần nhỏ
+  = F_{[[n]]}=[[Math.round(((1+sqrt(5))/2)**n/sqrt(5))]] | làm tròn là đúng
 - **Số chiều** của tập nghiệm bằng bậc.
+  ~ Muốn chạy dãy "mỗi số bằng tổng hai số trước" thì phải cho trước đúng 2 số. Mỗi số cho trước là một núm vặn.
+  > Số chiều | số núm vặn
+  > bậc | nhìn lại bao nhiêu bước
+  + a=1[0..5] b=1[0..5]
+  = [[a]],\ [[b]],\ [[a+b]],\ [[a+2*b]],\ [[2*a+3*b]],\dots | cho 2 số đầu là xong cả dãy
 # Ví dụ
 **Đề.** $x_{n+2}=x_{n+1}+6x_n$, $x_0=0$, $x_1=5$. Tìm $x_n$.
 

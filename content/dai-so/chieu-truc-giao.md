@@ -19,9 +19,35 @@ Mẹo tính tay: được phép nhân $f_i$ với một số để khử mẫu. 
 $\operatorname{proj}_Ux$ là điểm trong $U$ gần $x$ nhất. Bình phương tối thiểu, nén dữ liệu, lọc nhiễu đều là câu này.
 # Công thức
 - **Phân tách**: $x=p+(x-p)$, $p=\operatorname{proj}_Ux\in U$, $x-p\in U^\perp$.
+  ~ Con diều và cái bóng trên mặt đất. Vị trí diều bằng bóng cộng sợi dây thẳng đứng từ bóng lên diều.
+  > p | cái bóng
+  > x-p | sợi dây thẳng đứng
+  > U^\perp | mọi hướng vuông góc với mặt đất
+  + x=3[-3..5] y=4[-1..5]
+  = ([[x]];[[y]])=[[(2*x+y)/5]](2;1)+([[x-2*(2*x+y)/5]];[[y-(2*x+y)/5]]) | chiếu lên đường theo $(2;1)$
+  # -4..7.5 -2..6 bare: line -4,-2,8,4; vec 0,0,x,y @3; vec 0,0,2*(2*x+y)/5+0.001,(2*x+y)/5 @1; vec 2*(2*x+y)/5,(2*x+y)/5,x,y @2
 - **Gram-Schmidt**: $f_{k}=x_k-\displaystyle\sum_{i<k}\frac{x_k\cdot f_i}{\|f_i\|^2}f_i$.
+  ~ Dựng cọc lều: cọc sau bị nghiêng về phía cọc trước. Trừ đi phần nghiêng đó thì đứng vuông góc.
+  > x_k | cọc đang nghiêng
+  > \frac{x_k\cdot f_i}{\|f_i\|^2}f_i | phần ngả theo cọc trước
+  > f_{k} | cọc đã dựng thẳng
+  + x=3[-3..5] y=3[1..4]
+  = f_2=([[x]];[[y]])-[[x/4]](4;0)=(0;[[y]]) | cọc trước $f_1=(4;0)$
+  # -4..6.5 -0.7..5 bare: vec 0,0,4,0 @1; vec 0,0,x,y @3; dash x,y,0,y; vec 0,0,0,y @2
 - **Tính chất**: $(U^\perp)^\perp=U$; $\dim U+\dim U^\perp=n$; $(\operatorname{row}A)^\perp=\operatorname{null}A$.
+  ~ Mặt sàn và cột đèn: vuông góc với cột là sàn, vuông góc với sàn lại là cột. Cộng số chiều thì đủ cả căn phòng.
+  > (U^\perp)^\perp | vuông góc hai lần thì về chỗ cũ
+  > \dim U+\dim U^\perp | sàn 2 chiều cộng cột 1 chiều
+  > \operatorname{null}A | vuông góc với mọi dòng của $A$
+  + n=3[2..6] u=2[0..2]
+  = [[u]]+[[n-u]]=[[n]] | số chiều của $U$ và của phần vuông góc
 - **Khoảng cách từ $x$ tới $U$**: $\|x-\operatorname{proj}_Ux\|$.
+  ~ Từ nhà ra đường cái gần nhất bao xa? Đi thẳng góc ra đường. Mọi lối khác đều dài hơn.
+  > \operatorname{proj}_Ux | chỗ gần nhất trên đường
+  > x | nhà bạn
+  + x=1[-3..5] y=4[-1..5]
+  = \frac{|[[x]]-2\cdot[[y]]|}{\sqrt5}=[[abs(x-2*y)/sqrt(5)]] | tới đường theo $(2;1)$
+  # -4..7.5 -2..6 bare: line -4,-2,8,4; dot x,y @3; line x,y,2*(2*x+y)/5,(2*x+y)/5 @2; dot 2*(2*x+y)/5,(2*x+y)/5 @1
 # Ví dụ
 **Đề.** Nắn $x_1=(1;1;0)$, $x_2=(1;0;1)$ thành trực giao, rồi chiếu $x=(3;0;0)$ lên mặt phẳng chúng sinh ra.
 

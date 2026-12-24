@@ -18,9 +18,34 @@ Cơ sở là bộ vừa sinh ra $U$ vừa độc lập: đủ mà không thừa.
 Hệ quả tiện dùng: trong không gian $n$ chiều, $n$ vectơ độc lập thì tự động là cơ sở. Nhiều hơn $n$ vectơ thì chắc chắn phụ thuộc.
 # Công thức
 - **Không gian con**: $0\in U$; $x+y\in U$; $ax\in U$.
+  ~ Một căn phòng khép kín: đi kiểu gì, cộng bước nào, kéo dài bao nhiêu cũng không ra khỏi phòng. Đường thẳng hay mặt phẳng qua gốc là như vậy.
+  > 0\in U | phòng phải có gốc
+  > x+y\in U | cộng hai bước vẫn ở trong
+  > ax\in U | kéo dài hay quay ngược vẫn ở trong
+  + a=2[-3..3/0.5] c=0[0..2]
+  = [[a]]\cdot(1;[[1+c]])=([[a]];[[a*(1+c)]]) | trên đường $y=x[[+c]]$ thì phải là $[[a+c]]$; chỉ khớp khi qua gốc
+  # -5..5 -4..6 [x|y]: line -5,c-5,5,c+5; dot 0,0; dot 1,1+c @2; dot a,a*(1+c) @1
 - **Không gian nghiệm**: $\operatorname{null}A=\{x:Ax=0\}$; **ảnh**: $\operatorname{im}A=\{Ax\}$ sinh bởi các cột.
+  ~ Máy ép: $\operatorname{null}$ là những thứ bỏ vào mà ra bằng 0. $\operatorname{im}$ là mọi thứ máy có thể làm ra.
+  > \{x:Ax=0\} | bỏ vào mà ra số 0
+  > \{Ax\} | mọi thứ làm ra được
+  + t=2[-3..3/0.5]
+  = [[2*t]]\cdot1+[[0-t]]\cdot2=0 | $x=[[t]](2;-1)$ bị $A=\begin{bmatrix}1&2\\2&4\end{bmatrix}$ dồn về 0; ảnh là đường theo $(1;2)$
+  # -7..7 -5..5 bare: line -10,5,10,-5 @1; line -2.5,-5,2.5,5 @2; dot 2*t,0-t @1
 - **Độc lập**: $t_1x_1+\dots+t_kx_k=0\Rightarrow t_i=0$.
+  ~ Không ai trong nhóm là "đồ thừa". Muốn cộng lại thành 0 thì chỉ có cách không ai làm gì.
+  > t_1x_1 | mỗi người góp bao nhiêu
+  > t_i=0 | cách duy nhất là không góp
+  + a=2[0..5]
+  = \det\begin{bmatrix}1&[[a]]\\2&4\end{bmatrix}=[[4-2*a]] | $(1;2)$ và $([[a]];4)$; bằng 0 là có một mũi tên thừa
+  # -1..6 -0.7..4.6 bare: vec 0,0,1,2 @1; vec 0,0,a,4 @2
 - **$n$ vectơ trong $\mathbb R^n$**: là cơ sở khi và chỉ khi $\det[x_1\cdots x_n]\ne0$.
+  ~ Hai mũi tên khác phương thì đi được khắp mặt giấy. Diện tích khác 0 nghĩa là chúng không nằm chồng lên nhau.
+  > [x_1\cdots x_n] | xếp các mũi tên thành cột
+  > \ne0 | không bị dẹp, nên đi được mọi nơi
+  + a=3[-3..5] b=1[-2..4]
+  = \det\begin{bmatrix}2&[[a]]\\1&[[b]]\end{bmatrix}=[[2*b-a]] | khác 0 là cơ sở
+  # -3.5..7.5 -2.5..5.5 bare: poly 0,0,2,1,2+a,1+b,a,b @3; vec 0,0,2,1 @1; vec 0,0,a,b @2
 # Ví dụ
 **Đề.** $u=(1;2;1)$, $v=(2;1;0)$. Vectơ $b=(4;5;2)$ có nằm trong $\operatorname{span}\{u,v\}$ không?
 

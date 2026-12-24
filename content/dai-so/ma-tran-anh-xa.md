@@ -17,8 +17,26 @@ Ma trận chuyển $P$ đổi tọa độ từ $B$ sang $D$: cột là tọa đ�
 Với toán tử $T:V\to V$, đổi cơ sở thì ma trận đổi thành $P^{-1}AP$. Vậy các ma trận đồng dạng là **cùng một toán tử** nhìn từ các cơ sở khác nhau. Vết, định thức, trị riêng là của toán tử, không phải của ma trận.
 # Công thức
 - **Ma trận của $T$**: cột $j=C_D[T(b_j)]$; $C_D[T(v)]=M\,C_B(v)$.
+  ~ Đo nhà bằng mét rồi ghi vào sổ, máy tính chỉ đọc sổ. $C_B(v)$ là trang sổ của $v$, $M$ làm việc trên sổ thay cho làm việc thật.
+  > C_B(v) | trang sổ của $v$
+  > M | làm trên sổ
+  > C_D[T(v)] | trang sổ của kết quả
+  + a=2[-3..4] b=1[-3..4] c=3[-3..4]
+  = p=[[a]][[+b]]x[[+c]]x^2\ \to\ ([[a]];[[b]];[[c]]) | ghi vào sổ
+  = p'=[[b]][[+2*c]]x\ \to\ ([[b]];[[2*c]]) | $M=\begin{bmatrix}0&1&0\\0&0&2\end{bmatrix}$ nhân trang sổ ra đúng số này
 - **Hợp thành**: $M(ST)=M(S)M(T)$.
+  ~ Hai công đoạn liên tiếp trong nhà máy thì gộp bảng hướng dẫn thành một bằng cách nhân.
+  > M(T) | công đoạn làm trước
+  > M(S) | công đoạn làm sau
+  + a=2[1..5] b=3[1..5]
+  = [[b]]\cdot([[a]]x)=[[a*b]]x | nhân $[[a]]$ rồi nhân $[[b]]$ thành nhân $[[a*b]]$
 - **Đổi cơ sở**: $M_{mới}=P^{-1}M_{cũ}P$, cột của $P$ là cơ sở mới viết theo cơ sở cũ.
+  ~ Người mới đo bằng phút, người cũ đo bằng giây. Đổi sang đơn vị cũ, làm, rồi đổi về đơn vị mới.
+  > P | dịch từ sổ mới sang sổ cũ
+  > M_{cũ} | làm việc theo sổ cũ
+  > P^{-1} | dịch kết quả về sổ mới
+  + a=5[1..6] b=2[1..6]
+  = P^{-1}\begin{bmatrix}[[a]]&[[b-a]]\\0&[[b]]\end{bmatrix}P=\begin{bmatrix}[[a]]&0\\0&[[b]]\end{bmatrix} | $P=\begin{bmatrix}1&1\\0&1\end{bmatrix}$; chọn sổ khéo thì bảng thành đơn giản
 # Ví dụ
 **Đề.** Viết ma trận của đạo hàm $D$ trên $P_2$ theo cơ sở $\{1,x,x^2\}$, rồi tính $(3+5x+4x^2)'$.
 

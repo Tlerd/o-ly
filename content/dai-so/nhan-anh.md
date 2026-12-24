@@ -21,9 +21,31 @@ Số chiều đi vào bằng số chiều bị bẹp cộng số chiều còn l�
 Biết một trong hai số là biết số kia. Muốn chứng minh $T$ toàn ánh, đôi khi dễ hơn là tính nhân.
 # Công thức
 - **Tuyến tính**: $T(au+bv)=aT(u)+bT(v)$, suy ra $T(0)=0$.
+  ~ Tính tiền chung hai giỏ hàng bằng tính riêng rồi cộng. Giỏ rỗng thì 0 đồng.
+  > aT(u) | giỏ $u$, mua $a$ lần
+  > bT(v) | giỏ $v$, mua $b$ lần
+  > T(0)=0 | giỏ rỗng
+  + a=2[0..5] b=3[0..5]
+  = [[a]]\cdot45+[[b]]\cdot60=[[45*a+60*b]] | giỏ $u$ giá 45, giỏ $v$ giá 60 nghìn
 - **Định lý chiều**: $\dim V=\dim\ker T+\dim\operatorname{im}T$.
+  ~ Chụp ảnh vật 3 chiều lên giấy: còn 2 chiều trên ảnh, mất 1 chiều sâu. Còn cộng mất luôn bằng lúc đầu.
+  > \dim V | số chiều lúc đầu
+  > \dim\ker T | số chiều bị mất
+  > \dim\operatorname{im}T | số chiều còn thấy
+  + n=3[1..6] k=1[0..6]
+  = [[n]]=[[Math.min(k,n)]]+[[Math.max(0,n-k)]] | mất cộng còn
 - **Một-một**: $\ker T=\{0\}$; **toàn ánh**: $\operatorname{im}T=W$.
+  ~ Một-một: mỗi người một số chứng minh, không ai trùng. Toàn ánh: không có số nào bỏ trống.
+  > \ker T=\{0\} | chỉ có 0 bị dồn về 0
+  > \operatorname{im}T=W | với tới được mọi chỗ
+  + a=2[0..4]
+  = T(x)=[[a]]x | $[[a?'khác 0: vừa một-một vừa toàn ánh':'bằng 0: mọi thứ dồn về 0, mất cả hai']]$
 - **Với ma trận**: $\ker T_A=\operatorname{null}A$, $\operatorname{im}T_A=\operatorname{col}A$.
+  ~ Máy ép viết bằng ma trận: thứ bị ép mất là nghiệm của $Ax=0$, thứ làm ra được là pha trộn các cột.
+  > \operatorname{null}A | thứ bị ép về 0
+  > \operatorname{col}A | pha trộn các cột
+  + t=1[-3..3]
+  = \begin{bmatrix}1&2\\2&4\end{bmatrix}\begin{bmatrix}[[2*t]]\\[[0-t]]\end{bmatrix}=\begin{bmatrix}0\\0\end{bmatrix} | nhân là đường theo $(2;-1)$, ảnh là đường theo $(1;2)$
 # Ví dụ
 **Đề.** $D:P_3\to P_3$, $D(p)=p'$. Tìm nhân, ảnh, kiểm tra định lý chiều.
 

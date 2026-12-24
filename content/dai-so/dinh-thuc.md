@@ -26,10 +26,37 @@ Với $Ax=b$, $x_i=\dfrac{\det A_i}{\det A}$, trong đó $A_i$ là $A$ có cột
 @story co-dinh-thuc
 # Công thức
 - **Cỡ 2**: $\det=ad-bc$.
+  ~ Đẩy xiêu một ô gạch vuông. Định thức cho biết ô xiêu đó có diện tích bao nhiêu.
+  > ad | hình chữ nhật lớn
+  > bc | phần thừa phải bỏ
+  + a=3[0..4/0.5] b=1[-1..3/0.5]
+  = [[a]]\cdot2-[[b]]\cdot1=[[2*a-b]] | diện tích, với $c=1$, $d=2$; âm là bị lật mặt
+  # -1.5..7.5 -0.7..4 [|]: poly 0,0,a,1,a+b,3,b,2 @3; vec 0,0,a,1 @1; vec 0,0,b,2 @2
 - **Khai triển dòng $i$**: $\det A=\sum_j a_{ij}(-1)^{i+j}\det A_{ij}$.
+  ~ Bài to thì chia thành bài nhỏ. Che dòng và cột đi qua một ô, phần còn lại là định thức nhỏ hơn. Dấu xen kẽ như bàn cờ.
+  > a_{ij} | ô đang xét
+  > (-1)^{i+j} | dấu bàn cờ, bắt đầu bằng cộng
+  > \det A_{ij} | phần còn lại sau khi che
+  + a=2[-3..5] b=1[-3..5] c=3[-3..5]
+  = [[a]]\cdot(1\cdot4-0\cdot2)-([[b]])\cdot(0\cdot4-0\cdot1)+[[c]]\cdot(0\cdot2-1\cdot1)=[[4*a-c]] | dòng trên $[[a]],[[b]],[[c]]$; dưới là $(0;1;0)$ và $(1;2;4)$
 - **Tích và chuyển vị**: $\det(AB)=\det A\det B$, $\det A^T=\det A$.
+  ~ Phóng to diện tích gấp 2 rồi gấp 3 thì gấp 6. Lật tấm bảng số qua đường chéo thì diện tích không đổi.
+  > \det A\det B | hai lần phóng to nhân nhau
+  > \det A^T | lật rồi vẫn thế
+  + a=2[-3..5] b=3[-3..5]
+  = [[a]]\cdot[[b]]=[[a*b]] | $\det A=[[a]]$, $\det B=[[b]]$
 - **Nhân vô hướng**: $\det(kA)=k^n\det A$ với $A$ cỡ $n$.
+  ~ Phóng ảnh to gấp đôi mỗi chiều thì diện tích gấp 4. Khối lập phương thì thể tích gấp 8.
+  > k^n | mỗi chiều góp một lần $k$
+  + k=2[1..4] n=2[1..4]
+  = [[k]]^{[[n]]}=[[k**n]] | lần, trong không gian $[[n]]$ chiều
+  # -0.3..5.7 -0.3..4.2 bare: poly 0,0,k,0,k,k,0,k @1; poly 0,0,1,0,1,1,0,1 @2
 - **Nghịch đảo**: $\det A^{-1}=\dfrac1{\det A}$, $A^{-1}=\dfrac1{\det A}\operatorname{adj}A$.
+  ~ Phóng to gấp 5 thì gỡ bằng thu nhỏ 5 lần. Còn 0 lần thì không có cách nào gỡ.
+  > \dfrac1{\det A} | thu nhỏ lại đúng tỉ lệ
+  > \operatorname{adj}A | bảng các định thức nhỏ, lật qua đường chéo
+  + d=5[1..9]
+  = [[d]]\cdot\frac1{[[d]]}=1 | làm rồi gỡ
 # Ví dụ
 **Đề.** Tính $\det\begin{bmatrix}2&1&3\\0&4&1\\5&0&2\end{bmatrix}$.
 

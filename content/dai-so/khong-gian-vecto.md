@@ -20,8 +20,26 @@ Tập con $U$ là không gian con khi chứa 0, đóng với cộng, đóng vớ
 $P_2=\operatorname{span}\{1,x,x^2\}$. Hỏi một đa thức có nằm trong span của các đa thức khác không: so hệ số từng bậc, lại ra hệ phương trình.
 # Công thức
 - **Không gian con**: $0\in U$; $u+v\in U$; $au\in U$.
+  ~ Câu lạc bộ khép kín: có ghế trống (số 0), cộng hai thành viên vẫn là thành viên, nhân lên cũng vậy.
+  > 0\in U | phải có phần tử không
+  > u+v\in U | cộng không ra ngoài
+  > au\in U | nhân không ra ngoài
+  + a=2[-3..3] c=0[0..3]
+  = [[a]]\cdot p(0)=[[a]]\cdot[[c]]=[[a*c]] | đa thức có $p(0)=[[c]]$; chỉ khép kín khi số đó là 0
 - **Hệ quả của tiên đề**: $0v=0$, $a0=0$, $(-1)v=-v$; $av=0$ thì $a=0$ hoặc $v=0$.
+  ~ Những điều nghe hiển nhiên, nhưng phải đúng cho cả đa thức, hàm số, ma trận. Vì vậy phải suy ra từ luật, không từ hình vẽ.
+  > 0v=0 | lấy không phần của gì cũng là không
+  > (-1)v=-v | nhân $-1$ là quay ngược
+  > av=0 | hoặc không lấy, hoặc chẳng có gì để lấy
+  + a=3[-4..4]
+  = [[a]]v+[[0-a]]v=0v=0 | đi rồi quay về
 - **Chuẩn**: $P_n=\operatorname{span}\{1,x,\dots,x^n\}$.
+  ~ Mọi đa thức bậc tới $n$ đều nấu từ các nguyên liệu $1,x,x^2$ và tiếp nữa, chỉ khác liều lượng.
+  > 1 | nguyên liệu không đổi
+  > x^n | nguyên liệu bậc cao nhất
+  + a=1[-2..2/0.5] b=-1[-2..2/0.5] c=1[-1..1/0.5]
+  = [[a]]\cdot1[[+b]]\cdot x[[+c]]\cdot x^2 | liều lượng $([[a]];[[b]];[[c]])$
+  # -2.5..2.5 -4..6 [x|]: curve a+b*x+c*x*x @1
 # Ví dụ
 **Đề.** $x^2+4x+1$ có nằm trong $\operatorname{span}\{x^2+x,\ x-1,\ 2x+2\}$ không?
 

@@ -24,9 +24,33 @@ Tin dài $k$ bit được mã hóa thành $n$ bit bằng ma trận sinh $G$. **K
 Từ mã hợp lệ thỏa $Hw^T=0$. Nhận được $w$ mà $Hw^T\ne0$ thì có lỗi. Mã Hamming (7,4): kết quả $Hw^T$ chính là **vị trí** bit sai.
 # Công thức
 - **Tích trong phức**: $\langle z,w\rangle=z_1\bar w_1+\dots+z_n\bar w_n$; $\|z\|^2=\sum|z_i|^2$.
+  ~ Số phức là mũi tên. Muốn nhân mũi tên với chính nó ra bình phương chiều dài thì phải lật một cái qua trục ngang.
+  > \bar w_1 | mũi tên bị lật qua trục ngang
+  > |z_i|^2 | bình phương chiều dài
+  + a=3[-4..4] b=2[-3..3]
+  = ([[a]][[+b]]i)([[a]][[+(-b)]]i)=[[a*a]]+[[b*b]]=[[a*a+b*b]] | ra số thực, không âm
+  # -5.5..5.5 -4..4 bare: line -5,0,5,0; vec 0,0,a+0.001,b @1; vec 0,0,a+0.001,0-b @2
 - **Hermite**: $A^H=A$; **unita**: $U^{-1}=U^H$; **chuẩn tắc**: $AA^H=A^HA$.
+  ~ Phiên bản số phức của "đối xứng" và "xoay". Lật bảng số xong còn phải lật từng mũi tên, gọi là dấu $H$.
+  > A^H | lật bảng rồi lật từng số
+  > U^{-1}=U^H | như phép xoay: gỡ bằng cách lật
+  > AA^H=A^HA | đủ để chéo hóa đẹp
+  + a=2[-3..4] b=1[-3..3]
+  = \begin{bmatrix}1&[[a]][[+b]]i\\[[a]][[+(-b)]]i&3\end{bmatrix} | Hermite: hai ô chéo nhau là hai số lật của nhau, đường chéo là số thực
 - **Mã**: phát hiện $d-1$, sửa $\left\lfloor\frac{d-1}2\right\rfloor$.
+  ~ Đọc số điện thoại qua đường dây rè. Các mã khác nhau đủ xa thì nghe sai vài chữ vẫn đoán được số đúng.
+  > d-1 | $d$ là số chỗ khác nhau ít nhất giữa hai mã; sai dưới mức đó thì vẫn biết
+  > \left\lfloor\frac{d-1}2\right\rfloor | sai tới mức này vẫn sửa được
+  + d=3[1..9]
+  = \text{phát hiện }[[d-1]],\ \text{sửa }[[floor((d-1)/2)]] | lỗi
+  # -0.7..9.7 -2..2 bare: line 0,0,d,0; dot 0,0 @1; dot d,0 @2; circle 0,0,floor((d-1)/2)+0.3 @1; circle d,0,floor((d-1)/2)+0.3 @2
 - **Cận Hamming**: $2^k\displaystyle\sum_{i=0}^t\binom ni\le2^n$.
+  ~ Mỗi từ mã cần một "sân riêng" gồm chính nó và các bản sai ít. Tổng các sân không thể lớn hơn cả khu đất.
+  > 2^k | số từ mã, tức là số sân
+  > \binom ni | số cách sai đúng $i$ chỗ
+  > 2^n | cả khu đất
+  + n=7[3..15] k=4[1..11]
+  = 2^{[[k]]}\cdot(1+[[n]])=[[2**k*(1+n)]]\le2^{[[n]]}=[[2**n]]\ ? | sửa 1 lỗi; $[[2**k*(1+n)<=2**n?'được':'không được']]$
 # Ví dụ
 **Đề.** Mã gồm các từ 000000, 111000, 000111, 111111. Tìm $n$, $k$, $d$ và khả năng sửa lỗi. Nhận được 110000, giải mã thành gì?
 

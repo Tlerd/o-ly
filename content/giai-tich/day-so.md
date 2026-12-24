@@ -33,7 +33,7 @@ Dãy tăng mà có trần thì **phải** hội tụ. Bạn biết nó hội t�
   > n! | mỗi bước nhân số to hơn
   + n=10[1..60]
   = (1+\tfrac1{[[n]]})^{[[n]]}=[[(1+1/n)**n]] | về $e\approx2.7183$
-  = \sqrt[[[n]]]{[[n]]}=[[n**(1/n)]] | về 1
+  = [[n]]^{1/[[n]]}=[[n**(1/n)]] | về 1
 - **Đơn điệu và bị chặn** thì hội tụ.
   ~ Leo thang có mái nhà. Cứ đi lên, không bao giờ vượt mái, thì phải tiến sát một độ cao nào đó.
   > Đơn điệu | chỉ đi một chiều

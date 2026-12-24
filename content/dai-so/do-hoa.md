@@ -26,10 +26,41 @@ Giờ quay, phóng, dời đều là nhân ma trận. Cả chuỗi động tác 
 Dời điểm đó về gốc, quay, rồi dời trả lại: $T\,R\,T^{-1}$. Đọc từ phải sang trái.
 # Công thức
 - **Quay mặt phẳng**: $\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}$.
+  ~ Xoay nhân vật trong game. Mũi tên ngang xoay thành cột 1, mũi tên dọc xoay thành cột 2.
+  > \cos\theta | phần còn giữ hướng cũ
+  > \sin\theta | phần ngả sang hướng mới
+  > -\sin\theta | mũi tên dọc ngả sang trái nên âm
+  + d=30[0..360/10]
+  = (2;1)\to([[2*cos(d*pi/180)-sin(d*pi/180)]];[[2*sin(d*pi/180)+cos(d*pi/180)]]) | điểm sau khi xoay
+  # -4.5..4.5 -3.2..3.2 bare: circle 0,0,sqrt(5); poly 0,0,2,0,2,1 @2; poly 0,0,2*cos(d*pi/180),2*sin(d*pi/180),2*cos(d*pi/180)-sin(d*pi/180),2*sin(d*pi/180)+cos(d*pi/180) @1
 - **Chiếu lên mặt có pháp tuyến $n$**: $v-\dfrac{v\cdot n}{\|n\|^2}n$.
+  ~ Bóng của đồ vật trên sàn lúc giữa trưa. Lấy vị trí rồi bỏ đi đúng phần thẳng đứng.
+  > v | vị trí của vật
+  > \dfrac{v\cdot n}{\|n\|^2}n | phần thẳng góc với mặt, phải bỏ đi
+  + x=3[-3..5] y=4[-1..5]
+  = ([[x]];[[y]])-[[y]](0;1)=([[x]];0) | sàn có pháp tuyến $(0;1)$
+  # -4..6.5 -1.3..5.8 bare: line -4,0,6.5,0; vec 0,0,x,y @1; dash x,y,x,0 @2; vec 0,0,x+0.001,0 @3
 - **Phản xạ qua mặt đó**: $v-2\dfrac{v\cdot n}{\|n\|^2}n$.
+  ~ Mặt hồ phản chiếu cái cây. Bỏ phần thẳng góc một lần thì tới mặt hồ, bỏ thêm lần nữa thì sang phía bên kia.
+  > 2 | bỏ hai lần thay vì một
+  > \dfrac{v\cdot n}{\|n\|^2}n | phần thẳng góc với mặt
+  + x=3[-3..5] y=2[-3..3/0.5]
+  = ([[x]];[[y]])-2\cdot[[y]](0;1)=([[x]];[[0-y]]) | ảnh dưới mặt hồ
+  # -4..6.5 -3.7..3.7 bare: line -4,0,6.5,0; vec 0,0,x,y @1; vec 0,0,x,0-y @3; dash x,y,x,0-y @2
 - **Dời thuần nhất**: cột cuối là vectơ dời.
+  ~ Nhân ma trận luôn giữ gốc đứng yên nên không dời được. Mẹo: thêm một tọa độ luôn bằng 1, rồi nhét độ dời vào cột cuối.
+  > cột cuối | sang phải và lên bao nhiêu
+  > vectơ dời | được nhân với số 1 thêm vào
+  + a=3[-4..4] b=2[-3..3]
+  = \begin{bmatrix}1&0&[[a]]\\0&1&[[b]]\\0&0&1\end{bmatrix}\begin{bmatrix}x\\y\\1\end{bmatrix}=\begin{bmatrix}x[[+a]]\\y[[+b]]\\1\end{bmatrix} | dời đi $([[a]];[[b]])$
 - **Quay quanh $c$**: $v\mapsto R(v-c)+c$.
+  ~ Xoay cánh quạt quanh trục của nó, không quanh góc màn hình. Kéo trục về góc, xoay, rồi kéo trả lại.
+  > v-c | kéo trục về gốc
+  > R | xoay quanh gốc
+  > +c | trả trục về chỗ cũ
+  + d=60[0..360/10]
+  = (5;2)\to([[3+2*cos(d*pi/180)]];[[2+2*sin(d*pi/180)]]) | xoay quanh $c=(3;2)$
+  # -0.5..7 -0.6..4.7 bare: circle 3,2,2; dot 3,2 @2; vec 3,2,3+2*cos(d*pi/180),2+2*sin(d*pi/180) @1; dot 0,0
 # Ví dụ
 **Đề.** Quay điểm $(5;2)$ góc $90^\circ$ quanh điểm $(3;1)$.
 

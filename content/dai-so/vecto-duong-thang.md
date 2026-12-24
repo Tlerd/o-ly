@@ -22,10 +22,40 @@ Trong mặt phẳng, hai đường không song song thì cắt nhau. Trong khôn
 Đi nửa đường từ $P$ tới $Q$: $\dfrac{p+q}2$.
 # Công thức
 - **Vectơ nối hai điểm**: $\vec{PQ}=q-p$.
+  ~ Từ nhà tới trường: lấy vị trí trường trừ vị trí nhà.
+  > q | nơi đến
+  > p | nơi đi
+  + x=5[-1..7] y=4[-1..5]
+  = \vec{PQ}=([[x]];[[y]])-(1;1)=([[x-1]];[[y-1]]) | sang phải và lên bao nhiêu
+  # -2..8 -2..5.5 [x|y]: vec 0,0,1,1 @2; vec 0,0,x,y @1; vec 1,1,x,y @3
 - **Độ dài**: $\|v\|=\sqrt{v\cdot v}$, $\|kv\|=|k|\,\|v\|$.
+  ~ Đi 3 ô ngang 4 ô dọc thì đường chim bay là 5 ô. Kéo mũi tên dài gấp đôi, hoặc quay ngược, thì chiều dài vẫn dương.
+  > \sqrt{v\cdot v} | Pythagoras viết gọn
+  > |k| | dài gấp mấy lần, bỏ dấu
+  + x=3[-5..5] y=4[-5..5] k=2[-3..3]
+  = \sqrt{[[x*x]]+[[y*y]]}=[[Math.hypot(x,y)]] | chiều dài
+  = [[abs(k)]]\cdot[[Math.hypot(x,y)]]=[[abs(k)*Math.hypot(x,y)]] | sau khi nhân $[[k]]$
 - **Vectơ đơn vị**: $\dfrac{v}{\|v\|}$.
+  ~ Chỉ hỏi "đi hướng nào", không hỏi "đi bao xa". Chia cho chiều dài thì còn đúng hướng, dài 1.
+  > v | mũi tên ban đầu
+  > \|v\| | chiều dài của nó
+  + x=3[1..5] y=4[-4..5]
+  = \left([[x/Math.hypot(x,y)]];[[y/Math.hypot(x,y)]]\right) | dài đúng 1
+  # -1..7 -4.5..5.5 bare: circle 0,0,1; vec 0,0,x,y @1; vec 0,0,x/Math.hypot(x,y),y/Math.hypot(x,y) @2
 - **Đường thẳng**: $x=x_0+at,\ y=y_0+bt,\ z=z_0+ct$.
+  ~ Máy bay cất cánh ở $(x_0;y_0;z_0)$, mỗi phút đi thêm $(a;b;c)$. Biết phút thứ mấy là biết ở đâu.
+  > x_0 | điểm xuất phát
+  > at | phần đi thêm sau $t$ phút
+  + t=2[-1..4/0.5]
+  = (1;2)+[[t]](2;-1)=([[1+2*t]];[[2-t]]) | vị trí sau $[[t]]$ phút
+  # -3..10 -4..5 [x|y]: line -5,5,11,-3; dot 1,2 @2; vec 1,2,1+2*t+0.001,2-t @1
 - **Song song**: $d_1=k\,d_2$.
+  ~ Hai đường ray cùng hướng. Mũi tên này chỉ là mũi tên kia kéo dài ra hoặc quay ngược.
+  > d_1 | hướng đường thứ nhất
+  > k | kéo dài bao nhiêu, âm là ngược chiều
+  + k=2[-3..3/0.5]
+  = [[k]]\cdot(2;1)=([[2*k]];[[k]]) | cùng một phương
+  # -7..8 -4..6.5 bare: vec 0,2,2,3 @1; vec 0,0,2*k+0.001,k @2
 # Ví dụ
 **Đề.** Hai đường $p=(1;0;2)+t(1;1;0)$ và $p=(0;3;1)+s(1;-1;\frac12)$ có cắt nhau không?
 

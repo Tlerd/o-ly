@@ -24,10 +24,40 @@ Hệ tuyến tính viết thành $A\mathbf x=\mathbf b$. Theo cách nhìn cột,
 Đưa vectơ $\mathbf x$ vào, nhận $A\mathbf x$ ra. Cột thứ nhất là nơi $(1;0)$ đáp xuống, cột thứ hai là nơi $(0;1)$ đáp xuống. Biết hai nơi đó là biết hết. Ở bảng phía trên, hãy thử $a=0,b=-1,c=1,d=0$: cả mặt phẳng xoay $90^\circ$.
 # Công thức
 - **Theo cột**: $A\mathbf x=x_1\mathbf a_1+x_2\mathbf a_2+\cdots+x_n\mathbf a_n$.
+  ~ Pha màu: lấy 2 thìa đỏ, 1 thìa vàng. $x$ là số thìa, các cột là các lọ màu.
+  > x_1 | bao nhiêu phần cột 1
+  > \mathbf a_1 | cột 1, là một mũi tên
+  > x_2 | bao nhiêu phần cột 2
+  > \mathbf a_2 | cột 2
+  + x=2[-2..3/0.5] y=1[-2..3/0.5]
+  = [[x]](2;0.5)[[+y]](0.5;1.5)=([[2*x+0.5*y]];[[0.5*x+1.5*y]]) | đi theo mũi tên 1 rồi mũi tên 2
+  # -6..8 -5..6 [|]: vec 0,0,2*x,0.5*x @1; vec 2*x,0.5*x,2*x+0.5*y,0.5*x+1.5*y @3; vec 0,0,2*x+0.5*y,0.5*x+1.5*y @4
 - **Theo dòng**: $(A\mathbf x)_i=a_{i1}x_1+\cdots+a_{in}x_n$.
+  ~ Tính tiền giỏ hàng: số lượng từng món nhân giá từng món rồi cộng. Mỗi dòng là một cửa hàng.
+  > a_{i1}x_1 | món 1: giá nhân số lượng
+  > a_{in}x_n | món cuối: giá nhân số lượng
+  > (A\mathbf x)_i | tổng tiền ở cửa hàng $i$
+  + x=2[0..9] y=3[0..9]
+  = 15\cdot[[x]]+10\cdot[[y]]=[[15*x+10*y]] | quán 1, nghìn đồng
+  = 12\cdot[[x]]+11\cdot[[y]]=[[12*x+11*y]] | quán 2, nghìn đồng
 - **Cỡ**: $(m\times n)$ nhân vectơ $n$ số cho vectơ $m$ số.
+  ~ Máy ép trái cây có $n$ lỗ bỏ vào và $m$ vòi ra. Bỏ sai số lỗ thì máy không chạy.
+  > n | số thứ bỏ vào
+  > m | số thứ lấy ra
+  + m=2[1..5] n=3[1..5]
+  = ([[m]]\times[[n]])\cdot([[n]]\times1)\to([[m]]\times1) | hai số $[[n]]$ ở giữa phải khớp
 - **Tuyến tính**: $A(\mathbf x+\mathbf y)=A\mathbf x+A\mathbf y$; $A(k\mathbf x)=k(A\mathbf x)$.
+  ~ Mua hai giỏ rồi tính tiền chung, hay tính từng giỏ rồi cộng: cùng một số tiền. Mua gấp ba thì trả gấp ba.
+  > A\mathbf x+A\mathbf y | tính từng giỏ rồi cộng
+  > k(A\mathbf x) | tính một giỏ rồi nhân
+  + k=3[1..6] x=2[1..6]
+  = 15\cdot([[k]]\cdot[[x]])=[[15*k*x]]=[[k]]\cdot(15\cdot[[x]]) | nhân trước hay sau cũng vậy
 - **Chuyển vị**: $(A^T)_{ij}=a_{ji}$; $(A+B)^T=A^T+B^T$.
+  ~ Bảng điểm: dòng là học sinh, cột là môn. Lật lại thì dòng là môn, cột là học sinh. Số liệu không mất gì.
+  > a_{ji} | đổi vai dòng và cột
+  > A^T+B^T | lật rồi cộng, hay cộng rồi lật, như nhau
+  + a=7[0..10] b=9[0..10]
+  = \begin{bmatrix}5&[[a]]\\[[b]]&6\end{bmatrix}^T=\begin{bmatrix}5&[[b]]\\[[a]]&6\end{bmatrix} | hai số $[[a]]$ và $[[b]]$ đổi chỗ qua đường chéo
 # Ví dụ
 **Đề.** Viết $\mathbf b=\begin{bmatrix}7\\8\end{bmatrix}$ thành tổ hợp của $\begin{bmatrix}1\\2\end{bmatrix}$ và $\begin{bmatrix}3\\2\end{bmatrix}$.
 

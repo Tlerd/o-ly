@@ -49,7 +49,7 @@ $Ax^2+Bxy+Cy^2+\dots=0$: hình bị xoay. Dấu của $B^2-4AC$ quyết định 
   ~ Mặt Trời ở tiêu điểm. Hành tinh, sao chổi, tàu thăm dò đều đi theo đúng công thức này, chỉ khác số $e$.
   > e | dưới 1 là elip, bằng 1 là parabol, trên 1 là hyperbol
   > ep | quỹ đạo to cỡ nào
-  > 1+e\cos\theta | gần nhất khi $\theta=0$
+  > \cos\theta | gần nhất khi $\theta=0$
   + e=0.6[0..0.9/0.1]
   = r_{\min}=\frac{2}{1+[[e]]}=[[2/(1+e)]],\ r_{\max}=\frac2{1-[[e]]}=[[2/(1-e)]] | với $ep=2$
   # -10..6 -5.7..5.7 bare: param 2/(1+e*cos(t))*cos(t), 2/(1+e*cos(t))*sin(t), 0, 6.283 @1; dot 0,0 @1

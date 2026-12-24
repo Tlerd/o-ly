@@ -23,9 +23,35 @@ Cách kiểm tra nhanh: các **định thức con chính** (góc trên trái c�
 Xác định dương thì viết được $A=U^TU$ với $U$ tam giác trên, đường chéo dương. Nó như căn bậc hai của ma trận, và nhanh gấp đôi LU.
 # Công thức
 - **Trực giao**: $P^TP=I$, $P^{-1}=P^T$, $\|Px\|=\|x\|$.
+  ~ Xoay tờ giấy không làm hình vẽ to ra hay méo đi. Muốn xoay trả lại thì chỉ cần lật bảng số, khỏi tính nghịch đảo.
+  > P^TP=I | các cột vuông góc, dài 1
+  > P^{-1}=P^T | nghịch đảo miễn phí
+  > \|Px\|=\|x\| | chiều dài giữ nguyên
+  + d=30[0..360/10] x=3[1..4]
+  = \|Px\|=\sqrt{([[x]]\cos[[d]]^\circ)^2+([[x]]\sin[[d]]^\circ)^2}=[[Math.hypot(x*cos(d*pi/180),x*sin(d*pi/180))]] | vẫn dài $[[x]]$
+  # -6..6 -4.3..4.3 bare: circle 0,0,x; vec 0,0,x,0 @1; vec 0,0,x*cos(d*pi/180),x*sin(d*pi/180) @2
 - **Trục chính**: $A=A^T\iff P^TAP=D$ với $P$ trực giao.
+  ~ Phép kéo đối xứng luôn có các hướng riêng vuông góc nhau. Chỉ cần xoay tờ giấy cho khớp là thấy nó chỉ kéo dài theo hai trục.
+  > A=A^T | bảng số đối xứng qua đường chéo
+  > P | xoay giấy
+  > D | kéo dài theo từng trục
+  + b=1[-2..2/0.5]
+  = A=\begin{bmatrix}3&[[b]]\\[[b]]&3\end{bmatrix}:\ \lambda=[[3+b]],\ [[3-b]] | hai trục luôn là $(1;1)$ và $(1;-1)$
+  # -7.5..7.5 -5.4..5.4 bare: circle 0,0,1; param 3*cos(t)+b*sin(t), b*cos(t)+3*sin(t), 0, 6.283 @3; vec 0,0,(3+b)*0.707,(3+b)*0.707 @1; vec 0,0,(3-b)*0.707,(b-3)*0.707 @2
 - **Phổ**: $A=\lambda_1f_1f_1^T+\dots+\lambda_nf_nf_n^T$.
+  ~ Một bản nhạc là tổng của từng nhạc cụ. Mỗi mảnh $f_if_i^T$ là một nhạc cụ, $\lambda_i$ là âm lượng của nó.
+  > \lambda_1 | âm lượng nhạc cụ 1
+  > f_1f_1^T | chiếu lên hướng 1
+  > \lambda_n | âm lượng nhạc cụ cuối
+  + p=4[0..6] q=2[0..6]
+  = \frac{[[p]]}2\begin{bmatrix}1&1\\1&1\end{bmatrix}+\frac{[[q]]}2\begin{bmatrix}1&-1\\-1&1\end{bmatrix}=\begin{bmatrix}[[(p+q)/2]]&[[(p-q)/2]]\\[[(p-q)/2]]&[[(p+q)/2]]\end{bmatrix} | hai mảnh ghép lại
 - **Xác định dương** $\iff$ mọi $\lambda>0$ $\iff$ mọi định thức con chính $>0$ $\iff A=U^TU$.
+  ~ Cái bát: đi hướng nào từ đáy cũng lên dốc. Có một hướng xuống dốc là thành yên ngựa.
+  > \lambda>0 | hướng nào cũng lên dốc
+  > >0 | kiểm bằng các định thức nhỏ ở góc
+  > A=U^TU | có "căn bậc hai", nên $x^TAx=\|Ux\|^2$
+  + a=2[-2..4] b=1[-3..3] c=2[-2..4]
+  = [[a]]>0\ ?,\ [[a]]\cdot[[c]]-([[b]])^2=[[a*c-b*b]]>0\ ? | $\begin{bmatrix}[[a]]&[[b]]\\[[b]]&[[c]]\end{bmatrix}$ $[[a>0&&a*c-b*b>0?'xác định dương':'không xác định dương']]$
 # Ví dụ
 **Đề.** Chéo hóa trực giao $A=\begin{bmatrix}3&1\\1&3\end{bmatrix}$.
 

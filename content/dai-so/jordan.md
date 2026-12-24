@@ -20,9 +20,31 @@ Tính $A^n$ và $e^{At}$: $J=\lambda I+N$ với $N$ lũy linh ($N^k=0$), nên nh
 Mọi ma trận thỏa mãn chính phương trình đặc trưng của nó: $c_A(A)=0$.
 # Công thức
 - **Jordan**: $P^{-1}AP=\operatorname{diag}(J_{n_1}(\lambda_1),\dots,J_{n_k}(\lambda_k))$, duy nhất tới thứ tự khối.
+  ~ Có những phép không xoay về dạng chéo được, vì thiếu hướng riêng. Jordan là dạng gọn nhất có thể: gần như chéo, thêm vài số 1 ở trên.
+  > P | xoay sang góc nhìn tốt nhất
+  > J_{n_1}(\lambda_1) | một khối: $\lambda_1$ trên đường chéo, số 1 ngay phía trên
+  + L=2[-3..4]
+  = J_3([[L]])=\begin{bmatrix}[[L]]&1&0\\0&[[L]]&1\\0&0&[[L]]\end{bmatrix} | một khối cỡ 3
 - **Số khối của $\lambda$** $=\dim\operatorname{null}(A-\lambda I)$.
+  ~ Mỗi khối là một toa tàu, mỗi toa chỉ có một đầu kéo là vectơ riêng. Đếm đầu kéo là đếm được toa.
+  > \operatorname{null}(A-\lambda I) | tập các vectơ riêng của $\lambda$
+  > \dim | số vectơ riêng độc lập
+  + n=3[1..5] r=1[0..4]
+  = [[n]]-[[Math.min(r,n-1)]]=[[n-Math.min(r,n-1)]] | số khối khi cỡ $[[n]]$, chỉ có một trị riêng, $\operatorname{rank}(A-\lambda I)=[[Math.min(r,n-1)]]$
 - **Lũy thừa**: $J_2(\lambda)^n=\begin{bmatrix}\lambda^n&n\lambda^{n-1}\\0&\lambda^n\end{bmatrix}$.
+  ~ Đi $n$ bước, bước nào cũng nhân $\lambda$. Riêng ô góc trên có $n$ cơ hội dùng số 1, nên có $n$ cách.
+  > n | chọn bước nào dùng số 1
+  > \lambda^{n-1} | các bước còn lại nhân $\lambda$
+  > \lambda^n | trên đường chéo như thường
+  + L=2[-2..3] n=3[1..8]
+  = J^{[[n]]}=\begin{bmatrix}[[L**n]]&[[n*L**(n-1)]]\\0&[[L**n]]\end{bmatrix} | với $\lambda=[[L]]$
 - **Cỡ 2, Cayley-Hamilton**: $A^2-(\operatorname{tr}A)A+(\det A)I=0$.
+  ~ Ma trận tự thỏa mãn phương trình đặc trưng của chính nó. Nhờ vậy $A^2$ viết được bằng $A$ và $I$, khỏi nhân.
+  > (\operatorname{tr}A)A | vết nhân $A$
+  > (\det A)I | định thức nhân $I$
+  > A^2 | tính được từ hai cái kia
+  + a=1[-3..4] b=2[-3..4] c=3[-3..4] d=4[-3..4]
+  = [[a+d]]\begin{bmatrix}[[a]]&[[b]]\\[[c]]&[[d]]\end{bmatrix}-([[a*d-b*c]])I=\begin{bmatrix}[[(a+d)*a-a*d+b*c]]&[[(a+d)*b]]\\[[(a+d)*c]]&[[(a+d)*d-a*d+b*c]]\end{bmatrix} | đúng bằng $A^2$
 # Ví dụ
 **Đề.** Tìm dạng Jordan của $A=\begin{bmatrix}3&1\\-1&1\end{bmatrix}$ và tính $A^{10}$.
 

@@ -26,9 +26,34 @@ $$\operatorname{rank}A+\dim(\operatorname{null}A)=n$$
 Không gian dòng: các dòng khác 0 **sau khi** khử. Không gian cột: các cột của ma trận **gốc** nằm ở vị trí có số 1 dẫn đầu.
 # Công thức
 - **Khai triển Fourier**: $x=\sum\dfrac{x\cdot f_i}{\|f_i\|^2}f_i$.
+  ~ Hỏi đường: "đi về hướng đông bao nhiêu, hướng bắc bao nhiêu". Hai hướng vuông góc nên hỏi riêng từng hướng, khỏi giải hệ.
+  > x\cdot f_i | $x$ đi theo hướng $i$ được bao nhiêu
+  > \|f_i\|^2 | chia cho chiều dài hướng, bình phương
+  + x=4[-4..6] y=2[-4..6]
+  = ([[x]];[[y]])=[[(x+y)/2]](1;1)[[+(x-y)/2]](1;-1) | mỗi hệ số chỉ cần một tích vô hướng
+  # -7..9 -5..7 bare: vec 0,0,(x+y)/2,(x+y)/2 @1; vec (x+y)/2,(x+y)/2,x,y @2; vec 0,0,x,y @3
 - **Cauchy**: $|x\cdot y|\le\|x\|\,\|y\|$; **tam giác**: $\|x+y\|\le\|x\|+\|y\|$.
+  ~ Bóng của cây gậy không bao giờ dài hơn cây gậy. Và đi thẳng không bao giờ dài hơn đi vòng.
+  > |x\cdot y| | phần cùng hướng
+  > \|x+y\| | đi thẳng
+  > \|x\|+\|y\| | đi vòng
+  + d=60[0..180/5]
+  = [[abs(6*cos(d*pi/180))]]\le6 | Cauchy, với chiều dài 2 và 3
+  = [[sqrt(13+12*cos(d*pi/180))]]\le5 | tam giác
+  # -3..6 -0.8..4 bare: vec 0,0,2,0 @1; vec 2,0,2+3*cos(d*pi/180),3*sin(d*pi/180) @2; vec 0,0,2+3*cos(d*pi/180),3*sin(d*pi/180) @3
 - **Hạng**: $\operatorname{rank}A=\dim(\operatorname{row}A)=\dim(\operatorname{col}A)=\operatorname{rank}A^T$.
+  ~ Ép thùng carton còn mấy chiều thì hạng bấy nhiêu. Đếm theo dòng hay theo cột đều ra cùng một số.
+  > \operatorname{row}A | đếm hướng thật sự theo dòng
+  > \operatorname{col}A | đếm hướng thật sự theo cột
+  + k=0[0..3]
+  = \begin{bmatrix}1&2\\2&[[4+k]]\end{bmatrix}\to\begin{bmatrix}1&2\\0&[[k]]\end{bmatrix} | hạng $[[k?2:1]]$
 - **Định lý hạng**: $\operatorname{rank}A+\dim(\operatorname{null}A)=n$.
+  ~ Có $n$ chiều bỏ vào máy ép. Mỗi chiều hoặc còn lại, hoặc bị ép mất. Không có chiều nào đi đâu khác.
+  > \operatorname{rank}A | số chiều còn lại
+  > \dim(\operatorname{null}A) | số chiều bị ép mất
+  > n | số chiều lúc đầu
+  + n=5[1..8] r=3[0..5]
+  = [[r]]+[[n-r]]=[[n]] | còn lại cộng mất đi
 # Ví dụ
 **Đề.** $A=\begin{bmatrix}1&2&1&3\\2&4&0&2\\3&6&1&5\end{bmatrix}$. Tìm hạng, cơ sở không gian cột và số chiều không gian nghiệm.
 

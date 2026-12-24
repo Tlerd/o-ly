@@ -21,9 +21,31 @@ $\dim P_n=n+1$ (đừng quên hằng số). $\dim M_{mn}=mn$. Ma trận đối x
 Hai mặt phẳng qua gốc trong không gian ba chiều phải cắt nhau theo một đường: $\dim(U\cap W)=2+2-3=1$.
 # Công thức
 - **Số chiều**: $\dim P_n=n+1$; $\dim M_{mn}=mn$; ma trận đối xứng cỡ $n$: $\dfrac{n(n+1)}2$.
+  ~ Đếm số núm vặn: đa thức bậc 2 có 3 núm (hệ số của $1,x,x^2$). Ma trận 2×3 có 6 ô. Ma trận đối xứng thì chỉ vặn nửa trên, nửa dưới chạy theo.
+  > n+1 | tính cả hệ số tự do
+  > mn | mỗi ô một núm
+  > \dfrac{n(n+1)}2 | đường chéo và nửa trên
+  + n=3[1..6] m=2[1..6]
+  = \dim P_{[[n]]}=[[n+1]],\ \dim M_{[[m]],[[n]]}=[[m*n]],\ \text{đối xứng: }[[n*(n+1)/2]] | số núm
 - **Bổ đề thế**: bộ độc lập không thể nhiều vectơ hơn bộ sinh.
+  ~ Có 3 ghế thì không thể xếp 4 người mà mỗi người một ghế. Người thứ tư phải ngồi chung, tức là phụ thuộc.
+  > bộ độc lập | những người đòi ghế riêng
+  > bộ sinh | số ghế
+  + a=4[1..6] b=3[1..6]
+  = [[a]]\le[[b]]\ ? | $[[a]]$ vectơ trong không gian sinh bởi $[[b]]$ vectơ: $[[a>b?'chắc chắn có vectơ thừa':'có thể độc lập']]$
 - **Tổng và giao**: $\dim(U+W)=\dim U+\dim W-\dim(U\cap W)$.
+  ~ Hai câu lạc bộ gộp lại: cộng số thành viên rồi trừ những người ở cả hai, vì đã đếm hai lần.
+  > \dim U | số hướng của $U$
+  > \dim W | số hướng của $W$
+  > \dim(U\cap W) | hướng chung, bị đếm hai lần
+  + u=2[2..3] w=2[2..3] c=1[1..2]
+  = [[u]]+[[w]]-[[c]]=[[u+w-c]] | hai mặt phẳng cắt nhau theo một đường thì gộp lại đầy cả không gian 3 chiều
 - **Không gian con**: $U\subseteq W$ và $\dim U=\dim W$ thì $U=W$.
+  ~ Căn phòng nhỏ nằm trong căn phòng lớn mà rộng bằng nhau thì là cùng một phòng.
+  > U\subseteq W | $U$ nằm trong $W$
+  > \dim U=\dim W | rộng bằng nhau
+  + u=2[0..3]
+  = \dim U=[[u]],\ \dim W=3 | $U\subseteq W$: bằng nhau chỉ khi $[[u]]=3$
 # Ví dụ
 **Đề.** Tìm cơ sở và số chiều của $U=\{p\in P_2:p(1)=0\}$.
 

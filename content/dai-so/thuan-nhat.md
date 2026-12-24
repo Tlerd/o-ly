@@ -24,10 +24,36 @@ Mọi nghiệm của $A\mathbf x=\mathbf b$ bằng **một** nghiệm riêng c�
 @sim planes {"A":[[1,1,1],[1,-1,0],[2,0,1]],"b":[0,0,0],"title":"Ba mặt qua gốc chung nhau một đường"}
 # Công thức
 - **Nghiệm tầm thường**: $\mathbf x=\mathbf0$ luôn đúng.
+  ~ Không làm gì cả thì mọi cân bằng đều đúng: không thu, không chi, sổ bằng 0.
+  > \mathbf x=\mathbf0 | không làm gì
+  + a=2[1..5] b=3[1..5]
+  = [[a]]\cdot0+[[b]]\cdot0=0 | thay số nào làm hệ số cũng đúng
 - **Số nghiệm cơ bản**: $n-r$, số ẩn trừ hạng.
+  ~ Phòng có $n$ công tắc, $r$ quy định. Số công tắc bạn vẫn được bật tắt tùy ý là số nghiệm cơ bản.
+  > n | số ẩn
+  > r | số điều kiện thật
+  + n=4[1..7] r=2[0..4]
+  = [[n]]-[[r]]=[[Math.max(0,n-r)]] | hướng đi tự do
 - **Chắc chắn có nghiệm khác 0** khi số ẩn lớn hơn số phương trình.
+  ~ Ba người giữ hai sợi dây thì chắc chắn còn chỗ cựa. Ẩn nhiều hơn phương trình thì luôn còn ít nhất một ẩn tự do.
+  > số ẩn | số thứ được chọn
+  > số phương trình | số điều kiện buộc lại
+  + n=4[2..7] m=3[1..6]
+  = [[n]]-[[m]]=[[n-m]] | dương thì chắc chắn còn nghiệm khác 0
 - **Hệ vuông** có nghiệm khác 0 khi $\det A=0$ (học ở chương 3).
+  ~ Ma trận ép phẳng không gian thì nhiều điểm bị dồn về 0. Định thức bằng 0 đúng là dấu hiệu ép phẳng.
+  > \det A | diện tích ô vuông sau khi biến đổi
+  > 0 | ô vuông bị ép dẹp
+  + k=2[0..4/0.5]
+  = 1\cdot[[k]]-2\cdot1=[[k-2]] | với $A$ có cột $(1;1)$ và $(2;[[k]])$
+  # -0.6..4 -0.6..5.4 bare: poly 0,0,1,1,3,1+k,2,k @3; vec 0,0,1,1 @1; vec 0,0,2,k @2
 - **Cấu trúc nghiệm**: $\mathbf x=\mathbf x_{\text{riêng}}+\mathbf x_{\text{thuần nhất}}$.
+  ~ Tới được quán là một chuyện. Từ quán đi dạo rồi quay lại quán là chuyện khác. Mọi đường tới quán bằng một đường cụ thể cộng các vòng đi dạo.
+  > \mathbf x_{\text{riêng}} | một cách tới nơi
+  > \mathbf x_{\text{thuần nhất}} | mọi vòng dạo quay về chỗ cũ
+  + t=1[-3..3/0.5]
+  = (4;0)[[+t]](-2;1)=([[4-2*t]];[[t]]) | nghiệm của $x+2y=4$
+  # -3..11 -4..4 [x|y]: line -4,4,12,-4 @2; dash -8,4,8,-4; vec 0,0,4,0 @1; vec 4,0,4-2*t,t @2; dot 4-2*t,t @3
 # Ví dụ
 **Đề.** Tìm nghiệm cơ bản của $x+y+z=0,\ \ x+2y+4z=0$.
 

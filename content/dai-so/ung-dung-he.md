@@ -31,9 +31,30 @@ Bốn ẩn, ba phương trình, thuần nhất: một tham số. Chọn $x=1$: $
 4. Khử, rồi hỏi nghiệm có nghĩa trong thực tế không.
 # Công thức
 - **Bảo toàn tại nút**: $\sum f_{\text{vào}}=\sum f_{\text{ra}}$.
+  ~ Ngã tư: xe vào bao nhiêu thì ra bấy nhiêu, vì không ai đỗ giữa ngã tư.
+  > f_{\text{vào}} | xe đi vào mỗi giờ
+  > f_{\text{ra}} | xe đi ra mỗi giờ
+  + a=300[100..500/50] b=200[100..500/50] c=250[50..200/50]
+  = [[a]]+[[b]]-[[c]]=[[a+b-c]] | xe phải ra theo nhánh cuối cùng
 - **Ohm**: $U=RI$.
+  ~ Nước trong ống: áp lực càng mạnh thì chảy càng nhiều, ống càng hẹp thì càng khó chảy.
+  > U | áp lực đẩy, vôn
+  > R | ống hẹp cỡ nào, ôm
+  > I | dòng chảy, ampe
+  + U=12[1..24] R=4[1..12]
+  = I=\frac{[[U]]}{[[R]]}=[[U/R]] | ampe
 - **Kirchhoff cho vòng**: $\sum E=\sum RI$.
+  ~ Đi một vòng leo núi rồi về chỗ cũ: tổng lên bằng tổng xuống. Pin đẩy điện lên, điện trở kéo xuống.
+  > \sum E | tổng các lần được pin đẩy lên
+  > \sum RI | tổng các lần tụt xuống qua điện trở
+  + E=12[3..24] R=2[1..10] r=4[1..10]
+  = [[E]]=[[R]]I+[[r]]I\Rightarrow I=[[E/(R+r)]] | một pin, hai điện trở nối tiếp
 - **Cân bằng nguyên tố**: số nguyên tử bên trái bằng bên phải, cho từng nguyên tố.
+  ~ Đốt gas: nguyên tử không tự sinh ra hay mất đi. Đếm bên trái bằng đếm bên phải, từng loại một.
+  > bên trái | trước phản ứng
+  > bên phải | sau phản ứng
+  + n=1[1..5]
+  = [[n]]CH_4+[[2*n]]O_2\to[[n]]CO_2+[[2*n]]H_2O | mỗi bên có $[[4*n]]$ nguyên tử O và $[[4*n]]$ nguyên tử H
 # Ví dụ
 **Đề.** Hai vòng mạch chung một điện trở giữa $2\,\Omega$. Vòng trái có nguồn 10 V và $R_1=1\,\Omega$. Vòng phải có nguồn 4 V và $R_2=3\,\Omega$. Dòng $I_1$ từ nguồn trái, $I_2$ từ nguồn phải, cùng chảy qua điện trở giữa.
 
