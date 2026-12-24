@@ -5,6 +5,9 @@ Nhân vật trong trò chơi quay người, nhảy lên, phóng to. Máy không 
 
 Giờ tự tay thử:
 @sim transform {"a":0.87,"b":-0.5,"c":0.5,"d":0.87,"title":"Ma trận quay 30 độ"}
+
+Trong không gian cũng vậy. Mỗi **cột** của ma trận là chỗ một mũi tên trục đáp xuống, cùng màu với mũi tên đó. Thử kéo một trục về 0 để thấy khối bị ép bẹp.
+@sim cube
 # Bài giảng
 ### Quay trong không gian
 Quay quanh trục $z$ góc $\theta$: $z$ giữ nguyên, $x$ và $y$ quay như trong mặt phẳng.

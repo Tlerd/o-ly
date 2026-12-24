@@ -20,6 +20,18 @@ Mỗi lần chỉ có một số: dùng biên độ trượt $MR=|x_i-x_{i-1}|$,
 
 ### Quy tắc bổ sung
 Không điểm nào ra ngoài nhưng 8 điểm liền cùng một phía cũng đáng ngờ, như tung đồng xu 8 lần toàn ngửa.
+
+### Biểu đồ S
+Nhóm con lớn (trên 10) hoặc cỡ thay đổi thì biên độ $r$ bỏ phí thông tin, vì nó chỉ nhìn hai số ở hai đầu. Khi đó dùng độ lệch chuẩn $s$ của từng nhóm: $\hat\sigma=\dfrac{\bar s}{c_4}$, đọc y như biểu đồ R.
+
+### Đường cảnh báo và luật Western Electric
+Kẻ thêm đường ở $\pm1\sigma$ và $\pm2\sigma$. Đường $\pm2\sigma$ là **đường cảnh báo**. Báo động khi có một trong bốn điều:
+1. Một điểm ngoài $3\sigma$.
+2. Hai trong ba điểm liên tiếp ngoài $2\sigma$, cùng một phía.
+3. Bốn trong năm điểm liên tiếp ngoài $1\sigma$, cùng một phía.
+4. Tám điểm liên tiếp cùng một phía đường giữa.
+
+Thêm luật thì bắt dịch chuyển nhỏ nhanh hơn, nhưng báo nhầm cũng nhiều hơn.
 # Công thức
 - **X-bar**: $\bar{\bar x}\pm A_2\bar r$, $A_2=\dfrac3{d_2\sqrt n}$.
   ~ Quán đo nhiệt độ 5 ly mỗi giờ, ghi trung bình lên biểu đồ. Ở giữa hai vạch là chuyện thường. Ra ngoài thì đi tìm nguyên nhân.

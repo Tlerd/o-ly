@@ -1,7 +1,7 @@
 time: 20
 # Hình dung
 Leo núi trong sương mù dày, chỉ thấy dưới chân. Làm sao lên đỉnh? Dò dốc quanh chỗ đứng, bước theo hướng **dốc nhất**, dò lại. Khi mặt đất phẳng dần thì gần tới đỉnh: lúc đó dò kỹ hơn để biết đây là đỉnh thật hay yên ngựa.
-@sim surface {"f":"3 - (x-0.5)^2 - 1.5(y+0.3)^2 + 0.5x y","title":"Mặt đáp ứng: đỉnh là công thức tốt nhất"}
+@sim surface {"f":"3 - (x-0.5)^2 - 1.5(y+0.3)^2 + 0.5x y","bend":true,"at":[0.45,-0.15],"scale":0.4,"title":"Mặt đáp ứng: đỉnh là công thức tốt nhất"}
 Video dưới đây đi trọn một lần leo, từ chỗ mù mịt tới gần đỉnh.
 @video leo-doc
 # Bài giảng

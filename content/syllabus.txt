@@ -109,6 +109,9 @@ dang-cu | Chéo hóa trực giao và phép đẳng cự | 10.3, 10.4
 fourier | Xấp xỉ Fourier | 10.5
 # Dạng chính tắc
 jordan | Dạng tam giác khối và dạng Jordan | 11.1, 11.2
+# Phụ lục: số phức và chứng minh
+so-phuc | Số phức và đa thức | A, D
+chung-minh | Chứng minh và quy nạp | B, C
 
 @ xac-suat | Xác suất và thống kê | Theo trình tự chủ đề của Montgomery và Runger, Applied Statistics and Probability for Engineers
 # Thống kê để làm gì

@@ -21,6 +21,21 @@ $A=\sigma_1u_1v_1^T+\sigma_2u_2v_2^T+\dots$ Các mảnh xếp từ quan trọng 
 
 ### Thành phần chính (PCA)
 Số liệu nhiều cột, trừ trung bình, lập ma trận hiệp phương sai (đối xứng). Vectơ riêng ứng với trị riêng lớn nhất là hướng số liệu **trải dài nhất**. Chiếu lên vài hướng đầu: ít chiều mà giữ được hầu hết thông tin.
+
+### Bốn không gian nền tảng
+Với $A$ cỡ $m\times n$ hạng $r$, SVD cho sẵn cơ sở trực chuẩn của cả bốn:
+- Không gian cột: $u_1,\dots,u_r$. Phần vuông góc với nó, $\operatorname{null}A^T$: các $u$ còn lại.
+- Không gian dòng: $v_1,\dots,v_r$. Phần vuông góc với nó, $\operatorname{null}A$: các $v$ còn lại.
+
+$A$ đưa $v_i$ thành $\sigma_iu_i$, và ép phần $\operatorname{null}A$ về 0.
+
+### Phân tích cực
+Mọi ma trận vuông viết được $A=GQ$, với $G$ đối xứng nửa xác định dương và $Q$ trực giao. Đây là bản ma trận của $z=re^{i\theta}$: $G$ là phần **kéo giãn**, $Q$ là phần **xoay**. Lấy từ SVD: $G=U\Sigma U^T$, $Q=UV^T$.
+
+### Giả nghịch đảo
+Ma trận không vuông hoặc suy biến không có nghịch đảo. Bản tốt nhất có thể là
+$$A^+=V\Sigma^+U^T$$
+trong đó $\Sigma^+$ lấy nghịch đảo từng $\sigma_i\ne0$, giữ nguyên các số 0. Khi đó $x=A^+b$ là nghiệm bình phương tối thiểu của $Ax=b$, và **ngắn nhất** trong mọi nghiệm như vậy. $A$ khả nghịch thì $A^+=A^{-1}$.
 # Công thức
 - **SVD**: $A=U\Sigma V^T$, $\sigma_i=\sqrt{\lambda_i(A^TA)}$, $Av_i=\sigma_iu_i$.
   ~ Phép biến đổi nào cũng chỉ là: xoay, kéo dài theo hai trục, rồi xoay nữa. Vòng tròn thành hình bầu dục.
@@ -54,6 +69,13 @@ Số liệu nhiều cột, trừ trung bình, lập ma trận hiệp phương sa
   + a=8[1..10] b=1[0..10/0.5]
   = \frac{[[a]]}{[[a]]+[[b]]}=[[a/(a+b)*100]]\% | giữ lại khi chỉ dùng một trục
   # -6..6 -4.3..4.3 bare: vec 0,0,1.6*sqrt(a)*0.8,1.6*sqrt(a)*0.6 @1; vec 0,0,0.001-1.6*sqrt(b)*0.6,1.6*sqrt(b)*0.8 @2; param 1.6*sqrt(a)*cos(t)*0.8-1.6*sqrt(b)*sin(t)*0.6, 1.6*sqrt(a)*cos(t)*0.6+1.6*sqrt(b)*sin(t)*0.8, 0, 6.283 @3
+- **Giả nghịch đảo**: $A^+=V\Sigma^+U^T$.
+  ~ Máy ảnh phóng ảnh lên 4 lần thì muốn trả lại phải thu 4 lần. Hướng nào đã bị ép mất hẳn thì đành chịu, để 0.
+  > V | quay về hướng ban đầu
+  > \Sigma^+ | kéo giãn $\sigma$ thì trả lại $\frac1\sigma$, còn 0 vẫn là 0
+  > U^T | gỡ phép quay cuối cùng
+  + s=4[0.5..8/0.5]
+  = \Sigma=\begin{bmatrix}[[s]]&0\\0&0\end{bmatrix}\Rightarrow\Sigma^+=\begin{bmatrix}[[1/s]]&0\\0&0\end{bmatrix} | số 0 không lấy nghịch đảo
 # Ví dụ
 **Đề.** Tìm giá trị kỳ dị của $A=\begin{bmatrix}3&0\\4&5\end{bmatrix}$.
 
@@ -117,3 +139,9 @@ Phát biểu nào đúng về SVD?
 - Giá trị kỳ dị có thể âm
 k: SVD dựa vào $A^TA$, luôn đối xứng và không âm.
 s: Khác hẳn chéo hóa, vốn đòi hỏi ma trận vuông có đủ vectơ riêng.
+? 3 a=1..5 b=1..5 p=-5..9 q=-5..9
+$A=\begin{bmatrix}[[a]]\\[[b]]\end{bmatrix}$. Tính $x=A^+\begin{bmatrix}[[p]]\\[[q]]\end{bmatrix}$.
+= (a*p+b*q)/(a*a+b*b)
+v: argmin(x=>(a*x-p)**2+(b*x-q)**2,-30,30)
+k: $A^+b$ là nghiệm bình phương tối thiểu. Một cột $a$ thì $A^+=\dfrac{a^T}{\|a\|^2}$.
+s: $\dfrac{[[a]]\cdot[[p]]+[[b]]\cdot[[q]]}{[[a*a+b*b]]}\approx[[(a*p+b*q)/(a*a+b*b)]]$.

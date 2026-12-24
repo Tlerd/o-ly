@@ -19,6 +19,10 @@ Tốc độ $\sqrt{x'^2+y'^2}$. Độ dài là tích phân của tốc độ. Di
 
 ### Đường cycloid
 Điểm sơn trên vành bánh xe lăn: $x=r(t-\sin t)$, $y=r(1-\cos t)$. Một nhịp dài đúng $8r$, diện tích $3\pi r^2$, gấp ba diện tích bánh xe.
+
+### Bánh xe lăn bên trong vành
+Bánh nhỏ lăn trong một vành lớn thì điểm trên bánh vẽ ra đường **hypocycloid**. Khi vành lớn gấp bốn lần bánh nhỏ, ta được hình ngôi sao bốn cánh **astroid**: $x=a\cos^3t$, $y=a\sin^3t$. Chiều dài cả vòng đúng bằng $6a$.
+@sim param {"x":"3 cos(t)^3","y":"3 sin(t)^3","t1":6.283,"t":1,"view":[-5,5,-3.4,3.4],"title":"Ngôi sao bốn cánh astroid"}
 # Công thức
 - **Độ dốc**: $\dfrac{dy}{dx}=\dfrac{y'(t)}{x'(t)}$; **bậc hai**: $\dfrac{d^2y}{dx^2}=\dfrac{\frac d{dt}(dy/dx)}{x'(t)}$.
   ~ Kiến bò trên giấy: mỗi giây sang ngang bao nhiêu, lên cao bao nhiêu. Chia hai tốc độ thì ra độ dốc đường nó bò.

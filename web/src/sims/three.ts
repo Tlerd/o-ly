@@ -21,6 +21,10 @@ function arrow(g: THREE.Group, a: number[], b: number[], color: string, name = '
   const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, n, 8), mat(color)); rod.position.copy(V(a).add(V(b)).multiplyScalar(0.5)); rod.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); g.add(rod);
   if (name) label(g, name, b.map((x, i) => x + (x - a[i]) * 0.1 + (i === 2 ? 0.2 : 0)), color);
 }
+function tube(g: THREE.Group, pts: number[][], color: string, r: number, top = false) {
+  const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(V)), Math.max(8, pts.length), r, 6), mat(color));
+  if (top) { m.material.depthTest = false; m.material.transparent = true; m.renderOrder = 2; } g.add(m);
+}
 function axes(g: THREE.Group, r: number) {
   for (const [i, n] of ['x', 'y', 'z'].entries()) { const e = [0, 0, 0]; e[i] = r; line(g, [e.map((x) => -x), e], '#9DB8AE'); label(g, n, e.map((x) => x * 1.08), '#C9D8D1'); }
 }
@@ -84,7 +88,44 @@ export const draw3: Record<string, Draw3> = {
     for (let i = 0; i <= 8; i++) { const t = r * (i / 4 - 1), xs = L.range(0, 40).map((j) => r * (j / 20 - 1)); line(g, xs.map((x) => [x, t, k * z(x, t) + 0.01]), '#1E5A7A'); line(g, xs.map((y) => [t, y, k * z(t, y) + 0.01]), '#1E5A7A'); }
     const { x, y } = v; if (x === undefined || y === undefined) return '';
     dot(g, [x, y, k * z(x, y)], K.yellow, r * 0.06); line(g, [[x, y, 0], [x, y, k * z(x, y)]], K.yellow);
+    if (c.bend) {
+      // Half the Hessian is the matrix A of the quadratic part. Its eigenvectors are the principal directions.
+      const e = 1e-3 * r, a = (z(x + e, y) - 2 * z(x, y) + z(x - e, y)) / (2 * e * e), d = (z(x, y + e) - 2 * z(x, y) + z(x, y - e)) / (2 * e * e), b = (z(x + e, y + e) - z(x + e, y - e) - z(x - e, y + e) + z(x - e, y - e)) / (8 * e * e);
+      const w = Math.hypot((a - d) / 2, b), l = [(a + d) / 2 + w, (a + d) / 2 - w].map((q) => (Math.abs(q) < 1e-4 ? 0 : q)), t = Math.atan2(2 * b, a - d) / 2;
+      l.forEach((q, i) => {
+        const p = t + (i * Math.PI) / 2, pts = L.range(-20, 20).map((j) => { const u = x + (j / 20) * r * 0.55 * Math.cos(p), o = y + (j / 20) * r * 0.55 * Math.sin(p); return [u, o, k * z(u, o) + 0.02 * r]; });
+        tube(g, pts, q > 0 ? K.green : q < 0 ? K.pink : K.chalk, r * 0.022, true);
+      });
+      const kind = l[1] > 0 ? 'Cong lên theo cả hai hướng: **bát**.' : l[0] < 0 ? 'Cong xuống theo cả hai hướng: **đồi**.' : l[0] > 0 && l[1] < 0 ? 'Một hướng lên, một hướng xuống: **yên ngựa**.' : 'Có một hướng thẳng: **máng**.';
+      return `$\\lambda_1=${num(l[0], 2)},\\ \\lambda_2=${num(l[1], 2)}$. ${kind} Xanh là cong lên, hồng là cong xuống.`;
+    }
     return `$f(${num(x, 2)};\\ ${num(y, 2)}) = ${num(z(x, y))}$`;
+  },
+  /** Spinning circles drawn along time. One circle gives cos and sin, more circles give the square wave. */
+  helix(g, v, _s, c) {
+    const n = v.n ?? 1, W = c.turns ?? 2, end = 2 * Math.PI * W, X = (t: number) => (7 * t) / end - 3.5, F = 2.1;
+    const at = (t: number, m = n) => { let a = 0, b = 0; for (let k = 1; k <= m; k++) { const q = 2 * k - 1; a += Math.cos(q * t) / q; b += Math.sin(q * t) / q; } return [a, b]; };
+    line(g, [[-3.5, 0, 0], [3.9, 0, 0]], '#9DB8AE'); label(g, 't', [4.1, 0, 0], '#C9D8D1');
+    sheet(g, (u, w) => [7 * u - 3.5, F * (2 * w - 1), -F], 1, 1, '#12352B', 0.55); sheet(g, (u, w) => [7 * u - 3.5, F, F * (2 * w - 1)], 1, 1, '#12352B', 0.55);
+    line(g, [[-3.5, 0, -F + 0.01], [3.5, 0, -F + 0.01]], '#9DB8AE'); line(g, [[-3.5, F - 0.01, 0], [3.5, F - 0.01, 0]], '#9DB8AE');
+    const N = Math.max(2, Math.ceil((v.t / end) * 160 * W)), P = L.range(0, N).map((i) => { const t = (v.t * i) / N, [a, b] = at(t); return [X(t), a, b]; });
+    if (v.t > 0.01) { tube(g, P, K.yellow, 0.045); tube(g, P.map(([x, , b]) => [x, F - 0.03, b]), K.pink, 0.035); if (n === 1) tube(g, P.map(([x, a]) => [x, a, -F + 0.03]), K.blue, 0.035); }
+    const x = X(v.t), [a, b] = at(v.t);
+    for (let k = 1; k <= n; k++) { const [p, q] = at(v.t, k - 1), r = 1 / (2 * k - 1), e = at(v.t, k); line(g, L.range(0, 48).map((i) => [x, p + r * Math.cos((i * Math.PI) / 24), q + r * Math.sin((i * Math.PI) / 24)]), K.chalk); line(g, [[x, p, q], [x, e[0], e[1]]], K.chalk); }
+    dot(g, [x, a, b], K.yellow, 0.11); line(g, [[x, a, b], [x, F, b]], K.pink); dot(g, [x, F, b], K.pink, 0.08);
+    if (n === 1 && !c.n) { line(g, [[x, a, b], [x, a, -F]], K.blue); dot(g, [x, a, -F], K.blue, 0.08); label(g, 'cos t', [3.6, -0.6, -F + 0.3], K.blue); label(g, 'sin t', [3.3, F, F - 0.3], K.pink); return `$t=${num(v.t / Math.PI, 2)}\\pi$: $e^{it}=${num(a, 2)}${b < 0 ? '-' : '+'}${num(Math.abs(b), 2)}\\,i$. Xanh: $\\cos t$. Hồng: $\\sin t$.`; }
+    return `$${L.range(1, Math.min(n, 4)).map((k) => (k === 1 ? '\\sin t' : `\\frac1{${2 * k - 1}}\\sin ${2 * k - 1}t`)).join('+')}${n > 4 ? '+\\dots' : ''}=${num(b, 2)}$. Nhiều vòng tròn hơn thì bóng trên tường **vuông** hơn.`;
+  },
+  /** A 3x3 matrix acting on a cube. Each column is where one axis arrow lands. */
+  cube(g, v) {
+    const q = (v.q * Math.PI) / 180, C = Math.cos(q), S = Math.sin(q), A = L.mul([[C, -S, 0], [S, C, 0], [0, 0, 1]], [[v.x, v.k, 0], [0, v.y, 0], [0, 0, v.z]]), f = (p: number[]) => L.mv(A, p);
+    axes(g, 3.6);
+    const box = (h: (p: number[]) => number[], color: string) => { for (const a of [0, 1, 2]) for (const s of [-1, 1]) for (const t of [-1, 1]) { const p = [0, 0, 0], o = [0, 0, 0]; p[a] = -1; o[a] = 1; p[(a + 1) % 3] = o[(a + 1) % 3] = s; p[(a + 2) % 3] = o[(a + 2) % 3] = t; line(g, [h(p), h(o)], color); } };
+    box((p) => p, '#5F8577'); box(f, K.chalk);
+    for (const a of [0, 1, 2]) for (const s of [-1, 1]) sheet(g, (u, w) => { const p = [0, 0, 0]; p[a] = s; p[(a + 1) % 3] = 2 * u - 1; p[(a + 2) % 3] = 2 * w - 1; return f(p); }, 1, 1, K.blue, 0.14);
+    const cols = [K.yellow, K.green, K.pink]; [0, 1, 2].forEach((i) => { const e = [0, 0, 0]; e[i] = 1.6; arrow(g, [0, 0, 0], f(e), cols[i], ['Ae₁', 'Ae₂', 'Ae₃'][i]); });
+    const D = L.det(A), rows = A.map((r) => r.map((n, j) => `\\textcolor{${cols[j]}}{${num(n, 2)}}`).join('&')).join('\\\\');
+    return `$A=\\begin{bmatrix}${rows}\\end{bmatrix}$, $\\det A=${num(D, 2)}$. ${Math.abs(D) < 5e-3 ? 'Khối bị ép bẹp: không có đường quay lại.' : `Thể tích đổi ${num(Math.abs(D), 2)} lần${D < 0 ? ', và khối bị lật gương' : ''}.`}`;
   },
 };
 

@@ -21,6 +21,14 @@ $k$ lớn thì thường chỉ chạy một lần. Không có sai số để so.
 ### Chia khối và phân số
 Không đủ mẻ trong một ngày: chia hai khối, hy sinh tương tác bậc cao nhất. Không đủ tiền: chạy một nửa, $2^{k-1}$. Cái giá là **trùng tên**: với $I=ABC$, hiệu ứng $A$ và $BC$ dính vào nhau, không tách được.
 **Độ phân giải** III: hiệu ứng chính dính tương tác đôi. IV: chính không dính đôi. V: an toàn cho cả tương tác đôi.
+
+### Điểm giữa để dò đường cong
+Hai mức chỉ vẽ được đường thẳng. Thêm vài mẻ ở **điểm giữa** (mọi yếu tố bằng 0): vừa có ước lượng sai số, vừa thử được độ cong:
+$$SS_{cong}=\frac{n_Fn_C(\bar y_F-\bar y_C)^2}{n_F+n_C}$$
+$\bar y_F$ là trung bình ở các góc, $\bar y_C$ là trung bình ở giữa. Không cong thì hai số gần bằng nhau.
+
+### Tính chất chiếu
+Thiết kế phân số độ phân giải $R$ trở thành giai thừa đầy đủ nếu chỉ nhìn $R-1$ yếu tố bất kỳ. Vì vậy bỏ bớt yếu tố vô dụng thì số liệu cũ vẫn dùng tiếp được.
 # Công thức
 - **Hiệu ứng** $=\dfrac{\text{tương phản}}{n2^{k-1}}$; $SS=\dfrac{(\text{tương phản})^2}{n2^k}$.
   ~ Bật tắt từng công tắc: lấy tổng điểm lúc bật trừ tổng điểm lúc tắt. Chia trung bình thì biết công tắc đó đáng giá bao nhiêu.
@@ -48,6 +56,13 @@ Không đủ mẻ trong một ngày: chia hai khối, hy sinh tương tác bậc
   > độ dài từ ngắn nhất | càng dài thì những thứ quan trọng càng khó dính nhau
   + r=4[3..6]
   = \text{hiệu ứng chính dính với tương tác }[[r-1]]\text{ yếu tố} | độ phân giải $[[r]]$
+- **Độ cong**: $SS_{cong}=\dfrac{n_Fn_C(\bar y_F-\bar y_C)^2}{n_F+n_C}$.
+  ~ Căng sợi dây giữa hai cột rồi nhìn điểm giữa. Dây thẳng thì điểm giữa ngang tầm hai đầu. Dây võng thì thấp hơn.
+  > \bar y_F | trung bình ở các góc
+  > \bar y_C | trung bình ở điểm giữa
+  > n_F+n_C | tổng số mẻ
+  + d=2[-5..5/0.5]
+  = SS_{cong}=\frac{4\cdot5\cdot([[d]])^2}{4+5}=[[20*d*d/9]] | 4 góc, 5 mẻ giữa, lệch $[[d]]$
 # Ví dụ
 **Đề.** $2^2$, $n=1$: $(1)=20$, $a=40$, $b=30$, $ab=52$. Tìm các hiệu ứng.
 
@@ -113,3 +128,9 @@ l: $A$ ; $AB$
 v: (Y=>[S(i=>(i%2?1:-1)*Y(i),0,7)/4,S(i=>(i%2?1:-1)*(floor(i/2)%2?1:-1)*Y(i),0,7)/4])(i=>(u=>(w=>p+a*u+b*w+t*u*w)(floor(i/2)%2?1:-1))(i%2?1:-1))
 k: Hiệu ứng bằng hai lần hệ số hồi quy.
 s: $A=2\cdot[[a]]=[[2*a]]$, $AB=2\cdot[[t]]=[[2*t]]$.
+? 2 f=40..60 c=61..70 k=3..6
+Thiết kế $2^2$ một lần lặp có trung bình các góc $[[f]]$. Thêm $[[k]]$ mẻ ở giữa, trung bình $[[c]]$. Tính $SS_{cong}$.
+= 4*k*(f-c)**2/(4+k)
+v: (g=>4*(f-g)**2+k*(c-g)**2)((4*f+k*c)/(4+k))
+k: $SS_{cong}=\dfrac{n_Fn_C(\bar y_F-\bar y_C)^2}{n_F+n_C}$, ở đây $n_F=4$.
+s: $\dfrac{4\cdot[[k]]\cdot[[(f-c)**2]]}{[[4+k]]}\approx[[4*k*(f-c)**2/(4+k)]]$.

@@ -25,6 +25,11 @@ Thay $x=i\theta$ vào $e^x$, tách phần chẵn và lẻ: $e^{i\theta}=\cos\the
 
 Khó hình dung vì cần ba chiều: trục $\theta$, phần thực, phần ảo. Video xoay cái lò xo đó cho bạn xem.
 @video euler
+
+### Giải phương trình vi phân bằng chuỗi
+Không đoán được nghiệm thì đặt $y=\sum c_nx^n$, thay vào phương trình, rồi so hệ số từng bậc. Với $y'=y$: hệ số của $x^n$ cho $(n+1)c_{n+1}=c_n$. Vậy $c_n=\dfrac{c_0}{n!}$ và $y=c_0e^x$.
+
+Cách này vẫn chạy khi nghiệm không viết được bằng hàm quen, như $y''=xy$ (phương trình Airy, gặp khi tính ánh sáng quanh cầu vồng).
 # Công thức
 - **Taylor**: $f(x)=\displaystyle\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n$.
   ~ Bắt chước giọng một người: trước hết đúng cao độ, rồi đúng nhịp, rồi đúng cách luyến. Mỗi số hạng làm đa thức giống hàm thêm một nét.

@@ -16,6 +16,9 @@ Tăng $n$ gấp đôi: hình thang và điểm giữa sai ít đi 4 lần, Simps
 
 ### Chọn $n$
 Dùng công thức chặn sai số, giải ra $n$, làm tròn lên (Simpson thì làm tròn lên số chẵn).
+
+### Hai cách nói về sai số
+**Sai số tuyệt đối** là $|\text{gần đúng}-\text{đúng}|$. **Sai số tương đối** chia nó cho $|\text{đúng}|$, thường ghi bằng phần trăm. Lệch 1 cm khi đo cây bút là nhiều, khi đo con đường thì không đáng kể.
 # Công thức
 - **Hình thang**: $T_n=\dfrac{\Delta x}2[f_0+2f_1+\dots+2f_{n-1}+f_n]$.
   ~ Đo diện tích ao bằng cách cứ cách một đoạn thì đo bề rộng, rồi nối các đỉnh bằng dây thẳng. Mỗi khúc là một hình thang.

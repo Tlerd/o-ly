@@ -24,6 +24,14 @@ $$P(A\cap B)=P(A)P(B)$$
 
 ### Hệ nối tiếp và song song
 Hệ **nối tiếp** chạy khi mọi bộ phận chạy: nhân các xác suất. Hệ **song song** hỏng khi mọi bộ phận hỏng: lấy 1 trừ tích các xác suất hỏng.
+
+### Nghịch lý Simpson
+Bệnh viện A cứu được 95/100 ca nhẹ và 240/400 ca nặng. Bệnh viện B cứu được 360/400 ca nhẹ và 50/100 ca nặng.
+- Ca nhẹ: A 95%, B 90%. A hơn.
+- Ca nặng: A 60%, B 50%. A hơn.
+- Gộp lại: A $\frac{335}{500}=67\%$, B $\frac{410}{500}=82\%$. **B hơn!**
+
+Không có phép tính nào sai. A nhận nhiều ca nặng nên tỉ lệ chung bị kéo xuống. Trước khi so hai tỉ lệ gộp, hãy hỏi: hai bên có cùng cơ cấu không?
 # Công thức
 - **Có điều kiện**: $P(B\mid A)=\dfrac{P(A\cap B)}{P(A)}$ với $P(A)>0$.
   ~ Biết trời đang nhiều mây thì đoán mưa khác hẳn. Ta chỉ nhìn các ngày nhiều mây, bỏ hết ngày nắng ra.
@@ -123,3 +131,11 @@ Mỗi cảm biến phát hiện khói với xác suất $[[p]]$, độc lập nh
 v: range(1,60).find(n=>1-(1-p)**n>=g-1e-12)
 k: Hệ song song: $1-(1-p)^n\ge g$. Lấy logarit để tìm $n$.
 s: $[[1-p]]^n\le[[1-g]]$, nên $n\ge\dfrac{\ln[[1-g]]}{\ln[[1-p]]}\approx[[ln(1-g)/ln(1-p)]]$. Làm tròn lên: $[[ceil(ln(1-g)/ln(1-p)-1e-9)]]$.
+? 2
+Trường A có tỉ lệ đậu cao hơn trường B ở cả khối tự nhiên lẫn khối xã hội, nhưng tỉ lệ đậu chung lại thấp hơn. Vì sao có thể như vậy?
+* Trường A có nhiều học sinh ở khối khó đậu hơn
+- Số liệu chắc chắn bị tính sai
+- Hai khối phụ thuộc nhau
+- Trường A có ít học sinh hơn
+k: Tỉ lệ chung là trung bình có trọng số. Trọng số khác nhau thì thứ tự có thể đảo.
+s: Đây là nghịch lý Simpson. Cơ cấu học sinh hai trường khác nhau nên không so thẳng tỉ lệ gộp được.

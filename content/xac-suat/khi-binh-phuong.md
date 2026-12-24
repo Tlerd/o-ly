@@ -18,6 +18,9 @@ Xem **ô nào** đóng góp nhiều nhất. Đó là chỗ có chuyện.
 
 ### Nhớ
 Chỉ dùng cho **số đếm**. Không dùng cho phần trăm hay trung bình.
+
+### Kiểm định tính đồng nhất
+Lấy sẵn 100 khách ở mỗi thành phố rồi hỏi sở thích. Tổng mỗi dòng do **ta** định trước, không ngẫu nhiên. Câu hỏi giờ là: tỉ lệ sở thích ở các thành phố có **giống nhau** không? Đó là kiểm định **đồng nhất**. Cách tính, bậc tự do và kết luận bằng số y hệt kiểm định độc lập. Chỉ khác cách lấy mẫu và cách diễn đạt kết luận.
 # Công thức
 - **Phù hợp**: $\chi_0^2=\sum\dfrac{(O_i-E_i)^2}{E_i}$, bậc $k-1-m$.
   ~ Gieo xúc xắc 60 lần, mong mỗi mặt 10 lần. Mặt 6 ra 18 lần thì đáng nghi không? Cộng độ lệch của mọi mặt lại.

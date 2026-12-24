@@ -22,6 +22,14 @@ Poisson có trung bình **bằng** phương sai. Nếu số liệu có phương 
 
 ### Dùng thay nhị thức
 Khi $n$ lớn và $p$ nhỏ, tính Poisson với $\lambda=np$ dễ hơn nhiều mà kết quả gần như nhau.
+
+### Quá trình Poisson
+Sự kiện rơi rải rác theo thời gian hoặc không gian: cuộc gọi, vết xước trên dây. Mô hình đúng khi có ba điều:
+- Trong một khoảng rất ngắn, gần như không có hai sự kiện cùng lúc.
+- Xác suất có một sự kiện tỉ lệ với độ dài khoảng đó.
+- Các khoảng rời nhau thì độc lập.
+
+Số sự kiện trong khoảng dài $T$ có trung bình $\lambda T$. Nhớ đổi $\lambda$ và $T$ về cùng đơn vị.
 # Công thức
 - **Xác suất**: $P(X=x)=\dfrac{e^{-\lambda}\lambda^x}{x!}$, $x=0,1,2,\dots$
   ~ Quán nhỏ trung bình 4 khách mỗi giờ. Giờ này có đúng 6 khách không? Khách tới lẻ tẻ, không hẹn nhau, thì dùng Poisson.

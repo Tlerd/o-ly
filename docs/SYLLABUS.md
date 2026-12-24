@@ -158,6 +158,11 @@ Tệp này do `npm run check` sinh ra.
 
 - [x] `dai-so/jordan` Dạng tam giác khối và dạng Jordan (11.1, 11.2)
 
+### 12. Phụ lục: số phức và chứng minh
+
+- [x] `dai-so/so-phuc` Số phức và đa thức (A, D)
+- [x] `dai-so/chung-minh` Chứng minh và quy nạp (B, C)
+
 ## Xác suất và thống kê
 
 ### 1. Thống kê để làm gì

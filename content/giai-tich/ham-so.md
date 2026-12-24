@@ -31,6 +31,14 @@ Vì sao $x-h$ lại sang phải? Máy mới phải chờ $x$ lớn thêm $h$ th�
 
 ### Chẵn và lẻ
 Hàm **chẵn** có $f(-x)=f(x)$, đồ thị soi gương qua trục $y$. Hàm **lẻ** có $f(-x)=-f(x)$, đồ thị xoay nửa vòng quanh gốc thì trùng lại.
+
+### Hàm ghép từ nhiều khúc
+Giá điện, cước taxi, thuế thu nhập: mỗi khoảng một công thức. Ví dụ quen nhất là trị tuyệt đối:
+$$|x|=\begin{cases}x&x\ge0\\-x&x<0\end{cases}$$
+Muốn tính, trước hết xem $x$ rơi vào khoảng nào. Khi vẽ, chấm tròn đặc là có lấy điểm đó, chấm rỗng là không lấy.
+
+### Đại số và siêu việt
+Hàm **đại số** chỉ dùng cộng, trừ, nhân, chia, lũy thừa và căn. Mọi hàm còn lại là **siêu việt**: lượng giác, mũ, logarit.
 # Công thức
 - **Độ dốc**: $m=\dfrac{y_2-y_1}{x_2-x_1}$. Đi lên bao nhiêu khi đi ngang một đơn vị.
   ~ Dốc cầu ghi 8% nghĩa là đi ngang 100 m thì lên 8 m. Độ dốc của đường thẳng cũng tính y như vậy.
@@ -147,3 +155,10 @@ k: Hàm lẻ thỏa $f(-x)=-f(x)$. Tập xác định loại các số làm mẫ
 s: Mẫu $x^2+1$ không bao giờ bằng 0. Thay $-x$: tử đổi dấu, mẫu giữ nguyên, nên hàm lẻ.
 
 $1/x$ không nhận $x=0$. $x^3+1$ có $f(0)=1\ne 0$ nên không lẻ. $|x|$ là hàm chẵn.
+? 2 x=3..14 a=10..15 b=8..14
+Taxi: $[[a]]$ nghìn đồng cho 1 km đầu, sau đó $[[b]]$ nghìn mỗi km. Đi $[[x]]$ km hết bao nhiêu nghìn đồng?
+= a+b*(x-1)
+u: nghìn đồng
+v: a+range(2,x).length*b
+k: Hàm ghép khúc: chọn đúng công thức của khoảng chứa $x$.
+s: $[[x]]>1$ nên $[[a]]+[[b]]\cdot[[x-1]]=[[a+b*(x-1)]]$.

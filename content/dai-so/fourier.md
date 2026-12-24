@@ -4,6 +4,9 @@ Nếm một ly sinh tố và nói được "ba phần xoài, một phần chuố
 @sim fourier
 Mỗi số hạng $\sin$ là một vòng tròn quay. Cộng các số hạng là gắn vòng này lên vòng kia.
 @video epicycle
+
+Kéo dài vòng quay theo thời gian thì thấy cả hai cùng lúc: vòng tròn và sóng. Tăng số vòng tròn rồi nhìn bóng trên tường.
+@sim helix {"dist":9.5,"n":3,"t":10,"title":"Nhiều vòng tròn quay cộng lại thành sóng vuông"}
 # Bài giảng
 ### Cơ sở gồm toàn sóng
 Trên $[-\pi,\pi]$ với $\langle f,g\rangle=\displaystyle\int_{-\pi}^\pi fg\,dx$, các hàm

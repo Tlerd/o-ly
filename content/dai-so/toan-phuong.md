@@ -1,7 +1,7 @@
 time: 25
 # Hình dung
 Mặt đất quanh một điểm phẳng có ba kiểu: **đáy bát**, **đỉnh đồi**, **yên ngựa**. Dạng toàn phương là công thức gọn nhất của ba kiểu đó. Trị riêng cho biết bạn đang đứng ở kiểu nào.
-@sim surface {"f":"a x^2 + 2 b x y + c y^2","params":{"a":["a",-2,2,0.1,1],"b":["b",-2,2,0.1,0.5],"c":["c",-2,2,0.1,1]},"title":"Đổi hệ số: bát, đồi, yên ngựa"}
+@sim surface {"f":"a x^2 + 2 b x y + c y^2","params":{"a":["a",-2,2,0.1,1],"b":["b",-2,2,0.1,0.5],"c":["c",-2,2,0.1,1]},"bend":true,"at":[0,0],"scale":0.35,"title":"Đổi hệ số: bát, đồi, yên ngựa"}
 # Bài giảng
 ### Từ biểu thức sang ma trận
 $q=ax_1^2+bx_1x_2+cx_2^2=x^TAx$ với $A=\begin{bmatrix}a&b/2\\b/2&c\end{bmatrix}$. Hệ số chéo chia **đôi** cho hai ô.
@@ -17,6 +17,9 @@ Các $y$ là tọa độ theo **trục chính**. Đường $q=1$ là elip với 
 ### Tối ưu có ràng buộc
 Tìm giá trị lớn nhất của $q(x)$ trên vòng tròn $\|x\|=1$: đúng bằng **trị riêng lớn nhất**, đạt tại vectơ riêng của nó. Nhỏ nhất là trị riêng nhỏ nhất.
 Ràng buộc là elip? Đổi biến để nó thành vòng tròn rồi làm như trên.
+
+### Tương đẳng
+Đổi biến $x=Uy$ với $U$ khả nghịch bất kỳ thì ma trận của dạng toàn phương thành $B=U^TAU$. Khi đó $A$ và $B$ gọi là **tương đẳng**. Khác với đồng dạng $U^{-1}AU$, tương đẳng không giữ trị riêng. Nó chỉ giữ **số lượng** trị riêng dương, âm và bằng 0. Vậy chỉ cần bổ sung bình phương là biết hình bát, đồi hay yên ngựa, không cần giải trị riêng.
 # Công thức
 - **Dạng**: $q(x)=x^TAx$, $A$ đối xứng, $a_{ij}=\frac12\cdot$ hệ số của $x_ix_j$.
   ~ Giấu đa thức hai ẩn vào một bảng số đối xứng. Số hạng $xy$ chia đôi cho hai ô chéo nhau.

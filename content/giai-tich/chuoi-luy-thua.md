@@ -21,6 +21,11 @@ Từ nó suy ra rất nhiều chuỗi khác:
 
 ### Duy nhất
 Một hàm chỉ có **một** chuỗi lũy thừa tại mỗi tâm. Tìm bằng cách nào cũng ra cùng kết quả, nên hãy chọn cách nhanh nhất.
+
+### Cộng và nhân hai chuỗi
+Trên khoảng cả hai cùng hội tụ, hãy coi chúng như đa thức dài. Cộng thì cộng hệ số cùng bậc. Nhân thì gom mọi cặp có tổng bậc bằng $n$:
+$$\Big(\sum c_nx^n\Big)\Big(\sum d_nx^n\Big)=\sum e_nx^n,\qquad e_n=c_0d_n+c_1d_{n-1}+\dots+c_nd_0$$
+Ví dụ $\dfrac1{1-x}\cdot\dfrac1{1-x}$: mọi hệ số đều là 1, nên $e_n=n+1$. Đúng bằng chuỗi của $\dfrac1{(1-x)^2}$ ở trên.
 # Công thức
 - **Bán kính**: $R=\lim\left|\dfrac{c_n}{c_{n+1}}\right|$.
   ~ Sóng điện thoại chỉ phủ trong một bán kính quanh trạm. Chuỗi cũng vậy: đứng gần tâm thì dùng được, ra ngoài thì mất sóng.
@@ -112,3 +117,9 @@ Dùng chuỗi, tính $\displaystyle\int_0^{[[b]]}\frac{dx}{1+x^4}$ (ít nhất 5
 v: S(n=>(-1)**n*b**(4*n+1)/(4*n+1),0,20)
 k: $\dfrac1{1+x^4}=1-x^4+x^8-\dots$, tích phân từng số hạng.
 s: $[[b]]-\dfrac{[[b]]^5}5+\dfrac{[[b]]^9}9-\dots\approx[[I(x=>1/(1+x**4),0,b)]]$.
+? 3 a=2..5 b=2..5
+Tìm hệ số của $x^3$ trong tích $\dfrac1{1-[[a]]x}\cdot\dfrac1{1-[[b]]x}$.
+= a**3+a*a*b+a*b*b+b**3
+v: S(i=>a**i*b**(3-i),0,3)
+k: $\frac1{1-ax}=\sum a^nx^n$. Hệ số tích: $e_3=c_0d_3+c_1d_2+c_2d_1+c_3d_0$.
+s: $[[b**3]]+[[a*b*b]]+[[a*a*b]]+[[a**3]]=[[a**3+a*a*b+a*b*b+b**3]]$.

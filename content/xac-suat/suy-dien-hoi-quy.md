@@ -20,6 +20,13 @@ Tại $x_0$: khoảng tin cậy cho **trung bình** hẹp, khoảng dự đoán 
 
 ### Xem phần dư
 Vẽ phần dư theo $\hat y$. Đẹp là một dải ngang lộn xộn. Hình phễu: phương sai thay đổi. Hình chữ U: thiếu số hạng cong. Một điểm bay xa: kiểm tra lại số liệu.
+
+### Kiểm định thiếu phù hợp
+Đường thẳng có đúng dạng không? Nếu có vài $x$ được đo **lặp lại**, ta tách sai số làm hai:
+$$SS_E=SS_{PE}+SS_{LOF}$$
+$SS_{PE}$ là sai số **thuần**: các lần đo ở cùng $x$ lệch nhau. Không đường nào xóa được phần này. $SS_{LOF}$ là phần do đường đặt sai chỗ. Với $m$ mức $x$ khác nhau và $n$ quan sát:
+$$F_0=\frac{SS_{LOF}/(m-2)}{SS_{PE}/(n-m)}$$
+$F_0$ lớn thì đường thẳng chưa đủ, hãy thử thêm số hạng cong.
 # Công thức
 - **Kiểm định độ dốc**: $t_0=\dfrac{\hat\beta_1-\beta_{1,0}}{\sqrt{\hat\sigma^2/S_{xx}}}$, $n-2$ bậc.
   ~ Các chấm trông như đi lên. Đi lên thật hay chỉ là hên xui? So độ dốc với mức lệch thường gặp của nó.
@@ -50,6 +57,12 @@ Vẽ phần dư theo $\hat y$. Đẹp là một dải ngang lộn xộn. Hình p
   = \sqrt{1+\frac1{10}+\frac{([[x]]-5)^2}{40}}=[[sqrt(1.1+(x-5)**2/40)]] | đoán một lần mới
   = \sqrt{\frac1{10}+\frac{([[x]]-5)^2}{40}}=[[sqrt(0.1+(x-5)**2/40)]] | đoán trung bình
   # 0..10 -2..14 [x|y]: area 2+x+2.3*sqrt(1.1+(x-5)**2/40), 0, 10, 2+x-2.3*sqrt(1.1+(x-5)**2/40) @3; area 2+x+2.3*sqrt(0.1+(x-5)**2/40), 0, 10, 2+x-2.3*sqrt(0.1+(x-5)**2/40) @2; line 0,2,10,12 @1
+- **Thiếu phù hợp**: $F_0=\dfrac{SS_{LOF}/(m-2)}{SS_{PE}/(n-m)}$.
+  ~ Thước cong thì đo lại bao nhiêu lần vẫn sai cùng một kiểu. So cái sai cùng kiểu đó với độ run tay giữa các lần đo.
+  > SS_{LOF}/(m-2) | đường đi lệch khỏi trung bình của từng nhóm
+  > SS_{PE}/(n-m) | độ run giữa các lần đo ở cùng một $x$
+  + L=24[2..60/2] P=15[5..40/5]
+  = F_0=\frac{[[L]]/3}{[[P]]/10}=[[(L/3)/(P/10)]] | với $m=5$, $n=15$
 # Ví dụ
 **Đề.** $n=20$, $\hat\beta_1=14.947$, $S_{xx}=0.68088$, $\hat\sigma^2=1.18$. Độ dốc có ý nghĩa không?
 
@@ -114,3 +127,9 @@ $R^2=[[r]]$ với $n=[[n]]$. Tính $F_0$.
 v: ((R,E)=>R/(E/(n-2)))(r*100,(1-r)*100)
 k: $F_0=\dfrac{R^2}{(1-R^2)/(n-2)}$.
 s: $\dfrac{[[r]]\cdot[[n-2]]}{[[1-r]]}\approx[[r/(1-r)*(n-2)]]$.
+? 3 m=4..7 r=2..4 L=20..60 P=20..60
+Hồi quy đơn có $[[m]]$ mức $x$, mỗi mức đo $[[r]]$ lần. $SS_{LOF}=[[L]]$, $SS_{PE}=[[P]]$. Tính $F_0$ của kiểm định thiếu phù hợp.
+= (L/(m-2))/(P/(m*r-m))
+v: L/P*(m*(r-1))/(m-2)
+k: Bậc tự do: thiếu phù hợp $m-2$, sai số thuần $n-m$.
+s: $n=[[m*r]]$. $F_0=\dfrac{[[L]]/[[m-2]]}{[[P]]/[[m*r-m]]}\approx[[(L/(m-2))/(P/(m*r-m))]]$.

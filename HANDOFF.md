@@ -50,13 +50,19 @@ Có 5 video: `svd`, `epicycle`, `euler`, `kepler`, `leo-doc`.
 
 ## Bấm công thức là có giải thích (xong)
 Người dùng muốn: bấm công thức nào thì công thức đó tự giải thích kiểu video (tô màu, chuyện thật, thay số, hình), không phải làm thêm phim riêng.
-Đủ 523 công thức của 129 bài. Đọc và vẽ: `server/explain.ts`. Giao diện: `web/src/formulas.tsx`. Cách viết: cuối `docs/CONTENT.md`.
+Đủ 540 công thức của 131 bài. Đọc và vẽ: `server/explain.ts`. Giao diện: `web/src/formulas.tsx`. Cách viết: cuối `docs/CONTENT.md`.
 
 ## Phim ngắn
 14 phim chạy trong trang, tua và đổi số được. Trình phát `web/src/stories/index.tsx`, cảnh `scenes.ts`, bút vẽ `pen.ts`, test `server/stories.test.ts`. Cách làm phim mới: cuối `docs/CONTENT.md`.
 Ý tưởng cách minh họa rút từ 13 video người dùng gửi; hình, số và lời đều tự làm.
 Ứng viên tiếp theo: giới hạn trung tâm, tích phân, chuỗi, trị riêng, khoảng tin cậy.
 
-## Trạng thái (2026-12-24)
-Xong 129 bài, 904 câu hỏi. Đã mở cả 129 bài ở khổ 1100 và 375 px: không lỗi công thức, mô phỏng hay tràn ngang. Đã nộp thử bài kiểm tra của cả 129 bài qua API.
-Chưa làm: đưa lên máy chủ công khai; đọc soát lời văn từng bài bằng mắt người.
+## Đối chiếu với sách (2026-12-25)
+Mọi mục đánh số của bốn sách đều có bài. Danh sách thuật ngữ cuối chương, định nghĩa và định lý có tên được dò trong nội dung bài. Phần thiếu tìm được đã thêm: bốn phụ lục A-D của Nicholson (2 bài mới) và khoảng 35 ý trong 24 bài.
+Bài học là bản tóm lược tự viết. Không có: toàn bộ ví dụ, chứng minh, bài tập của sách, bảng tra số, giới thiệu giải tích nhiều biến. Đừng nói với người dùng là "không sót câu nào".
+Ý lấy từ 8 video thứ hai: `helix` (công thức Euler, Fourier 3D), `cube` (ma trận 3x3), `surface` với `bend:true` (trị riêng cho biết bát, đồi, yên ngựa). Không dùng: tensor, sóng điện từ, mặt tham số trang trí, Jacobian, vì ngoài phạm vi sách.
+
+## Trạng thái (2026-12-25)
+Web chạy ở https://o-ly.vercel.app. Đưa bản mới lên: `vercel deploy --prod --yes`.
+Xong 131 bài, 929 câu hỏi. Đã mở 129 bài đầu ở khổ 1100 và 375 px, rồi mở lại 29 bài mới hoặc sửa ở 375 px: không lỗi công thức, mô phỏng hay tràn ngang. Đã nộp thử bài kiểm tra của 129 bài đầu qua API.
+Chưa làm: đọc soát lời văn từng bài bằng mắt người.

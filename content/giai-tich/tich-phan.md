@@ -19,6 +19,11 @@ Nhiều tích phân tính được mà không cần kỹ thuật gì: hình ch�
 
 ### Giá trị trung bình của hàm
 San phẳng đống đất có mặt cong thành mặt ngang. Độ cao của mặt ngang là $\dfrac1{b-a}\displaystyle\int_a^bf$.
+
+### Tổng trên, tổng dưới, khả tích
+Lấy chiều cao cột ở chỗ **cao nhất** của mỗi khoảng: được **tổng trên**, luôn thừa. Lấy ở chỗ **thấp nhất**: được **tổng dưới**, luôn thiếu. Diện tích thật bị kẹp ở giữa.
+
+Hàm **khả tích** khi hai tổng này tiến về cùng một số. Hàm liên tục trên $[a,b]$ luôn khả tích. Hàm bị chặn, chỉ gãy ở vài điểm, vẫn khả tích.
 # Công thức
 - **Định nghĩa**: $\displaystyle\int_a^bf\,dx=\lim_{n\to\infty}\sum_{i=1}^nf(x_i^*)\Delta x$.
   ~ Tính diện tích cái hồ cong: lợp bằng nhiều ván hẹp rồi cộng lại. Ván càng hẹp, chỗ hở càng ít.

@@ -19,6 +19,11 @@ $\dim P_n=n+1$ (đừng quên hằng số). $\dim M_{mn}=mn$. Ma trận đối x
 
 ### Tổng và giao
 Hai mặt phẳng qua gốc trong không gian ba chiều phải cắt nhau theo một đường: $\dim(U\cap W)=2+2-3=1$.
+
+### Không gian vô hạn chiều
+Không phải không gian nào cũng có cơ sở hữu hạn. Tập **mọi** đa thức chứa $1,x,x^2,x^3,\dots$ Dù chọn bao nhiêu đa thức, bậc của chúng cũng có mức cao nhất, nên không sinh được đa thức bậc cao hơn. Không gian đó **vô hạn chiều**. Không gian các hàm liên tục cũng vậy.
+
+Môn này chủ yếu ở trong thế giới hữu hạn chiều. Chuỗi Fourier là một cửa sổ nhìn sang thế giới kia.
 # Công thức
 - **Số chiều**: $\dim P_n=n+1$; $\dim M_{mn}=mn$; ma trận đối xứng cỡ $n$: $\dfrac{n(n+1)}2$.
   ~ Đếm số núm vặn: đa thức bậc 2 có 3 núm (hệ số của $1,x,x^2$). Ma trận 2×3 có 6 ô. Ma trận đối xứng thì chỉ vặn nửa trên, nửa dưới chạy theo.

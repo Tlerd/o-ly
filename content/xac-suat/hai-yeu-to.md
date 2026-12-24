@@ -18,6 +18,12 @@ Xem tương tác **trước**. Có tương tác mạnh thì "hiệu ứng chính
 
 ### Cần lặp lại
 $n=1$ thì không còn bậc nào cho sai số, không tách được tương tác khỏi nhiễu.
+
+### Chỉ một quan sát mỗi ô
+Khi không thể lặp, ta phải **giả sử** không có tương tác và lấy $MS_{AB}$ làm sai số. Giả sử này kiểm tra được phần nào bằng phép thử một bậc tự do của Tukey, hoặc bằng cách xem phần dư.
+
+### Ba yếu tố trở lên
+Tách tổng bình phương y như cũ, chỉ nhiều mảnh hơn: ba hiệu ứng chính, ba tương tác đôi, một tương tác ba. Bậc tự do của tương tác là tích các bậc thành phần. Cần ít nhất hai lần lặp để có sai số riêng. Trong thực tế, tương tác từ ba yếu tố trở lên thường nhỏ.
 # Công thức
 - **Bậc**: $A$: $a-1$; $B$: $b-1$; $AB$: $(a-1)(b-1)$; sai số: $ab(n-1)$.
   ~ Pha cà phê: 2 loại hạt, 3 mức nước. Đếm thông tin cho từng câu hỏi: hạt nào, nước nào, và hạt với nước có hợp nhau không.

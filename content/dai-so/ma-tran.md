@@ -22,6 +22,11 @@ Hệ tuyến tính viết thành $A\mathbf x=\mathbf b$. Theo cách nhìn cột,
 
 ### Ma trận là một cỗ máy
 Đưa vectơ $\mathbf x$ vào, nhận $A\mathbf x$ ra. Cột thứ nhất là nơi $(1;0)$ đáp xuống, cột thứ hai là nơi $(0;1)$ đáp xuống. Biết hai nơi đó là biết hết. Ở bảng phía trên, hãy thử $a=0,b=-1,c=1,d=0$: cả mặt phẳng xoay $90^\circ$.
+
+### Đối xứng và phản đối xứng
+$A^T=-A$ thì gọi là **phản đối xứng**: đường chéo toàn số 0, hai góc trái dấu nhau. Mọi ma trận vuông tách được, đúng một cách, thành tổng của hai kiểu:
+$$A=\tfrac12(A+A^T)+\tfrac12(A-A^T)$$
+Trong cơ học, phần đối xứng là **kéo giãn**, phần phản đối xứng là **xoay**.
 # Công thức
 - **Theo cột**: $A\mathbf x=x_1\mathbf a_1+x_2\mathbf a_2+\cdots+x_n\mathbf a_n$.
   ~ Pha màu: lấy 2 thìa đỏ, 1 thìa vàng. $x$ là số thìa, các cột là các lọ màu.
@@ -125,3 +130,11 @@ Biết $A\mathbf u=\begin{bmatrix}1\\2\end{bmatrix}$ và $A\mathbf v=\begin{bmat
 v: 3*1-2*0===3 && 3*2-2*(-1)===8
 k: Nhân ma trận có tính tuyến tính: $A(k\mathbf u+l\mathbf v)=kA\mathbf u+lA\mathbf v$.
 s: $3\begin{bmatrix}1\\2\end{bmatrix}-2\begin{bmatrix}0\\-1\end{bmatrix}=\begin{bmatrix}3\\8\end{bmatrix}$. Không cần biết $A$.
+? 2 a=-5..5 b=-6..6 c=-6..6 d=-5..5
+Tách $A=\begin{bmatrix}[[a]]&[[b]]\\[[c]]&[[d]]\end{bmatrix}$ thành phần đối xứng cộng phần phản đối xứng. Tìm ô (1,2) của mỗi phần.
+if: b!=c
+= (b+c)/2 ; (b-c)/2
+l: đối xứng ; phản đối xứng
+v: solve([[1,1],[1,-1]],[b,c])
+k: $\frac12(A+A^T)$ và $\frac12(A-A^T)$.
+s: $\frac{[[b]][[+c]]}2=[[(b+c)/2]]$ và $\frac{[[b]]-([[c]])}2=[[(b-c)/2]]$.

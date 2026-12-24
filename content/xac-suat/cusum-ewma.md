@@ -22,6 +22,12 @@ Chọn hành động khi không chắc tương lai. Mỗi hành động và mỗ
 - **Kỳ vọng**: chi phí trung bình nhỏ nhất, cần biết xác suất.
 - **Minimax**: xấu nhất thì đỡ xấu nhất, cho người sợ rủi ro.
 - **Minimin**: tốt nhất thì tốt nhất, cho người lạc quan.
+
+### Biểu đồ tập trung khuyết tật
+Vẽ hình sản phẩm, chấm mỗi lỗi vào đúng chỗ nó xuất hiện. Các chấm dồn vào một góc thì thường chỉ thẳng ra nguyên nhân, ví dụ chỗ kẹp của băng chuyền.
+
+### Cây quyết định
+Nhiều quyết định nối tiếp nhau thì vẽ cây. **Ô vuông** là chỗ ta chọn. **Vòng tròn** là chỗ may rủi quyết. Tính **ngược từ ngọn về gốc**: ở vòng tròn lấy trung bình có trọng số, ở ô vuông lấy nhánh tốt nhất.
 # Công thức
 - **CUSUM**: $s_H(i)=\max[0,\bar x_i-(\mu_0+K)+s_H(i-1)]$, $s_L(i)=\max[0,(\mu_0-K)-\bar x_i+s_L(i-1)]$.
   ~ Vòi rỉ từng giọt, nhìn một giọt thì không thấy gì. Đặt cái xô hứng, lâu dần xô đầy là biết. Lệch nhỏ nhưng lệch mãi thì bị lộ.
@@ -112,3 +118,10 @@ CUSUM tính theo đơn vị sai số chuẩn: $K=0.5$, $H=[[h]]$. Nếu mỗi đ
 v: range(1,200).find(n=>S(()=>d-0.5,1,n)>h+1e-9)
 k: Mỗi điểm góp thêm $d-K$.
 s: Mỗi điểm thêm $[[d-0.5]]$. $n>\dfrac{[[h]]}{[[d-0.5]]}=[[h/(d-0.5)]]$, nên $n=[[floor(h/(d-0.5)+1e-9)+1]]$.
+? 2 p=2..8 a=40..90 b=5..20 c=20..35
+Quán cà phê chọn: bán ngoài trời, lãi $[[a]]$ triệu nếu nắng và lỗ $[[b]]$ triệu nếu mưa, hoặc bán trong nhà, luôn lãi $[[c]]$ triệu. Xác suất nắng $[[p/10]]$. Theo cây quyết định, lãi kỳ vọng của lựa chọn tốt nhất là bao nhiêu?
+= (p*a-(10-p)*b)/10>c?(p*a-(10-p)*b)/10:c
+u: triệu
+v: [c,dot([p/10,1-p/10],[a,-b])].sort((x,y)=>y-x)[0]
+k: Vòng tròn: lấy kỳ vọng. Ô vuông: chọn nhánh lớn nhất.
+s: Ngoài trời: $[[p/10]]\cdot[[a]]-[[1-p/10]]\cdot[[b]]=[[(p*a-(10-p)*b)/10]]$. Trong nhà: $[[c]]$. Chọn số lớn hơn.

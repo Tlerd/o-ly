@@ -22,6 +22,9 @@ Khi đã gần nghiệm, số chữ số đúng **gấp đôi** sau mỗi bướ
 - Hàm có góc nhọn ở nghiệm.
 
 Kéo điểm bắt đầu trong mô phỏng về gần 0 để thấy cú ném đó.
+
+### Lặp đi lặp lại một phép tính
+Newton là một ví dụ của **quá trình lặp**: $x_{n+1}=F(x_n)$. Dãy có thể đi về một điểm, nhảy vòng tròn giữa vài điểm, hoặc **hỗn loạn**: xê dịch điểm đầu một chút thì về sau khác hẳn. $F(x)=rx(1-x)$ có đủ ba kiểu: $r=2.8$ đi về một số, $r=3.2$ nhảy qua lại hai số, $r=4$ hỗn loạn.
 # Công thức
 - **Tuyến tính hóa**: $L(x)=f(a)+f'(a)(x-a)$.
   ~ Bản đồ thành phố vẽ phẳng dù Trái Đất cong. Trong khoảng gần, đường thẳng thay đường cong vẫn dùng tốt.

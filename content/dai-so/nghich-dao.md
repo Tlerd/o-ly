@@ -32,6 +32,13 @@ Với ma trận vuông $A$ cỡ $n$, các câu sau cùng đúng hoặc cùng sai
 3. $A$ khử được về $I$.
 4. $A\mathbf x=\mathbf b$ có đúng một nghiệm với mọi $\mathbf b$.
 5. $A$ có hạng $n$.
+
+### Dạng rút gọn là duy nhất
+Hai người khử cùng một ma trận theo hai thứ tự khác nhau vẫn ra **cùng một** dạng bậc thang rút gọn $R$. Hơn nữa $R=UA$ với $U$ khả nghịch, và $U$ hiện ra khi khử $[A\,|\,I]$.
+
+Cho phép biến đổi cả **cột** thì mọi ma trận hạng $r$ đưa được về dạng gọn nhất, gọi là **dạng Smith**:
+$$UAV=\begin{bmatrix}I_r&0\\0&0\end{bmatrix}$$
+Nói cách khác, dưới con mắt của phép đổi dòng và đổi cột, ma trận cùng cỡ chỉ khác nhau ở hạng.
 # Công thức
 - **2×2**: $A^{-1}=\dfrac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$ khi $ad-bc\ne0$.
   ~ Ảnh chụp giấy bị nghiêng. Muốn kéo thẳng lại thì phải làm ngược đúng phép đã làm nghiêng nó.

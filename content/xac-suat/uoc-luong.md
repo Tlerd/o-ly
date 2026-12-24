@@ -25,6 +25,14 @@ Với mẫu lớn: gần như không chệch, phương sai gần nhỏ nhất c�
 
 ### Bayes
 Có niềm tin trước về $\theta$ thì kết hợp nó với số liệu. Kết quả là trung bình có trọng số giữa niềm tin cũ và số liệu mới. Số liệu nhiều thì niềm tin cũ mờ dần.
+
+### Hậu nghiệm bằng con số
+Niềm tin ban đầu gọi là phân phối **tiên nghiệm**, niềm tin sau khi có số liệu gọi là **hậu nghiệm**. Hậu nghiệm tỉ lệ với hợp lý nhân tiên nghiệm. Với trung bình của phân phối chuẩn, tiên nghiệm $N(\mu_0,\sigma_0^2)$ cho ước lượng Bayes
+$$\hat\mu=\frac{(\sigma^2/n)\,\mu_0+\sigma_0^2\,\bar x}{\sigma_0^2+\sigma^2/n}$$
+$n$ lớn thì $\sigma^2/n$ nhỏ, và $\hat\mu$ tiến về $\bar x$.
+
+### So hai ước lượng
+Tỉ số $\dfrac{MSE(\hat\Theta_1)}{MSE(\hat\Theta_2)}$ gọi là **hiệu quả tương đối**. Nhỏ hơn 1 thì cái thứ nhất tốt hơn. Trong các ước lượng không chệch, cái có phương sai nhỏ nhất gọi là **MVUE**. Với phân phối chuẩn, $\bar X$ là MVUE của $\mu$.
 # Công thức
 - **Độ chệch**: $E(\hat\Theta)-\theta$; **MSE** $=V(\hat\Theta)+\text{chệch}^2$.
   ~ Hai xạ thủ. Người A bắn chụm nhưng lệch hẳn sang góc, người B quanh tâm nhưng tản mác. Sai tổng cộng gồm cả lệch và tản.
@@ -56,6 +64,14 @@ Có niềm tin trước về $\theta$ thì kết hợp nó với số liệu. K�
   + n=4[1..50] x=10[0..20]
   = \hat\mu=\frac{([[4/n]])\cdot5+1\cdot[[x]]}{1+[[4/n]]}=[[(4/n*5+x)/(1+4/n)]] | $\mu_0=5$, $\sigma_0=1$, $\sigma=2$
   # -1..21 -1..1.5 bare: line 0,0,20,0; dot 5,0 @1; dot x,0 @2; dot (4/n*5+x)/(1+4/n),0.3 @3; text 5,-0.5,'ý kiến cũ' @1; text x,-0.8,'số liệu' @2
+- **Bayes cho trung bình**: $\hat\mu=\dfrac{(\sigma^2/n)\mu_0+\sigma_0^2\bar x}{\sigma_0^2+\sigma^2/n}$.
+  ~ Quán mới có một đánh giá 5 sao. Bạn chưa tin ngay, vì quán thường chỉ khoảng 4 sao. Càng nhiều đánh giá, bạn càng tin con số trung bình của chính quán đó.
+  > \mu_0 | niềm tin trước khi có số liệu
+  > \bar x | số liệu nói gì
+  > \sigma_0^2 | niềm tin cũ lỏng lẻo cỡ nào. Càng lỏng thì càng nghe số liệu
+  + n=4[1..40]
+  = \hat\mu=\frac{\frac1{[[n]]}\cdot4+0.25\cdot5}{0.25+\frac1{[[n]]}}=[[(4/n+1.25)/(0.25+1/n)]] | với $\mu_0=4,\ \bar x=5,\ \sigma=1,\ \sigma_0=0.5$
+  # 0..41 3.8..5.2 [n|sao]: curve (4/x+1.25)/(0.25+1/x); dash 0,4,41,4 @1; dash 0,5,41,5 @2; dot n,(4/n+1.25)/(0.25+1/n) @3
 # Ví dụ
 **Đề.** Thời gian chờ 5 khách: 2, 5, 1, 8, 4 phút, theo phân phối mũ. Tìm $\hat\lambda$ bằng hợp lý cực đại.
 
@@ -117,3 +133,9 @@ Mật độ $f(x)=(\theta+1)x^\theta$, $0<x<1$. Mẫu $0.[[a]],\ 0.[[b]],\ 0.[[c
 v: argmax(t=>3*ln(t+1)+t*ln(a*b*c/1000),-0.99,12)
 k: $\ln L=n\ln(\theta+1)+\theta\sum\ln x_i$.
 s: $\dfrac3{\theta+1}=-\sum\ln x_i=[[-ln(a*b*c/1000)]]$, nên $\hat\theta\approx[[-1-3/ln(a*b*c/1000)]]$.
+? 3 m=40..60 x=62..80 n=4|9|16|25 s=6|10|12 t=2..5
+Trước khi đo, ta tin $\mu\sim N([[m]],[[t]]^2)$. Đo $n=[[n]]$ mẫu với $\sigma=[[s]]$, được $\bar x=[[x]]$. Tìm ước lượng Bayes của $\mu$.
+= (s*s/n*m+t*t*x)/(t*t+s*s/n)
+v: argmin(u=>(u-m)**2/(2*t*t)+n*(u-x)**2/(2*s*s),0,120)
+k: Trung bình có trọng số giữa $\mu_0$ và $\bar x$.
+s: $\sigma^2/n=[[s*s/n]]$, $\sigma_0^2=[[t*t]]$. $\hat\mu\approx[[(s*s/n*m+t*t*x)/(t*t+s*s/n)]]$.

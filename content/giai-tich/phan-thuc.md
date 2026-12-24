@@ -20,6 +20,11 @@ Logarit, lũy thừa âm, arctan. Vì vậy **mọi** phân thức đều tích 
 
 ### Các chiến lược khác
 Bảng tích phân và phần mềm đại số là công cụ hợp lệ. Nhưng phải biết biến đổi bài toán về đúng dạng trong bảng, và phải thử lại bằng đạo hàm. Một số hàm như $e^{-x^2}$ **không có** nguyên hàm viết bằng hàm quen thuộc. Không phải bạn dở.
+
+### Nhân tử bậc hai lặp lại
+Mẫu có $(x^2+bx+c)^2$ không phân tích được thì cần đủ mọi bậc:
+$$\frac{Ax+B}{x^2+bx+c}+\frac{Cx+D}{(x^2+bx+c)^2}$$
+Đếm nhanh để khỏi sót: số hệ số cần tìm luôn bằng bậc của mẫu.
 # Công thức
 - $\displaystyle\int\frac{dx}{x-a}=\ln|x-a|+C$; $\displaystyle\int\frac{dx}{(x-a)^2}=-\frac1{x-a}+C$.
   ~ Hai viên gạch cơ bản. Mọi phân thức đều tháo được thành các viên này rồi tính từng viên.

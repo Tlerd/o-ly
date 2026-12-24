@@ -20,6 +20,11 @@ Giới hạn dưới ra âm thì lấy 0.
 
 ### Hiệu quả của biểu đồ
 Nhìn ARL: khi mọi thứ ổn thì muốn dài (ít báo nhầm), khi có dịch chuyển thì muốn ngắn. Shewhart bắt dịch chuyển lớn rất nhanh, nhưng chậm với dịch nhỏ dưới $1.5\sigma$.
+
+### Biểu đồ NP và giới hạn tự nhiên
+Mẫu luôn cùng cỡ $n$ thì vẽ thẳng **số** sản phẩm lỗi cho dễ hiểu, gọi là biểu đồ **NP**: $n\bar p\pm3\sqrt{n\bar p(1-\bar p)}$.
+
+$\mu\pm3\sigma$ là **giới hạn tự nhiên**: quy trình tự nó trải ra tới đâu. Còn LSL và USL là điều **khách hàng** đòi hỏi. Hai cặp số này không liên quan nhau, và không vẽ chung trên biểu đồ của trung bình mẫu.
 # Công thức
 - **Năng lực**: $C_p=\dfrac{USL-LSL}{6\sigma}$, $C_{pk}=\min\left(\dfrac{USL-\mu}{3\sigma};\dfrac{\mu-LSL}{3\sigma}\right)$.
   ~ Đỗ xe vào nhà: cửa rộng gấp mấy lần xe? Đó là $C_p$. Xe rộng vừa mà đi lệch một bên thì vẫn quẹt, $C_{pk}$ tính cả chuyện lệch.
@@ -44,6 +49,13 @@ Nhìn ARL: khi mọi thứ ổn thì muốn dài (ít báo nhầm), khi có dị
   > \sqrt{\bar c} | Poisson: độ lệch chuẩn là căn của trung bình
   + c=9[1..30]
   = [[c]]\pm3\sqrt{[[c]]}=([[Math.max(0,c-3*sqrt(c))]];\ [[c+3*sqrt(c)]]) | vết mỗi tấm
+- **Biểu đồ NP**: $n\bar p\pm3\sqrt{n\bar p(1-\bar p)}$.
+  ~ Mỗi ngày kiểm 100 cái bánh, bình thường méo khoảng 5 cái. Hôm nay méo 8 cái thì có đáng lo không? Giới hạn này trả lời.
+  > n\bar p | số lỗi trung bình mỗi mẫu
+  > 3\sqrt{n\bar p(1-\bar p)} | ba lần độ dao động của nhị thức
+  + n=100[50..400/50] q=5[1..20]
+  = UCL=[[n*q/100]]+3\sqrt{[[n*q/100*(1-q/100)]]}=[[n*q/100+3*sqrt(n*q/100*(1-q/100))]] | vượt mức này thì đi tìm nguyên nhân
+  = LCL=[[n*q/100-3*sqrt(n*q/100*(1-q/100))<0?0:n*q/100-3*sqrt(n*q/100*(1-q/100))]] | âm thì lấy 0
 # Ví dụ
 **Đề.** Yêu cầu $20\pm0.6$ mm. Quy trình ổn định, $\mu=20.2$, $\sigma=0.15$. Tính chỉ số và lời khuyên.
 
@@ -105,3 +117,9 @@ Thiết bị có $[[k]]$ linh kiện độc lập, mỗi cái đạt nếu nằm
 v: exp(k*ln(I(phi,-z,z)))
 k: Độc lập thì nhân xác suất.
 s: Mỗi cái $[[2*Phi(z)-1]]$. Lũy thừa $[[k]]$: $\approx[[(2*Phi(z)-1)**k]]$.
+? 2 n=100|200|400 q=4..12
+Mỗi mẫu $[[n]]$ sản phẩm, tỉ lệ lỗi trung bình $\bar p=[[q/100]]$. Tìm giới hạn trên của biểu đồ NP.
+= n*q/100+3*sqrt(n*q/100*(1-q/100))
+v: n*(q/100+3*sqrt(q/100*(1-q/100)/n))
+k: $n\bar p+3\sqrt{n\bar p(1-\bar p)}$.
+s: $n\bar p=[[n*q/100]]$. $UCL\approx[[n*q/100+3*sqrt(n*q/100*(1-q/100))]]$.

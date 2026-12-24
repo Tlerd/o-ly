@@ -24,6 +24,11 @@ Với $Ax=b$, $x_i=\dfrac{\det A_i}{\det A}$, trong đó $A_i$ là $A$ có cột
 ### Hai cách tính nhanh bằng tay
 @story sarrus
 @story co-dinh-thuc
+
+### Đa thức qua các điểm cho trước
+Qua $n$ điểm có hoành độ khác nhau, có **đúng một** đa thức bậc không quá $n-1$. Lý do nằm ở định thức Vandermonde:
+$$\det\begin{bmatrix}1&a&a^2\\1&b&b^2\\1&c&c^2\end{bmatrix}=(b-a)(c-a)(c-b)$$
+Các hoành độ khác nhau thì tích này khác 0, nên hệ tìm hệ số luôn có một nghiệm. Đo nhiệt độ ở ba thời điểm là đủ để dựng một parabol và ước lượng các lúc còn lại.
 # Công thức
 - **Cỡ 2**: $\det=ad-bc$.
   ~ Đẩy xiêu một ô gạch vuông. Định thức cho biết ô xiêu đó có diện tích bao nhiêu.
@@ -57,6 +62,13 @@ Với $Ax=b$, $x_i=\dfrac{\det A_i}{\det A}$, trong đó $A_i$ là $A$ có cột
   > \operatorname{adj}A | bảng các định thức nhỏ, lật qua đường chéo
   + d=5[1..9]
   = [[d]]\cdot\frac1{[[d]]}=1 | làm rồi gỡ
+- **Vandermonde**: $\det V=(b-a)(c-a)(c-b)$ với các dòng $1,x,x^2$.
+  ~ Ba điểm đo ở ba giờ **khác nhau** thì xác định đúng một parabol. Đo hai lần cùng một giờ thì thiếu thông tin, và một thừa số bằng 0.
+  > (b-a) | hai lần đo đầu cách nhau bao xa
+  > (c-a) | lần ba cách lần đầu
+  > (c-b) | lần ba cách lần hai
+  + b=2[0..4/0.5] c=3[0..5/0.5]
+  = \det V=([[b]]-1)([[c]]-1)([[c]]-[[b]])=[[(b-1)*(c-1)*(c-b)]] | với $a=1$
 # Ví dụ
 **Đề.** Tính $\det\begin{bmatrix}2&1&3\\0&4&1\\5&0&2\end{bmatrix}$.
 
@@ -124,3 +136,9 @@ Tính diện tích tam giác có đỉnh $(0;0)$, $([[x]];[[y]])$, $([[u]];[[v]]
 v: norm(cross([x,y,0],[u,v,0]))/2
 k: Diện tích tam giác bằng nửa trị tuyệt đối của định thức.
 s: $\dfrac12\left|[[x]]\cdot[[v]]-[[y]]\cdot([[u]])\right|=[[(x*v-y*u)/2]]$.
+? 2 a=-2..1 b=2..4 c=5..7
+Tính $\det\begin{bmatrix}1&[[a]]&[[a*a]]\\1&[[b]]&[[b*b]]\\1&[[c]]&[[c*c]]\end{bmatrix}$.
+= (b-a)*(c-a)*(c-b)
+v: det([[1,a,a*a],[1,b,b*b],[1,c,c*c]])
+k: Định thức Vandermonde: $(b-a)(c-a)(c-b)$.
+s: $[[b-a]]\cdot[[c-a]]\cdot[[c-b]]=[[(b-a)*(c-a)*(c-b)]]$.
