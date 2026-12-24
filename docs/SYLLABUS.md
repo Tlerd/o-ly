@@ -203,47 +203,47 @@ Tệp này do `npm run check` sinh ra.
 ### 8. Khoảng tin cậy
 
 - [x] `xac-suat/khoang-tin-cay` Khoảng tin cậy cho trung bình (8.1, 8.2)
-- [ ] `xac-suat/ktc-phuong-sai` Khoảng tin cậy cho phương sai và tỉ lệ (8.3, 8.4, 8.5)
-- [ ] `xac-suat/bootstrap` Bootstrap, khoảng dự đoán và dung sai (8.6, 8.7)
+- [x] `xac-suat/ktc-phuong-sai` Khoảng tin cậy cho phương sai và tỉ lệ (8.3, 8.4, 8.5)
+- [x] `xac-suat/bootstrap` Bootstrap, khoảng dự đoán và dung sai (8.6, 8.7)
 
 ### 9. Kiểm định một mẫu
 
-- [ ] `xac-suat/kiem-dinh` Logic của kiểm định giả thuyết (9.1)
-- [ ] `xac-suat/kiem-dinh-trung-binh` Kiểm định z, t và kiểm định tương đương (9.2, 9.3, 9.10, 9.11)
-- [ ] `xac-suat/kiem-dinh-phuong-sai` Kiểm định phương sai và tỉ lệ (9.4, 9.5, 9.6)
-- [ ] `xac-suat/khi-binh-phuong` Kiểm định phù hợp và bảng ngẫu nhiên (9.7, 9.8)
-- [ ] `xac-suat/phi-tham-so` Kiểm định phi tham số (9.9)
+- [x] `xac-suat/kiem-dinh` Logic của kiểm định giả thuyết (9.1)
+- [x] `xac-suat/kiem-dinh-trung-binh` Kiểm định z, t và kiểm định tương đương (9.2, 9.3, 9.10, 9.11)
+- [x] `xac-suat/kiem-dinh-phuong-sai` Kiểm định phương sai và tỉ lệ (9.4, 9.5, 9.6)
+- [x] `xac-suat/khi-binh-phuong` Kiểm định phù hợp và bảng ngẫu nhiên (9.7, 9.8)
+- [x] `xac-suat/phi-tham-so` Kiểm định phi tham số (9.9)
 
 ### 10. So sánh hai mẫu
 
-- [ ] `xac-suat/hai-trung-binh` So sánh hai trung bình (10.1, 10.2, 10.3)
-- [ ] `xac-suat/cap-doi` Kiểm định t theo cặp (10.4)
-- [ ] `xac-suat/hai-phuong-sai` So sánh hai phương sai và hai tỉ lệ (10.5, 10.6, 10.7)
+- [x] `xac-suat/hai-trung-binh` So sánh hai trung bình (10.1, 10.2, 10.3)
+- [x] `xac-suat/cap-doi` Kiểm định t theo cặp (10.4)
+- [x] `xac-suat/hai-phuong-sai` So sánh hai phương sai và hai tỉ lệ (10.5, 10.6, 10.7)
 
 ### 11. Hồi quy đơn
 
-- [ ] `xac-suat/hoi-quy` Hồi quy tuyến tính đơn (11.1, 11.2, 11.3)
-- [ ] `xac-suat/suy-dien-hoi-quy` Kiểm định và dự đoán trong hồi quy (11.4-11.7)
-- [ ] `xac-suat/tuong-quan-logistic` Tương quan, biến đổi và hồi quy logistic (11.8, 11.9, 11.10)
+- [x] `xac-suat/hoi-quy` Hồi quy tuyến tính đơn (11.1, 11.2, 11.3)
+- [x] `xac-suat/suy-dien-hoi-quy` Kiểm định và dự đoán trong hồi quy (11.4-11.7)
+- [x] `xac-suat/tuong-quan-logistic` Tương quan, biến đổi và hồi quy logistic (11.8, 11.9, 11.10)
 
 ### 12. Hồi quy bội
 
-- [ ] `xac-suat/hoi-quy-boi` Hồi quy bội (12.1-12.4)
-- [ ] `xac-suat/chan-doan-hoi-quy` Kiểm tra và xây dựng mô hình (12.5, 12.6)
+- [x] `xac-suat/hoi-quy-boi` Hồi quy bội (12.1-12.4)
+- [x] `xac-suat/chan-doan-hoi-quy` Kiểm tra và xây dựng mô hình (12.5, 12.6)
 
 ### 13. Thí nghiệm một yếu tố
 
-- [ ] `xac-suat/anova` Phân tích phương sai một yếu tố (13.1, 13.2)
-- [ ] `xac-suat/khoi-ngau-nhien` Hiệu ứng ngẫu nhiên và khối ngẫu nhiên (13.3, 13.4)
+- [x] `xac-suat/anova` Phân tích phương sai một yếu tố (13.1, 13.2)
+- [x] `xac-suat/khoi-ngau-nhien` Hiệu ứng ngẫu nhiên và khối ngẫu nhiên (13.3, 13.4)
 
 ### 14. Thí nghiệm nhiều yếu tố
 
-- [ ] `xac-suat/hai-yeu-to` Thí nghiệm hai yếu tố và tương tác (14.1-14.4)
-- [ ] `xac-suat/giai-thua-2k` Thiết kế 2^k, khối và thiết kế phân số (14.5, 14.6, 14.7)
-- [ ] `xac-suat/mat-dap-ung` Phương pháp mặt đáp ứng (14.8)
+- [x] `xac-suat/hai-yeu-to` Thí nghiệm hai yếu tố và tương tác (14.1-14.4)
+- [x] `xac-suat/giai-thua-2k` Thiết kế 2^k, khối và thiết kế phân số (14.5, 14.6, 14.7)
+- [x] `xac-suat/mat-dap-ung` Phương pháp mặt đáp ứng (14.8)
 
 ### 15. Kiểm soát chất lượng
 
-- [ ] `xac-suat/bieu-do-kiem-soat` Biểu đồ kiểm soát (15.1-15.4)
-- [ ] `xac-suat/nang-luc-quy-trinh` Năng lực quy trình và biểu đồ thuộc tính (15.5, 15.6, 15.7)
-- [ ] `xac-suat/cusum-ewma` CUSUM, EWMA và lý thuyết quyết định (15.8-15.11)
+- [x] `xac-suat/bieu-do-kiem-soat` Biểu đồ kiểm soát (15.1-15.4)
+- [x] `xac-suat/nang-luc-quy-trinh` Năng lực quy trình và biểu đồ thuộc tính (15.5, 15.6, 15.7)
+- [x] `xac-suat/cusum-ewma` CUSUM, EWMA và lý thuyết quyết định (15.8-15.11)

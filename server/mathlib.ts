@@ -225,5 +225,5 @@ export const range = (a: number, b: number, s = 1) => { const r: number[] = []; 
 
 export const pi = Math.PI, E = Math.E, inf = Infinity;
 export const ln = Math.log, sec = (x: number) => 1 / Math.cos(x), csc = (x: number) => 1 / Math.sin(x), cot = (x: number) => 1 / Math.tan(x);
-export const { sin, cos, tan, asin, acos, atan, atan2, sinh, cosh, tanh, asinh, acosh, exp, sqrt, cbrt, abs, floor, ceil, round, sign, log10, log2, hypot } = Math;
+export const { sin, cos, tan, asin, acos, atan, atan2, sinh, cosh, tanh, asinh, acosh, atanh, exp, sqrt, cbrt, abs, floor, ceil, round, sign, log10, log2, hypot } = Math;
 export const near = (a: number, b: number, tol = 1e-6) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(b));
