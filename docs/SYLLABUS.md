@@ -45,28 +45,28 @@ Tệp này do `npm run check` sinh ra.
 
 ### 6. Ứng dụng tích phân
 
-- [ ] `giai-tich/dien-tich` Diện tích giữa hai đường cong (T1: 6.1; T2: 2.1)
-- [ ] `giai-tich/the-tich-lat-cat` Thể tích bằng lát cắt (T1: 6.2; T2: 2.2)
-- [ ] `giai-tich/the-tich-vo-tru` Thể tích bằng vỏ trụ (T1: 6.3; T2: 2.3)
-- [ ] `giai-tich/do-dai-cung` Độ dài cung và diện tích mặt tròn xoay (T1: 6.4; T2: 2.4)
-- [ ] `giai-tich/ung-dung-vat-ly` Khối lượng, công và áp lực nước (T1: 6.5; T2: 2.5)
-- [ ] `giai-tich/trong-tam` Mômen và trọng tâm (T1: 6.6; T2: 2.6)
-- [ ] `giai-tich/tang-truong` Tăng trưởng, phân rã và hàm hyperbolic (T1: 6.7, 6.8, 6.9; T2: 2.7, 2.8, 2.9)
+- [x] `giai-tich/dien-tich` Diện tích giữa hai đường cong (T1: 6.1; T2: 2.1)
+- [x] `giai-tich/the-tich-lat-cat` Thể tích bằng lát cắt (T1: 6.2; T2: 2.2)
+- [x] `giai-tich/the-tich-vo-tru` Thể tích bằng vỏ trụ (T1: 6.3; T2: 2.3)
+- [x] `giai-tich/do-dai-cung` Độ dài cung và diện tích mặt tròn xoay (T1: 6.4; T2: 2.4)
+- [x] `giai-tich/ung-dung-vat-ly` Khối lượng, công và áp lực nước (T1: 6.5; T2: 2.5)
+- [x] `giai-tich/trong-tam` Mômen và trọng tâm (T1: 6.6; T2: 2.6)
+- [x] `giai-tich/tang-truong` Tăng trưởng, phân rã và hàm hyperbolic (T1: 6.7, 6.8, 6.9; T2: 2.7, 2.8, 2.9)
 
 ### 7. Kỹ thuật tính tích phân
 
-- [ ] `giai-tich/tung-phan` Tích phân từng phần (T2: 3.1)
-- [ ] `giai-tich/tich-phan-luong-giac` Tích phân lượng giác và thế lượng giác (T2: 3.2, 3.3)
-- [ ] `giai-tich/phan-thuc` Phân thức đơn giản và các chiến lược khác (T2: 3.4, 3.5)
-- [ ] `giai-tich/tich-phan-so` Tính tích phân bằng số (T2: 3.6)
-- [ ] `giai-tich/tich-phan-suy-rong` Tích phân suy rộng (T2: 3.7)
+- [x] `giai-tich/tung-phan` Tích phân từng phần (T2: 3.1)
+- [x] `giai-tich/tich-phan-luong-giac` Tích phân lượng giác và thế lượng giác (T2: 3.2, 3.3)
+- [x] `giai-tich/phan-thuc` Phân thức đơn giản và các chiến lược khác (T2: 3.4, 3.5)
+- [x] `giai-tich/tich-phan-so` Tính tích phân bằng số (T2: 3.6)
+- [x] `giai-tich/tich-phan-suy-rong` Tích phân suy rộng (T2: 3.7)
 
 ### 8. Phương trình vi phân
 
-- [ ] `giai-tich/truong-huong` Phương trình vi phân, trường hướng, Euler (T2: 4.1, 4.2)
-- [ ] `giai-tich/tach-bien` Phương trình tách biến (T2: 4.3)
-- [ ] `giai-tich/logistic` Phương trình logistic (T2: 4.4)
-- [ ] `giai-tich/tuyen-tinh-cap-1` Phương trình tuyến tính cấp một (T2: 4.5)
+- [x] `giai-tich/truong-huong` Phương trình vi phân, trường hướng, Euler (T2: 4.1, 4.2)
+- [x] `giai-tich/tach-bien` Phương trình tách biến (T2: 4.3)
+- [x] `giai-tich/logistic` Phương trình logistic (T2: 4.4)
+- [x] `giai-tich/tuyen-tinh-cap-1` Phương trình tuyến tính cấp một (T2: 4.5)
 
 ### 9. Dãy và chuỗi
 
