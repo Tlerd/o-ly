@@ -139,7 +139,7 @@ export function eig(a: M): number[] {
   }
   const c = (x: number) => det(a.map((r, i) => r.map((v, j) => v - (i === j ? x : 0))));
   const R = 1.0137 + Math.max(...a.map((r) => r.reduce((s, x) => s + Math.abs(x), 0))), out: number[] = [];
-  for (let i = 0, N = 4000; i < N; i++) {
+  for (let i = 0, N = 4001; i < N; i++) {
     const x = -R + (2 * R * i) / N, y = -R + (2 * R * (i + 1)) / N;
     if (c(x) * c(y) < 0) out.push(root(c, x, y));
   }

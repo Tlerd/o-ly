@@ -23,15 +23,15 @@ Tệp này do `npm run check` sinh ra.
 - [x] `giai-tich/quy-tac-dao-ham` Quy tắc đạo hàm và hàm lượng giác (T1: 3.3, 3.5)
 - [x] `giai-tich/toc-do` Đạo hàm là tốc độ thay đổi (T1: 3.4)
 - [x] `giai-tich/quy-tac-xich` Quy tắc hàm hợp (chain rule) (T1: 3.6)
-- [ ] `giai-tich/dao-ham-an` Đạo hàm hàm ngược và hàm ẩn (T1: 3.7, 3.8)
-- [ ] `giai-tich/dao-ham-mu-log` Đạo hàm hàm mũ và logarit (T1: 3.9)
+- [x] `giai-tich/dao-ham-an` Đạo hàm hàm ngược và hàm ẩn (T1: 3.7, 3.8)
+- [x] `giai-tich/dao-ham-mu-log` Đạo hàm hàm mũ và logarit (T1: 3.9)
 
 ### 4. Ứng dụng đạo hàm
 
-- [ ] `giai-tich/toc-do-lien-quan` Các tốc độ liên quan (T1: 4.1)
-- [ ] `giai-tich/xap-xi-newton` Xấp xỉ tuyến tính và phương pháp Newton (T1: 4.2, 4.9)
-- [ ] `giai-tich/cuc-tri` Cực trị và định lý giá trị trung bình (T1: 4.3, 4.4)
-- [ ] `giai-tich/hinh-dang-do-thi` Hình dạng đồ thị và tiệm cận (T1: 4.5, 4.6)
+- [x] `giai-tich/toc-do-lien-quan` Các tốc độ liên quan (T1: 4.1)
+- [x] `giai-tich/xap-xi-newton` Xấp xỉ tuyến tính và phương pháp Newton (T1: 4.2, 4.9)
+- [x] `giai-tich/cuc-tri` Cực trị và định lý giá trị trung bình (T1: 4.3, 4.4)
+- [x] `giai-tich/hinh-dang-do-thi` Hình dạng đồ thị và tiệm cận (T1: 4.5, 4.6)
 - [ ] `giai-tich/toi-uu` Bài toán tối ưu (T1: 4.7)
 - [ ] `giai-tich/lhopital` Quy tắc L'Hôpital (T1: 4.8)
 - [ ] `giai-tich/nguyen-ham` Nguyên hàm (T1: 4.10)
@@ -105,15 +105,15 @@ Tệp này do `npm run check` sinh ra.
 
 ### 3. Định thức và chéo hóa
 
-- [ ] `dai-so/dinh-thuc` Định thức (3.1, 3.2, 3.6)
-- [ ] `dai-so/tri-rieng` Trị riêng, vectơ riêng và chéo hóa (3.3)
-- [ ] `dai-so/truy-hoi` Dãy truy hồi và hệ phương trình vi phân (3.4, 3.5)
+- [x] `dai-so/dinh-thuc` Định thức (3.1, 3.2, 3.6)
+- [x] `dai-so/tri-rieng` Trị riêng, vectơ riêng và chéo hóa (3.3)
+- [x] `dai-so/truy-hoi` Dãy truy hồi và hệ phương trình vi phân (3.4, 3.5)
 
 ### 4. Hình học vectơ
 
-- [ ] `dai-so/vecto-duong-thang` Vectơ và đường thẳng (4.1)
-- [ ] `dai-so/mat-phang` Phép chiếu, mặt phẳng và tích có hướng (4.2, 4.3)
-- [ ] `dai-so/do-hoa` Toán tử trên không gian và đồ họa máy tính (4.4, 4.5)
+- [x] `dai-so/vecto-duong-thang` Vectơ và đường thẳng (4.1)
+- [x] `dai-so/mat-phang` Phép chiếu, mặt phẳng và tích có hướng (4.2, 4.3)
+- [x] `dai-so/do-hoa` Toán tử trên không gian và đồ họa máy tính (4.4, 4.5)
 
 ### 5. Không gian Rn
 
@@ -174,19 +174,19 @@ Tệp này do `npm run check` sinh ra.
 
 - [x] `xac-suat/bien-roi-rac` Phân phối, kỳ vọng và phương sai (3.1-3.4)
 - [x] `xac-suat/nhi-thuc` Phân phối đều rời rạc và nhị thức (3.5, 3.6)
-- [ ] `xac-suat/hinh-hoc-sieu-boi` Phân phối hình học, nhị thức âm, siêu bội (3.7, 3.8)
+- [x] `xac-suat/hinh-hoc-sieu-boi` Phân phối hình học, nhị thức âm, siêu bội (3.7, 3.8)
 - [x] `xac-suat/poisson` Phân phối Poisson (3.9)
 
 ### 4. Biến ngẫu nhiên liên tục
 
-- [ ] `xac-suat/bien-lien-tuc` Mật độ, phân phối tích lũy và phân phối đều (4.1-4.5)
-- [ ] `xac-suat/chuan` Phân phối chuẩn và xấp xỉ chuẩn (4.6, 4.7)
-- [ ] `xac-suat/mu-gamma` Phân phối mũ, Erlang và Gamma (4.8, 4.9)
-- [ ] `xac-suat/weibull` Weibull, lognormal và Beta (4.10, 4.11, 4.12)
+- [x] `xac-suat/bien-lien-tuc` Mật độ, phân phối tích lũy và phân phối đều (4.1-4.5)
+- [x] `xac-suat/chuan` Phân phối chuẩn và xấp xỉ chuẩn (4.6, 4.7)
+- [x] `xac-suat/mu-gamma` Phân phối mũ, Erlang và Gamma (4.8, 4.9)
+- [x] `xac-suat/weibull` Weibull, lognormal và Beta (4.10, 4.11, 4.12)
 
 ### 5. Phân phối đồng thời
 
-- [ ] `xac-suat/dong-thoi` Phân phối đồng thời, hiệp phương sai, tương quan (5.1, 5.2)
+- [x] `xac-suat/dong-thoi` Phân phối đồng thời, hiệp phương sai, tương quan (5.1, 5.2)
 - [ ] `xac-suat/to-hop-bien` Phân phối đa thức, chuẩn hai chiều, tổ hợp tuyến tính (5.3, 5.4)
 - [ ] `xac-suat/ham-cua-bien` Hàm của biến ngẫu nhiên và hàm sinh mômen (5.5, 5.6)
 
