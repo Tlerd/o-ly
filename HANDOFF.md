@@ -10,13 +10,28 @@ Repo public: https://github.com/Tlerd/o-ly (người dùng yêu cầu tạo và 
 - `scripts/check.ts`: kiểm tra nội dung, tính lại đáp án, sinh `docs/SYLLABUS.md`.
 - Text sách ở `sources/*.txt` (không commit). Công thức calc1/calc2 là ảnh: render trang bằng `pypdfium2`.
 
-## Đang dở
-- FE đã viết `web/src/{main,Quiz,ui,api,expr}` và `style.css`, CHƯA build, CHƯA mở thử.
-- Thiếu `web/src/sims/index.tsx`, nên FE chưa build được. `ui.tsx` cần default export nhận `{id, config}`.
-  Registry phải có mỗi sim ở thụt lề 2 dấu cách, dạng `  'id': {`, vì `check.ts` đọc theo mẫu đó. Cần sim `hero` (tiếp tuyến kéo được, trang đầu).
+- FE build được, trang đầu và 43 mô phỏng đã xem trên trình duyệt. `web/src/sims/`: `plot.ts` (vẽ 2D), `three.ts` (3D), `index.tsx` (danh mục, khung điều khiển).
+- Trang `/bang` hiện mọi mô phỏng cùng lúc: dùng để kiểm tra nhanh sau khi sửa.
+
+## Cách dùng mô phỏng trong bài
+`@sim <id> {json}`: khóa trùng tên thanh trượt hay ô nhập thì đặt giá trị đầu. Khóa chung: `title`, `view:[x0,x1,y0,y1]`, `hide:["k"]`, `range:{"k":[min,max]}`.
+`graph` nhận `f:[...]`, `names`, `params:{"a":["nhãn",min,max,bước,đầu]}`. `dist` nhận `kind`, `from`, `to`. `surface` nhận `f`, `r`, `scale`, `params`.
+
+## Tiến độ bài
+2026-12-24: 27/129 bài, `npm run check` đạt. Mỗi bài đã mở trên trình duyệt: không lỗi KaTeX, không lỗi mô phỏng, không tràn ngang.
+Bài kế tiếp: `giai-tich/dao-ham-an`, `dai-so/dinh-thuc`, `xac-suat/hinh-hoc-sieu-boi`.
+Chưa commit: người dùng tự quyết định.
+Danh sách bài đã xong: ô đã tick trong `docs/SYLLABUS.md` (tệp do `npm run check` sinh ra). Bài kế tiếp là bài chưa tick đầu tiên của mỗi môn.
+Bài mẫu để theo giọng văn và độ dài: `content/dai-so/khu-gauss.md`, `content/giai-tich/gioi-han.md`.
+
+## Bẫy đã gặp
+- `[[...]]` trong lời văn không chứa được mảng có `]]` ở giữa. Đặt biến phụ `r:=...` rồi in `[[r]]`.
+- Viết 3 bài một lượt bằng heredoc rồi chạy check: tốn khoảng 2% hạn mức 5 giờ.
+- Tham số trong một câu chỉ là `a=2..5`, `a=1|2|3` hoặc `b:=biểu_thức_không_dấu_cách`. Không có dạng `a+2..5`.
+- `min`, `max` trong `v:` là cực trị của hàm trên đoạn, không phải `Math.min`.
+- Sau khi sửa `web/`, chạy `npx vite build`; server đang chạy tự lấy bản mới.
 
 ## Việc tiếp theo
-1. Khung mô phỏng 2D (canvas) và 3D (three.js), sim `hero`; build; mở trình duyệt.
-2. Viết 129 bài, xen kẽ ba môn theo thứ tự chương. Thêm sim khi bài cần.
-3. Video cho phần khó (quay canvas bằng MediaRecorder, máy không có ffmpeg).
-4. Kiểm tra trên trình duyệt, điện thoại; README cách chạy.
+1. Viết bài, xen kẽ ba môn theo thứ tự chương (xem `docs/SYLLABUS.md`). Thêm sim khi bài cần.
+2. Video cho phần khó (quay canvas bằng MediaRecorder, máy không có ffmpeg).
+3. Kiểm tra trên trình duyệt, điện thoại; README cách chạy.

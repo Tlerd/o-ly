@@ -12,7 +12,7 @@ const errors: string[] = [];
 let questions = 0, ready = 0, md = '# Danh sách bài\n\nTệp này do `npm run check` sinh ra.\n';
 
 const math = (where: string, text: string) => {
-  const t = text.replace(/`[^`]*`/g, '');
+  const t = text.replace(/^@(sim|video) .*$/gm, '').replace(/`[^`]*`/g, '');
   for (const m of t.matchAll(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g))
     try { katex.renderToString(m[1] ?? m[2], { throwOnError: true, strict: 'ignore' }); } catch (e: any) { errors.push(`${where}: KaTeX: ${e.message.slice(0, 140)}`); }
   if (((t.replace(/\\\$/g, '').match(/\$/g) ?? []).length) % 2) errors.push(`${where}: lẻ dấu $`);

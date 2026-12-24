@@ -12,7 +12,7 @@ const app = createApp(db);
 const dist = join(ROOT, 'dist');
 if (existsSync(dist)) {
   app.use('*', serveStatic({ root: relative(process.cwd(), dist) || '.' }));
-  const page = readFileSync(join(dist, 'index.html'), 'utf8');
-  app.get('*', (c) => c.html(page));
+  // Read per request: a rebuild changes the hashed asset names while the server runs.
+  app.get('*', (c) => c.html(readFileSync(join(dist, 'index.html'), 'utf8')));
 }
 serve({ fetch: app.fetch, port, hostname }, () => console.log(`Ô Ly chạy tại http://localhost:${port}`));

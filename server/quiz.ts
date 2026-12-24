@@ -41,7 +41,7 @@ export function parseQuestions(text: string): Spec[] {
       const [, k, v] = m;
       if (k === 'k') { q.know = v; field = 'know'; }
       else if (k === 's') { q.solution = v; field = 'solution'; }
-      else { q[({ if: 'cond', v: 'verify', u: 'unit', l: 'labels', a: 'pretty' } as const)[k as 'v']] = v as never; field = null; }
+      else { q[({ if: 'cond', v: 'verify', u: 'unit', l: 'labels', a: 'pretty' } as const)[k as 'v']] = v as never; if (k !== 'if') field = null; }
     } else if (field === 'stem' || field === 'know' || field === 'solution') q[field] += (q[field] ? '\n' : '') + line;
     else if (line.trim()) throw new Error('Dòng không hiểu: ' + line);
   }
@@ -91,7 +91,7 @@ const order = (q: Spec, seed: number) => {
 export function show(q: Spec, seed: number): Shown {
   const env = instantiate(q, seed), base = { kind: q.kind, level: q.level, stem: fill(q.stem, env) };
   if (q.kind === 'mc') return { ...base, options: order(q, seed).map((i) => fill(q.options[i].text, env)) };
-  return { ...base, blanks: parts(q.answer!).length, labels: q.labels ? parts(q.labels) : undefined, unit: q.unit };
+  return { ...base, blanks: parts(q.answer!).length, labels: q.labels ? parts(fill(q.labels, env)) : undefined, unit: q.unit };
 }
 export const answers = (q: Spec, seed: number): number[] => { const env = instantiate(q, seed); return parts(q.answer!).map((e) => evaluate(e, env)); };
 
@@ -137,7 +137,7 @@ export function grade(q: Spec, seed: number, given: string[]): Graded {
     const o = order(q, seed), right = o.findIndex((i) => q.options[i].right);
     return { correct: given[0] !== '' && Number(given[0]) === right, know, solution, answer: fill(q.options[o[right]].text, env), right };
   }
-  const want = answers(q, seed), labels = q.labels ? parts(q.labels) : [];
+  const want = answers(q, seed), labels = q.labels ? parts(fill(q.labels, env)) : [];
   const answer = q.pretty ? fill(q.pretty, env) : want.map((x, i) => `${labels[i] ? labels[i] + ' ' : ''}$${Number.isInteger(x) ? x : fmt(x)}$`).join(', ') + (q.unit ? ' ' + q.unit : '');
   return { correct: want.every((w, i) => closeEnough(parseNumber(given[i] ?? ''), w)), know, solution, answer };
 }

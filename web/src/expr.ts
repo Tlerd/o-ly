@@ -5,7 +5,8 @@ const FN: Record<string, (x: number) => number> = { sin: Math.sin, cos: Math.cos
 const FN_NAMES = Object.keys(FN).sort((a, b) => b.length - a.length);
 
 export function compile(src: string): Node {
-  const s = src.replace(/\s+/g, '').replace(/\*\*/g, '^').replace(/π/g, 'pi').replace(/(\d),(\d)/g, '$1.$2');
+  // "a sin(x)" is a times sin(x), not asin(x).
+  const s = src.replace(/(^|[^a-z])([a-z])\s+(?=[a-z(\d])/gi, '$1$2*').replace(/\s+/g, '').replace(/\*\*/g, '^').replace(/π/g, 'pi').replace(/(\d),(\d)/g, '$1.$2');
   let i = 0;
   const fail = (): never => { throw new Error(`Không hiểu công thức ở vị trí ${i + 1}.`); };
   const eat = (c: string) => (s[i] === c ? (i++, true) : false);

@@ -6,23 +6,23 @@ Tệp này do `npm run check` sinh ra.
 
 ### 1. Hàm số
 
-- [ ] `giai-tich/ham-so` Hàm số và các họ hàm quen thuộc (T1: 1.1, 1.2)
-- [ ] `giai-tich/luong-giac` Hàm lượng giác (T1: 1.3)
-- [ ] `giai-tich/mu-log` Hàm ngược, hàm mũ, logarit (T1: 1.4, 1.5)
+- [x] `giai-tich/ham-so` Hàm số và các họ hàm quen thuộc (T1: 1.1, 1.2)
+- [x] `giai-tich/luong-giac` Hàm lượng giác (T1: 1.3)
+- [x] `giai-tich/mu-log` Hàm ngược, hàm mũ, logarit (T1: 1.4, 1.5)
 
 ### 2. Giới hạn
 
-- [ ] `giai-tich/gioi-han` Ý tưởng giới hạn (T1: 2.1, 2.2)
-- [ ] `giai-tich/quy-tac-gioi-han` Các quy tắc tính giới hạn (T1: 2.3)
-- [ ] `giai-tich/lien-tuc` Hàm liên tục (T1: 2.4)
-- [ ] `giai-tich/epsilon-delta` Định nghĩa chặt chẽ epsilon và delta (T1: 2.5)
+- [x] `giai-tich/gioi-han` Ý tưởng giới hạn (T1: 2.1, 2.2)
+- [x] `giai-tich/quy-tac-gioi-han` Các quy tắc tính giới hạn (T1: 2.3)
+- [x] `giai-tich/lien-tuc` Hàm liên tục (T1: 2.4)
+- [x] `giai-tich/epsilon-delta` Định nghĩa chặt chẽ epsilon và delta (T1: 2.5)
 
 ### 3. Đạo hàm
 
-- [ ] `giai-tich/dao-ham` Đạo hàm là gì (T1: 3.1, 3.2)
-- [ ] `giai-tich/quy-tac-dao-ham` Quy tắc đạo hàm và hàm lượng giác (T1: 3.3, 3.5)
-- [ ] `giai-tich/toc-do` Đạo hàm là tốc độ thay đổi (T1: 3.4)
-- [ ] `giai-tich/quy-tac-xich` Quy tắc hàm hợp (chain rule) (T1: 3.6)
+- [x] `giai-tich/dao-ham` Đạo hàm là gì (T1: 3.1, 3.2)
+- [x] `giai-tich/quy-tac-dao-ham` Quy tắc đạo hàm và hàm lượng giác (T1: 3.3, 3.5)
+- [x] `giai-tich/toc-do` Đạo hàm là tốc độ thay đổi (T1: 3.4)
+- [x] `giai-tich/quy-tac-xich` Quy tắc hàm hợp (chain rule) (T1: 3.6)
 - [ ] `giai-tich/dao-ham-an` Đạo hàm hàm ngược và hàm ẩn (T1: 3.7, 3.8)
 - [ ] `giai-tich/dao-ham-mu-log` Đạo hàm hàm mũ và logarit (T1: 3.9)
 
@@ -90,18 +90,18 @@ Tệp này do `npm run check` sinh ra.
 
 ### 1. Hệ phương trình tuyến tính
 
-- [ ] `dai-so/khu-gauss` Hệ phương trình và khử Gauss (1.1, 1.2)
-- [ ] `dai-so/thuan-nhat` Hệ thuần nhất (1.3)
-- [ ] `dai-so/ung-dung-he` Mạng giao thông, mạch điện, phản ứng hóa học (1.4, 1.5, 1.6)
+- [x] `dai-so/khu-gauss` Hệ phương trình và khử Gauss (1.1, 1.2)
+- [x] `dai-so/thuan-nhat` Hệ thuần nhất (1.3)
+- [x] `dai-so/ung-dung-he` Mạng giao thông, mạch điện, phản ứng hóa học (1.4, 1.5, 1.6)
 
 ### 2. Đại số ma trận
 
-- [ ] `dai-so/ma-tran` Ma trận và tích ma trận với vectơ (2.1, 2.2)
-- [ ] `dai-so/nhan-ma-tran` Nhân hai ma trận (2.3)
-- [ ] `dai-so/nghich-dao` Ma trận nghịch đảo và ma trận sơ cấp (2.4, 2.5)
-- [ ] `dai-so/bien-doi-tuyen-tinh` Biến đổi tuyến tính (2.6)
-- [ ] `dai-so/lu` Phân tích LU (2.7)
-- [ ] `dai-so/leontief-markov` Mô hình kinh tế Leontief và xích Markov (2.8, 2.9)
+- [x] `dai-so/ma-tran` Ma trận và tích ma trận với vectơ (2.1, 2.2)
+- [x] `dai-so/nhan-ma-tran` Nhân hai ma trận (2.3)
+- [x] `dai-so/nghich-dao` Ma trận nghịch đảo và ma trận sơ cấp (2.4, 2.5)
+- [x] `dai-so/bien-doi-tuyen-tinh` Biến đổi tuyến tính (2.6)
+- [x] `dai-so/lu` Phân tích LU (2.7)
+- [x] `dai-so/leontief-markov` Mô hình kinh tế Leontief và xích Markov (2.8, 2.9)
 
 ### 3. Định thức và chéo hóa
 
@@ -162,20 +162,20 @@ Tệp này do `npm run check` sinh ra.
 
 ### 1. Thống kê để làm gì
 
-- [ ] `xac-suat/vai-tro-thong-ke` Tư duy thống kê và thu thập dữ liệu (1.1-1.4)
+- [x] `xac-suat/vai-tro-thong-ke` Tư duy thống kê và thu thập dữ liệu (1.1-1.4)
 
 ### 2. Xác suất
 
-- [ ] `xac-suat/bien-co` Biến cố, đếm và quy tắc cộng (2.1, 2.2, 2.3)
-- [ ] `xac-suat/co-dieu-kien` Xác suất có điều kiện và độc lập (2.4, 2.5, 2.6)
-- [ ] `xac-suat/bayes` Định lý Bayes và biến ngẫu nhiên (2.7, 2.8)
+- [x] `xac-suat/bien-co` Biến cố, đếm và quy tắc cộng (2.1, 2.2, 2.3)
+- [x] `xac-suat/co-dieu-kien` Xác suất có điều kiện và độc lập (2.4, 2.5, 2.6)
+- [x] `xac-suat/bayes` Định lý Bayes và biến ngẫu nhiên (2.7, 2.8)
 
 ### 3. Biến ngẫu nhiên rời rạc
 
-- [ ] `xac-suat/bien-roi-rac` Phân phối, kỳ vọng và phương sai (3.1-3.4)
-- [ ] `xac-suat/nhi-thuc` Phân phối đều rời rạc và nhị thức (3.5, 3.6)
+- [x] `xac-suat/bien-roi-rac` Phân phối, kỳ vọng và phương sai (3.1-3.4)
+- [x] `xac-suat/nhi-thuc` Phân phối đều rời rạc và nhị thức (3.5, 3.6)
 - [ ] `xac-suat/hinh-hoc-sieu-boi` Phân phối hình học, nhị thức âm, siêu bội (3.7, 3.8)
-- [ ] `xac-suat/poisson` Phân phối Poisson (3.9)
+- [x] `xac-suat/poisson` Phân phối Poisson (3.9)
 
 ### 4. Biến ngẫu nhiên liên tục
 

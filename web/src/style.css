@@ -74,7 +74,7 @@ footer { padding: 2rem clamp(1rem, 4vw, 3rem); margin-top: 4rem; color: var(--so
 .board select { background: var(--board-2); border-color: var(--yellow); color: var(--chalk); grid-column: 1 / -1; }
 .board button { border-color: var(--chalk); color: var(--chalk); } .board button:hover:not(:disabled) { background: #22604F; }
 .board .buttons { display: flex; flex-wrap: wrap; gap: .5rem; grid-column: 1 / -1; } .board .bad { color: #FFB3A7; grid-column: 1 / -1; }
-.hero .board { margin: 0; border-width: 0 0 10px; border-radius: 0; } .hero .top { padding: clamp(1.2rem, 4vw, 3rem) clamp(1rem, 6vw, 6rem) 0; } .hero .board .top h3 { font-size: clamp(2.2rem, 6vw, 4.6rem); letter-spacing: -.03em; line-height: 1; max-width: 12em; }
+.hero .board { margin: 0; border-width: 0 0 10px; border-radius: 0; } .hero .top { padding: clamp(1.2rem, 4vw, 3rem) clamp(1rem, 6vw, 6rem) 0; } .hero .board .top h1 { color: var(--chalk); margin: 0; font-size: clamp(2.2rem, 6vw, 4.6rem); letter-spacing: -.03em; line-height: 1; max-width: 12em; }
 .hero .readout { padding: .6rem clamp(1rem, 6vw, 6rem); font-size: 1.2rem; }
 
 .paper { background: var(--cells), #fff; border-left: 3px solid var(--red); margin-top: 3rem; padding: 32px clamp(.8rem, 3vw, 2rem); }
@@ -95,3 +95,4 @@ footer { padding: 2rem clamp(1rem, 4vw, 3rem); margin-top: 4rem; color: var(--so
 @media (max-width: 60rem) { .lesson { grid-template-columns: minmax(0, 1fr); } .toc { position: static; max-height: none; margin-bottom: 1.5rem; } .toc .here { display: none; } }
 @media (max-width: 40rem) { header { position: static; } .search, .search input { width: 100%; } .page, .lesson { padding-top: 1.5rem; } .board { margin-inline: -.6rem; border-width: 5px; } .hero .board { margin: 0; } .book { aspect-ratio: auto; padding-block: 2.5rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.board-page .board { max-width: 46rem; }
