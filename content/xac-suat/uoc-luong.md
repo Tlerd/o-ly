@@ -1,0 +1,90 @@
+time: 30
+# Hình dung
+Hai người ném phi tiêu. Người thứ nhất ném chụm nhưng luôn lệch sang trái. Người thứ hai ném tỏa quanh hồng tâm. Ai giỏi hơn?
+Mỗi công thức ước lượng là một người ném. **Độ chệch** là khoảng lệch của cụm so với tâm. **Phương sai** là độ tỏa. Người giỏi cần cả hai nhỏ.
+@sim graph {"f":["x^7 (1-x)^3 * 450"],"names":["L(p)"],"view":[-0.05,1.05,-0.15,1.3],"x":0.7,"title":"Tung 10 lần được 7 ngửa: hợp lý nhất khi p = 0.7"}
+# Bài giảng
+### Không chệch
+$\hat\Theta$ không chệch khi $E(\hat\Theta)=\theta$: ném vô số lần thì trung bình rơi đúng tâm. $\bar X$ không chệch cho $\mu$. $S^2$ chia $n-1$ không chệch cho $\sigma^2$.
+
+### Sai số bình phương trung bình
+$$MSE(\hat\Theta)=V(\hat\Theta)+(\text{độ chệch})^2$$
+Đôi khi chấp nhận chệch một chút để đổi lấy phương sai nhỏ hơn nhiều là món hời.
+
+### Phương pháp mômen
+Cho mômen của mẫu bằng mômen của mô hình rồi giải. Phân phối mũ có trung bình $\dfrac1\lambda$, vậy $\hat\lambda=\dfrac1{\bar x}$. Nhanh, dễ, đôi khi kém chính xác.
+
+### Hợp lý cực đại
+Hỏi ngược: "với giá trị $\theta$ nào thì số liệu ta **đã thấy** dễ xảy ra nhất?" Viết xác suất của toàn bộ mẫu thành hàm của $\theta$, gọi là $L(\theta)$, rồi tìm chỗ lớn nhất. Vì tích dài khó lấy đạo hàm, ta dùng $\ln L$.
+
+### Vì sao người ta thích nó
+Với mẫu lớn: gần như không chệch, phương sai gần nhỏ nhất có thể, và gần chuẩn. Lại có tính **bất biến**: MLE của $\sigma$ là căn của MLE của $\sigma^2$.
+
+### Bayes
+Có niềm tin trước về $\theta$ thì kết hợp nó với số liệu. Kết quả là trung bình có trọng số giữa niềm tin cũ và số liệu mới. Số liệu nhiều thì niềm tin cũ mờ dần.
+# Công thức
+- **Độ chệch**: $E(\hat\Theta)-\theta$; **MSE** $=V(\hat\Theta)+\text{chệch}^2$.
+- **Hợp lý**: $L(\theta)=\prod f(x_i;\theta)$, giải $\dfrac{d\ln L}{d\theta}=0$.
+- **MLE quen thuộc**: Bernoulli $\hat p=\bar x$; mũ $\hat\lambda=\dfrac1{\bar x}$; chuẩn $\hat\mu=\bar x$, $\hat\sigma^2=\dfrac{\sum(x_i-\bar x)^2}n$.
+- **Bayes cho trung bình chuẩn**: $\hat\mu=\dfrac{(\sigma^2/n)\mu_0+\sigma_0^2\bar x}{\sigma_0^2+\sigma^2/n}$.
+# Ví dụ
+**Đề.** Thời gian chờ 5 khách: 2, 5, 1, 8, 4 phút, theo phân phối mũ. Tìm $\hat\lambda$ bằng hợp lý cực đại.
+
+**Bước 1.** $L=\lambda^5e^{-\lambda\sum x_i}=\lambda^5e^{-20\lambda}$.
+
+**Bước 2.** $\ln L=5\ln\lambda-20\lambda$.
+
+**Bước 3.** $\dfrac5\lambda-20=0$, nên $\hat\lambda=0.25$ mỗi phút, tức trung bình 4 phút.
+# Ngoài đời
+Trong Thế chiến thứ hai, quân Đồng minh đoán số xe tăng Đức từ số sê-ri của xe bắt được. MLE là số lớn nhất $m$, nhưng nó luôn hụt, tức là chệch. Sửa thành $m+\dfrac mk-1$ với $k$ xe thì hết chệch. Con số đó sát sổ sách nhà máy tìm được sau chiến tranh hơn hẳn báo cáo tình báo.
+# Lỗi hay gặp
+- Coi $L(\theta)$ là xác suất của $\theta$. Nó là xác suất của **số liệu**, xem như hàm của $\theta$.
+- Quên rằng MLE của $\sigma^2$ chia cho $n$ nên hơi chệch.
+- Chỉ chọn ước lượng không chệch mà bỏ qua phương sai.
+- Lấy đạo hàm bằng 0 khi cực đại nằm ở biên, như phân phối đều.
+# Câu hỏi
+? 1 n=20|40|50 k=3..18
+Tung $[[n]]$ lần được $[[k]]$ lần ngửa. Tìm ước lượng hợp lý cực đại của $p$.
+= k/n
+v: argmax(p=>k*ln(p+1e-12)+(n-k)*ln(1-p+1e-12),0.001,0.999)
+k: $L(p)=p^k(1-p)^{n-k}$.
+s: $\dfrac kp-\dfrac{n-k}{1-p}=0$ cho $\hat p=\dfrac{[[k]]}{[[n]]}=[[k/n]]$.
+? 1 v=2..9 b=-3..3!0
+Một ước lượng có phương sai $[[v]]$ và độ chệch $[[b]]$. Tính MSE.
+= v+b*b
+v: mean([b-sqrt(v),b+sqrt(v)].map(t=>t*t))
+k: $MSE=V+\text{chệch}^2$.
+s: $[[v]]+([[b]])^2=[[v+b*b]]$.
+? 2 a=1..9 b=1..9 c=1..9 d=1..9
+Bốn thời gian chờ theo phân phối mũ: $[[a]],\ [[b]],\ [[c]],\ [[d]]$. Tìm $\hat\lambda$ hợp lý cực đại.
+= 4/(a+b+c+d)
+v: argmax(l=>4*ln(l)-l*(a+b+c+d),0.01,2)
+k: $\ln L=n\ln\lambda-\lambda\sum x_i$.
+s: $\dfrac4\lambda=[[a+b+c+d]]$, nên $\hat\lambda\approx[[4/(a+b+c+d)]]$.
+? 2 s=2..6 a=0.2|0.3|0.4
+$X_1,X_2$ độc lập, cùng $\mu$ và $\sigma^2=[[s*s]]$. $\hat\Theta=[[a]]X_1+[[round((1-a)*10)/10]]X_2$. Tính phương sai của $\hat\Theta$.
+= (a*a+(1-a)**2)*s*s
+v: dot([a,1-a],mv([[s*s,0],[0,s*s]],[a,1-a]))
+k: Hệ số bị bình phương. Tổng hệ số bằng 1 nên không chệch.
+s: $([[a]]^2+[[round((1-a)*10)/10]]^2)\cdot[[s*s]]\approx[[(a*a+(1-a)**2)*s*s]]$. Lớn hơn $\dfrac{\sigma^2}2=[[s*s/2]]$ của trung bình thường.
+? 2
+Vì sao phương sai mẫu chia cho $n-1$ thay vì $n$?
+* Để $E(S^2)=\sigma^2$, tức là không chệch
+- Để phương sai nhỏ hơn
+- Vì một số liệu luôn bị bỏ đi
+- Vì định lý giới hạn trung tâm yêu cầu
+v: near(mean([0,0,1,1].map((x,i)=>variance([x,[0,1,0,1][i]]))),0.25)
+k: Không chệch: trung bình của ước lượng bằng tham số.
+s: Số liệu nằm gần $\bar x$ hơn gần $\mu$, nên tổng bình phương bị hụt. Chia cho số nhỏ hơn để bù.
+? 3 m=50|60 t=4|9 v=36|64 n=9|16 x=54|66
+Trước khi đo, bạn tin $\mu$ chuẩn với trung bình $[[m]]$, phương sai $[[t]]$. Đo $[[n]]$ lần, $\bar x=[[x]]$, $\sigma^2=[[v]]$. Tính ước lượng Bayes của $\mu$.
+= (v/n*m+t*x)/(t+v/n)
+v: argmin(u=>(u-m)**2/t+n*(u-x)**2/v,30,90)
+k: Trung bình có trọng số giữa niềm tin cũ và số liệu.
+s: $\dfrac{\sigma^2}n=[[v/n]]$. $\dfrac{[[v/n]]\cdot[[m]]+[[t]]\cdot[[x]]}{[[t]]+[[v/n]]}\approx[[(v/n*m+t*x)/(t+v/n)]]$. Nằm giữa $[[m]]$ và $[[x]]$.
+? 3 a=2..9 b=2..9 c=2..9
+Mật độ $f(x)=(\theta+1)x^\theta$, $0<x<1$. Mẫu $0.[[a]],\ 0.[[b]],\ 0.[[c]]$. Tìm $\hat\theta$ hợp lý cực đại.
+= -1-3/(ln(a/10)+ln(b/10)+ln(c/10))
+v: argmax(t=>3*ln(t+1)+t*ln(a*b*c/1000),-0.99,12)
+k: $\ln L=n\ln(\theta+1)+\theta\sum\ln x_i$.
+s: $\dfrac3{\theta+1}=-\sum\ln x_i=[[-ln(a*b*c/1000)]]$, nên $\hat\theta\approx[[-1-3/ln(a*b*c/1000)]]$.

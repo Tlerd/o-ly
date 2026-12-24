@@ -32,16 +32,16 @@ Tệp này do `npm run check` sinh ra.
 - [x] `giai-tich/xap-xi-newton` Xấp xỉ tuyến tính và phương pháp Newton (T1: 4.2, 4.9)
 - [x] `giai-tich/cuc-tri` Cực trị và định lý giá trị trung bình (T1: 4.3, 4.4)
 - [x] `giai-tich/hinh-dang-do-thi` Hình dạng đồ thị và tiệm cận (T1: 4.5, 4.6)
-- [ ] `giai-tich/toi-uu` Bài toán tối ưu (T1: 4.7)
-- [ ] `giai-tich/lhopital` Quy tắc L'Hôpital (T1: 4.8)
-- [ ] `giai-tich/nguyen-ham` Nguyên hàm (T1: 4.10)
+- [x] `giai-tich/toi-uu` Bài toán tối ưu (T1: 4.7)
+- [x] `giai-tich/lhopital` Quy tắc L'Hôpital (T1: 4.8)
+- [x] `giai-tich/nguyen-ham` Nguyên hàm (T1: 4.10)
 
 ### 5. Tích phân
 
-- [ ] `giai-tich/tich-phan` Từ tổng Riemann đến tích phân xác định (T1: 5.1, 5.2; T2: 1.1, 1.2)
-- [ ] `giai-tich/dinh-ly-co-ban` Định lý cơ bản của giải tích (T1: 5.3, 5.4; T2: 1.3, 1.4)
-- [ ] `giai-tich/doi-bien` Phương pháp đổi biến (T1: 5.5; T2: 1.5)
-- [ ] `giai-tich/tich-phan-mu-arctan` Tích phân ra logarit, mũ, lượng giác ngược (T1: 5.6, 5.7; T2: 1.6, 1.7)
+- [x] `giai-tich/tich-phan` Từ tổng Riemann đến tích phân xác định (T1: 5.1, 5.2; T2: 1.1, 1.2)
+- [x] `giai-tich/dinh-ly-co-ban` Định lý cơ bản của giải tích (T1: 5.3, 5.4; T2: 1.3, 1.4)
+- [x] `giai-tich/doi-bien` Phương pháp đổi biến (T1: 5.5; T2: 1.5)
+- [x] `giai-tich/tich-phan-mu-arctan` Tích phân ra logarit, mũ, lượng giác ngược (T1: 5.6, 5.7; T2: 1.6, 1.7)
 
 ### 6. Ứng dụng tích phân
 
@@ -117,16 +117,16 @@ Tệp này do `npm run check` sinh ra.
 
 ### 5. Không gian Rn
 
-- [ ] `dai-so/khong-gian-con` Không gian con, độc lập và số chiều (5.1, 5.2)
-- [ ] `dai-so/hang` Trực giao và hạng của ma trận (5.3, 5.4)
-- [ ] `dai-so/dong-dang` Đồng dạng và chéo hóa (5.5)
-- [ ] `dai-so/binh-phuong-toi-thieu` Bình phương tối thiểu và tương quan (5.6, 5.7)
+- [x] `dai-so/khong-gian-con` Không gian con, độc lập và số chiều (5.1, 5.2)
+- [x] `dai-so/hang` Trực giao và hạng của ma trận (5.3, 5.4)
+- [x] `dai-so/dong-dang` Đồng dạng và chéo hóa (5.5)
+- [x] `dai-so/binh-phuong-toi-thieu` Bình phương tối thiểu và tương quan (5.6, 5.7)
 
 ### 6. Không gian vectơ
 
-- [ ] `dai-so/khong-gian-vecto` Không gian vectơ tổng quát (6.1, 6.2)
-- [ ] `dai-so/co-so` Cơ sở và số chiều (6.3, 6.4)
-- [ ] `dai-so/da-thuc` Đa thức và phương trình vi phân (6.5, 6.6)
+- [x] `dai-so/khong-gian-vecto` Không gian vectơ tổng quát (6.1, 6.2)
+- [x] `dai-so/co-so` Cơ sở và số chiều (6.3, 6.4)
+- [x] `dai-so/da-thuc` Đa thức và phương trình vi phân (6.5, 6.6)
 
 ### 7. Ánh xạ tuyến tính
 
@@ -187,22 +187,22 @@ Tệp này do `npm run check` sinh ra.
 ### 5. Phân phối đồng thời
 
 - [x] `xac-suat/dong-thoi` Phân phối đồng thời, hiệp phương sai, tương quan (5.1, 5.2)
-- [ ] `xac-suat/to-hop-bien` Phân phối đa thức, chuẩn hai chiều, tổ hợp tuyến tính (5.3, 5.4)
-- [ ] `xac-suat/ham-cua-bien` Hàm của biến ngẫu nhiên và hàm sinh mômen (5.5, 5.6)
+- [x] `xac-suat/to-hop-bien` Phân phối đa thức, chuẩn hai chiều, tổ hợp tuyến tính (5.3, 5.4)
+- [x] `xac-suat/ham-cua-bien` Hàm của biến ngẫu nhiên và hàm sinh mômen (5.5, 5.6)
 
 ### 6. Thống kê mô tả
 
-- [ ] `xac-suat/mo-ta` Tóm tắt số liệu và biểu đồ (6.1-6.4)
-- [ ] `xac-suat/bieu-do-khac` Chuỗi thời gian, phân tán và đồ thị xác suất (6.5, 6.6, 6.7)
+- [x] `xac-suat/mo-ta` Tóm tắt số liệu và biểu đồ (6.1-6.4)
+- [x] `xac-suat/bieu-do-khac` Chuỗi thời gian, phân tán và đồ thị xác suất (6.5, 6.6, 6.7)
 
 ### 7. Ước lượng điểm
 
-- [ ] `xac-suat/clt` Phân phối mẫu và định lý giới hạn trung tâm (7.1, 7.2)
-- [ ] `xac-suat/uoc-luong` Chất lượng ước lượng, hợp lý cực đại (7.3, 7.4)
+- [x] `xac-suat/clt` Phân phối mẫu và định lý giới hạn trung tâm (7.1, 7.2)
+- [x] `xac-suat/uoc-luong` Chất lượng ước lượng, hợp lý cực đại (7.3, 7.4)
 
 ### 8. Khoảng tin cậy
 
-- [ ] `xac-suat/khoang-tin-cay` Khoảng tin cậy cho trung bình (8.1, 8.2)
+- [x] `xac-suat/khoang-tin-cay` Khoảng tin cậy cho trung bình (8.1, 8.2)
 - [ ] `xac-suat/ktc-phuong-sai` Khoảng tin cậy cho phương sai và tỉ lệ (8.3, 8.4, 8.5)
 - [ ] `xac-suat/bootstrap` Bootstrap, khoảng dự đoán và dung sai (8.6, 8.7)
 

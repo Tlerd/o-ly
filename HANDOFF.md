@@ -18,9 +18,8 @@ Repo public: https://github.com/Tlerd/o-ly (người dùng yêu cầu tạo và 
 `graph` nhận `f:[...]`, `names`, `params:{"a":["nhãn",min,max,bước,đầu]}`. `dist` nhận `kind`, `from`, `to`. `surface` nhận `f`, `r`, `scale`, `params`.
 
 ## Tiến độ bài
-2026-12-24: 27/129 bài, `npm run check` đạt. Mỗi bài đã mở trên trình duyệt: không lỗi KaTeX, không lỗi mô phỏng, không tràn ngang.
-Bài kế tiếp: `giai-tich/dao-ham-an`, `dai-so/dinh-thuc`, `xac-suat/hinh-hoc-sieu-boi`.
-Chưa commit: người dùng tự quyết định.
+Số bài đã xong: xem dòng cuối của `npm run check` và ô đã tick trong `docs/SYLLABUS.md`. Commit và push lên `main` sau mỗi đợt bài (người dùng yêu cầu push).
+Kiểm tra nhanh vài bài: `node scripts/check.ts 'dai-so/(hang|co-so)'`. Không tham số thì kiểm tra tất cả, khoảng 30 giây.
 Danh sách bài đã xong: ô đã tick trong `docs/SYLLABUS.md` (tệp do `npm run check` sinh ra). Bài kế tiếp là bài chưa tick đầu tiên của mỗi môn.
 Bài mẫu để theo giọng văn và độ dài: `content/dai-so/khu-gauss.md`, `content/giai-tich/gioi-han.md`.
 

@@ -22,7 +22,7 @@ const math = (where: string, text: string) => {
   if (/\[\[|NaN|undefined/.test(t)) errors.push(`${where}: còn ký hiệu mẫu, NaN hoặc undefined: ${t.slice(0, 80)}`);
 };
 
-// Usage: node scripts/check.ts [text in lesson id]. Lessons are shared out between worker threads.
+// Usage: node scripts/check.ts [regular expression for lesson ids]. Lessons are shared out between worker threads.
 function checkLesson(l: Lesson) {
   for (const need of ['Hình dung', 'Bài giảng', 'Công thức', 'Ví dụ', 'Ngoài đời', 'Lỗi hay gặp']) if (!l.parts.some((p) => p.title === need)) errors.push(`${l.id}: thiếu phần ${need}`);
   if (l.questions.length < 6) errors.push(`${l.id}: chỉ có ${l.questions.length} câu`);
@@ -60,7 +60,7 @@ function checkLesson(l: Lesson) {
 const only = process.argv[2] ?? '';
 let courses: Course[];
 try { courses = loadContent(); } catch (e: any) { console.error(e.message); process.exit(1); }
-const lessons = courses.flatMap((c) => c.lessons).filter((l) => l.ready && l.id.includes(isMainThread ? only : workerData.only));
+const lessons = courses.flatMap((c) => c.lessons).filter((l) => l.ready && new RegExp(isMainThread ? only : workerData.only).test(l.id));
 if (!isMainThread) {
   parentPort!.on('message', (i: number) => { errors.length = questions = 0; checkLesson(lessons[i]); parentPort!.postMessage({ i, errors: [...errors], questions }); });
 } else {
