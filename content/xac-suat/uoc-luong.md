@@ -2,6 +2,9 @@ time: 30
 # Hình dung
 Hai người ném phi tiêu. Người thứ nhất ném chụm nhưng luôn lệch sang trái. Người thứ hai ném tỏa quanh hồng tâm. Ai giỏi hơn?
 Mỗi công thức ước lượng là một người ném. **Độ chệch** là khoảng lệch của cụm so với tâm. **Phương sai** là độ tỏa. Người giỏi cần cả hai nhỏ.
+@story bia-ban
+
+Giờ tự tay thử:
 @sim graph {"f":["x^7 (1-x)^3 * 450"],"names":["L(p)"],"view":[-0.05,1.05,-0.15,1.3],"x":0.7,"title":"Tung 10 lần được 7 ngửa: hợp lý nhất khi p = 0.7"}
 # Bài giảng
 ### Không chệch

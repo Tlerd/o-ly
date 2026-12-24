@@ -1,4 +1,5 @@
 // Validates every lesson: structure, 40 random instances per question, and independent re-derivation of each answer.
+import { STORIES } from '../web/src/stories/scenes.ts';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { availableParallelism } from 'node:os';
@@ -15,7 +16,7 @@ const errors: string[] = [];
 let questions = 0;
 
 const math = (where: string, text: string) => {
-  const t = text.replace(/^@(sim|video) .*$/gm, '').replace(/`[^`]*`/g, '');
+  const t = text.replace(/^@(sim|video|story) .*$/gm, '').replace(/`[^`]*`/g, '');
   for (const m of t.matchAll(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g))
     try { katex.renderToString(m[1] ?? m[2], { throwOnError: true, strict: 'ignore' }); } catch (e: any) { errors.push(`${where}: KaTeX: ${e.message.slice(0, 140)}`); }
   if (((t.replace(/\\\$/g, '').match(/\$/g) ?? []).length) % 2) errors.push(`${where}: lẻ dấu $`);
@@ -29,8 +30,9 @@ function checkLesson(l: Lesson) {
   if (!l.parts.some((p) => p.body.includes('@sim '))) errors.push(`${l.id}: chưa có mô phỏng`);
   for (const p of l.parts) {
     math(`${l.id}/${p.title}`, p.body);
-    for (const m of p.body.matchAll(/^@(sim|video) (\S+) ?(.*)$/gm)) {
+    for (const m of p.body.matchAll(/^@(sim|video|story) (\S+) ?(.*)$/gm)) {
       if (m[1] === 'sim' && sims && !sims.has(m[2])) errors.push(`${l.id}: không có sim ${m[2]}`);
+      if (m[1] === 'story' && !STORIES[m[2]]) errors.push(`${l.id}: không có phim ${m[2]}`);
       if (m[1] === 'video' && !existsSync(join(ROOT, 'web/public/video', m[2] + '.webm'))) errors.push(`${l.id}: không có video ${m[2]}`);
       if (m[3]) try { JSON.parse(m[3]); } catch { errors.push(`${l.id}: JSON sai: ${m[0].slice(0, 80)}`); }
     }

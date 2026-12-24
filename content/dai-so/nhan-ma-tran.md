@@ -2,6 +2,9 @@ time: 25
 # Hình dung
 Sáng bạn đi tất rồi đi giày. Hai việc nối nhau thành một việc: "mang chân". Đổi thứ tự thì ra kết quả buồn cười.
 Mỗi ma trận là một việc làm với mặt phẳng. Nhân hai ma trận là làm việc này rồi làm tiếp việc kia. Vì thế thứ tự rất quan trọng.
+@story di-cho
+
+Giờ tự tay thử:
 @sim transform {"a":0,"b":-1,"c":1,"d":0,"title":"Xoay 90 độ. Thử đổi thành phép khác."}
 # Bài giảng
 ### Vì sao nhân kiểu lạ như vậy

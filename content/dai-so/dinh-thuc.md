@@ -21,6 +21,9 @@ $A$ khả nghịch khi và chỉ khi $\det A\ne0$. Và $\det(AB)=\det A\det B$: 
 
 ### Quy tắc Cramer
 Với $Ax=b$, $x_i=\dfrac{\det A_i}{\det A}$, trong đó $A_i$ là $A$ có cột $i$ thay bằng $b$. Đẹp cho lý thuyết và hệ nhỏ. Hệ lớn thì dùng khử Gauss.
+### Hai cách tính nhanh bằng tay
+@story sarrus
+@story co-dinh-thuc
 # Công thức
 - **Cỡ 2**: $\det=ad-bc$.
 - **Khai triển dòng $i$**: $\det A=\sum_j a_{ij}(-1)^{i+j}\det A_{ij}$.

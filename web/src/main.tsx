@@ -141,6 +141,12 @@ function Board() {
   return <div className="page board-page"><h1>Bảng thử</h1><p>Mọi mô phỏng của Ô Ly ở một chỗ. Bạn có thể gõ công thức của mình vào các ô nhập.</p><Suspense fallback={<Status />}><Gallery /></Suspense></div>;
 }
 
+const Films = lazy(() => import('./stories/index').then((m) => ({ default: m.Films })));
+function FilmPage() {
+  useTitle('Phim ngắn');
+  return <div className="page board-page"><h1>Phim ngắn</h1><p>Mỗi phim kể một ý bằng một chuyện thật, dài khoảng 20 giây. Bạn dừng được ở từng bước, đổi số rồi xem lại.</p><Suspense fallback={<Status />}><Films /></Suspense></div>;
+}
+
 function Search() {
   const [q, setQ] = useState(''), [hits, setHits] = useState<{ id: string; title: string }[]>([]);
   useEffect(() => { if (!q.trim()) return setHits([]); let live = true; const t = setTimeout(() => api<typeof hits>(`/search?q=${encodeURIComponent(q)}`).then((h) => live && setHits(h), () => {}), 150); return () => { live = false; clearTimeout(t); }; }, [q]);
@@ -160,10 +166,11 @@ function App() {
   else if (a === 'mon' && find(b)) page = <CoursePage c={find(b)!} />;
   else if (a === 'bai' && c) page = <LessonPage key={`${b}/${c}`} id={`${b}/${c}`} course={find(b)} refresh={reload} />;
   else if (a === 'kiem-tra' && b) page = <TestPage key={b} id={b} refresh={reload} />;
+  else if (a === 'phim') page = <FilmPage />;
   else if (a === 'bang') page = <Board />;
   else if (a === 'so') page = <Mine name={me?.name ?? null} setName={(name) => { set({ name }); reload(); }} />;
   else page = <div className="page"><h1>Không có trang này</h1><p><A href="/">Về trang đầu</A> để chọn môn học.</p></div>;
-  return <><header><A href="/" className="logo">Ô Ly</A><nav aria-label="Chính">{courses?.map((x) => <A key={x.id} href={`/mon/${x.id}`} aria-current={b === x.id ? 'page' : undefined}>{x.title}</A>)}<A href="/bang" aria-current={a === 'bang' ? 'page' : undefined}>Bảng thử</A><A href="/so" aria-current={a === 'so' ? 'page' : undefined}>{me?.name ?? 'Sổ của tôi'}</A></nav><Search /></header>
+  return <><header><A href="/" className="logo">Ô Ly</A><nav aria-label="Chính">{courses?.map((x) => <A key={x.id} href={`/mon/${x.id}`} aria-current={b === x.id ? 'page' : undefined}>{x.title}</A>)}<A href="/phim" aria-current={a === 'phim' ? 'page' : undefined}>Phim ngắn</A><A href="/bang" aria-current={a === 'bang' ? 'page' : undefined}>Bảng thử</A><A href="/so" aria-current={a === 'so' ? 'page' : undefined}>{me?.name ?? 'Sổ của tôi'}</A></nav><Search /></header>
     <main>{page}</main><footer>Nội dung tự soạn, theo trình tự chủ đề của OpenStax Calculus 1 và 2, Nicholson (Linear Algebra with Applications), Montgomery và Runger.</footer></>;
 }
 createRoot(document.getElementById('root')!).render(<App />);

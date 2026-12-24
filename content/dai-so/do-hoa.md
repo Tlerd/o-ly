@@ -1,6 +1,9 @@
 time: 25
 # Hình dung
 Nhân vật trong trò chơi quay người, nhảy lên, phóng to. Máy không vẽ lại từng tư thế. Nó giữ một danh sách điểm và nhân tất cả với một ma trận. Đổi ma trận là đổi tư thế.
+@story rubik
+
+Giờ tự tay thử:
 @sim transform {"a":0.87,"b":-0.5,"c":0.5,"d":0.87,"title":"Ma trận quay 30 độ"}
 # Bài giảng
 ### Quay trong không gian

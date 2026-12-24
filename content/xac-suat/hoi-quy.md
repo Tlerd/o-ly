@@ -2,6 +2,9 @@ time: 30
 # Hình dung
 Nhà càng to giá càng cao, nhưng không khít: hai nhà cùng 80 m² vẫn khác giá. Hồi quy vẽ đường thẳng "giá trung bình của nhà cỡ này", rồi thừa nhận mỗi nhà lệch đi một chút.
 $$Y=\underbrace{\beta_0+\beta_1x}_{\text{phần đoán được}}+\underbrace{\epsilon}_{\text{phần không đoán được}}$$
+@story o-vuong
+
+Giờ tự tay thử:
 @sim fit
 # Bài giảng
 ### Mô hình

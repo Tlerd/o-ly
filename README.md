@@ -10,6 +10,8 @@ Trang web học toán bằng tiếng Việt: giảng bằng lời thường, có
 
 Mỗi bài có: phần hình dung, bài giảng, công thức, ví dụ giải từng bước, chuyện ngoài đời, lỗi hay gặp và 7 câu hỏi. Số liệu trong câu hỏi đổi sau mỗi lần làm.
 
+Trang **Phim ngắn** có 14 phim khoảng 20 giây, mỗi phim giải thích một ý bằng chuyện thật. Dừng được từng bước và đổi số.
+
 Mỗi bài kiểm tra có hai phần:
 
 1. **Kiến thức cần**: xem được trước và trong lúc làm.
@@ -47,7 +49,7 @@ Mặc định chỉ máy bạn vào được. Muốn mở cho điện thoại c�
 
 ## Nguồn tham khảo
 
-Thứ tự chủ đề dựa theo bốn giáo trình. Lời giảng, ví dụ và câu hỏi được viết mới. Repo không chứa sách.
+Thứ tự chủ đề dựa theo bốn giáo trình. Lời giảng, ví dụ và câu hỏi được viết mới. Repo không chứa sách. Đường bờ biển trong phim về đường bay lấy từ Natural Earth (phạm vi công cộng).
 
 - OpenStax, *Calculus*, tập 1 và 2.
 - W. Keith Nicholson, *Linear Algebra with Applications*.

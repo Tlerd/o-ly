@@ -2,6 +2,9 @@ time: 30
 # Hình dung
 Bạn lái xe và nhìn đồng hồ tốc độ. Kim chỉ 40 km/h **ngay lúc này**, dù bạn chưa đi hết một giờ nào cả.
 Đạo hàm là chiếc đồng hồ tốc độ cho mọi thứ biến đổi. Nó trả lời: ngay chỗ này, đang thay đổi nhanh cỡ nào?
+@story toc-ke
+
+Giờ tự tay thử:
 @sim tangent {}
 # Bài giảng
 ### Từ hai điểm về một điểm

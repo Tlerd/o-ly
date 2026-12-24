@@ -44,3 +44,16 @@ s: ...
 - Hàm có sẵn trong biểu thức: `server/mathlib.ts`.
 - `@sim <id> {json}` và `@video <id>` đứng riêng một dòng, ở mọi phần trừ Câu hỏi. Danh sách: `web/src/sims/index.tsx`.
 - Tối thiểu 6 câu mỗi bài, đủ 3 mức. Không chép câu chữ hoặc đề bài của sách.
+
+## Phim ngắn
+
+`@story <id>` đặt một phim ngắn vào bài. Danh sách và mã: `web/src/stories/scenes.ts`. Mọi phim hiện ở trang `/phim`.
+
+Quy tắc khi làm phim mới:
+
+- Kể một chuyện thật (hóa đơn, chuyến bay, xét nghiệm), không bắt đầu bằng x và y.
+- Mỗi phim một ý, 4 tới 9 bước, khoảng 20 giây. Mỗi bước một câu ngắn.
+- Công thức và hình dùng cùng một màu cho cùng một thứ. Số trong công thức chạy theo hình.
+- Có một thứ đứng yên để mắt bám vào, ví dụ giao điểm hai đường.
+- Cho người học đổi số (`params`, `choices` hoặc `seed`).
+- Hàm `draw(p, v, k, t)` chỉ phụ thuộc đầu vào. `k(j)` là tiến độ của bước `j`, từ 0 tới 1. Khung vẽ luôn là 560 x 400.

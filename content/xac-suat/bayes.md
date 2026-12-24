@@ -2,6 +2,9 @@ time: 30
 # Hình dung
 Sáng ra sân thấy ướt. Trời mưa đêm qua, hay ai đó tưới cây? Nếu đang mùa khô, bạn nghiêng về tưới cây. Nếu đang mùa mưa, bạn nghĩ đến mưa.
 Bạn vừa dùng định lý Bayes: ghép điều **đã tin từ trước** với điều **vừa thấy** để đoán nguyên nhân.
+@story xet-nghiem
+
+Giờ tự tay thử:
 @sim bayes {}
 # Bài giảng
 ### Lật ngược điều kiện

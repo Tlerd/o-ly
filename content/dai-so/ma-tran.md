@@ -2,6 +2,9 @@ time: 25
 # Hình dung
 Một công thức nấu ăn: phở cần 200 g bánh và 100 g thịt, bún cần 150 g bún và 120 g thịt. Nhà hàng bán 30 phở và 20 bún. Cần mua bao nhiêu thịt?
 Bạn lấy định lượng mỗi món nhân với số tô rồi cộng lại. Bảng định lượng là **ma trận**, danh sách số tô là **vectơ**, phép tính vừa làm là **nhân ma trận với vectơ**.
+@story anh-so
+
+Giờ tự tay thử:
 @sim transform {"title":"Ma trận đưa mỗi điểm đến chỗ mới"}
 # Bài giảng
 ### Ma trận là bảng số

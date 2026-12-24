@@ -1,6 +1,9 @@
 time: 20
 # Hình dung
 Củ hành có nhiều lớp vỏ lồng nhau. Bóc từng lớp, trải phẳng ra: thành một tấm gần như hình chữ nhật. Dài bằng chu vi, cao bằng chiều cao lớp vỏ, dày rất mỏng. Cộng mọi lớp là được cả củ hành.
+@story cu-hanh
+
+Giờ tự tay thử:
 @sim solid {"f":"2 - x","axis":"y","a":0,"b":2,"n":5,"turn":270,"title":"Quay y = 2 − x quanh trục đứng: các lớp vỏ lồng nhau"}
 # Bài giảng
 ### Một lớp vỏ

@@ -36,6 +36,8 @@ Trong mặt phẳng, hai đường không song song thì cắt nhau. Trong khôn
 **Bước 3.** Cắt nhau tại $(2;1;2)$.
 # Ngoài đời
 Đài kiểm soát không lưu theo dõi mỗi máy bay bằng một đường $p_0+t\,d$. Hai đường bay có thể cắt nhau mà vẫn an toàn, nếu hai máy bay tới giao điểm ở hai **thời điểm khác nhau**. Vì vậy phần mềm tính khoảng cách nhỏ nhất theo cùng một $t$, không chỉ tìm giao điểm.
+Đường bay quốc tế cũng tính bằng vectơ:
+@story duong-bay
 # Lỗi hay gặp
 - Lấy gốc trừ đích.
 - Dùng cùng một chữ $t$ cho cả hai đường khi tìm giao điểm.

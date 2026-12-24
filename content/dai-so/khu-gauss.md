@@ -3,6 +3,9 @@ time: 30
 Ba bạn đi chợ. Bạn thứ nhất mua 1 cam, 1 táo. Bạn thứ hai mua 1 cam, 2 táo. Hóa đơn thứ hai đắt hơn 5 nghìn.
 Bạn biết ngay một quả táo giá 5 nghìn. Bạn vừa lấy hóa đơn này trừ hóa đơn kia để một loại quả biến mất.
 Khử Gauss chỉ là trò trừ hóa đơn đó, làm có thứ tự để không bị rối.
+@story hoa-don
+
+Giờ tự tay thử:
 @sim lines {"a":1,"b":1,"c":4,"d":1,"e":-1,"f":2}
 # Bài giảng
 Một **phương trình tuyến tính** chỉ có các ẩn nhân với số rồi cộng lại, như $2x+3y=7$. Không có $x^2$, không có $xy$. Trên mặt phẳng nó là một đường thẳng. Trong không gian, phương trình ba ẩn là một mặt phẳng.

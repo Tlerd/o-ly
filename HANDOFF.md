@@ -37,6 +37,11 @@ Bài mẫu để theo giọng văn và độ dài: `content/dai-so/khu-gauss.md`
 Cảnh nằm trong `scripts/video.html`, vẽ theo thời gian `t`. Dựng: `node scripts/video.mjs [id]`. Xem ảnh tĩnh trước: `node scripts/video.mjs --still svd 1,6,11` (ghi vào `data/`).
 Có 5 video: `svd`, `epicycle`, `euler`, `kepler`, `leo-doc`.
 
+## Phim ngắn
+14 phim chạy trong trang, tua và đổi số được. Trình phát `web/src/stories/index.tsx`, cảnh `scenes.ts`, bút vẽ `pen.ts`, test `server/stories.test.ts`. Cách làm phim mới: cuối `docs/CONTENT.md`.
+Ý tưởng cách minh họa rút từ 13 video người dùng gửi; hình, số và lời đều tự làm.
+Ứng viên tiếp theo: giới hạn trung tâm, tích phân, chuỗi, trị riêng, khoảng tin cậy.
+
 ## Trạng thái (2026-12-24)
 Xong 129 bài, 904 câu hỏi. Đã mở cả 129 bài ở khổ 1100 và 375 px: không lỗi công thức, mô phỏng hay tràn ngang. Đã nộp thử bài kiểm tra của cả 129 bài qua API.
 Chưa làm: đưa lên máy chủ công khai; đọc soát lời văn từng bài bằng mắt người.

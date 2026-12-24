@@ -2,6 +2,9 @@ time: 30
 # Hình dung
 Bốn nhân chứng kể chuyện. Hai người chỉ lặp lại lời người khác. Vậy bạn thực ra có **hai** lời khai. Hạng của ma trận đếm đúng điều đó: có bao nhiêu dòng thật sự mang thông tin mới.
 Còn trực giao giống như hai con đường vuông góc: đi dọc đường này không làm bạn tiến chút nào trên đường kia.
+@story hop-carton
+
+Giờ tự tay thử:
 @sim project {"title":"Khi các hướng vuông góc, mỗi tọa độ chỉ là một cái bóng"}
 # Bài giảng
 ### Bộ trực giao

@@ -2,6 +2,9 @@ time: 30
 # Hình dung
 Bạn bấm Ctrl+Z để hoàn tác. Xoay ảnh sang phải $90^\circ$ thì hoàn tác bằng xoay sang trái $90^\circ$.
 Ma trận nghịch đảo là nút hoàn tác của một ma trận. Nhưng nếu bạn ép phẳng một quả bóng thành tờ giấy, không có nút nào phồng nó lại. Ma trận như vậy không có nghịch đảo.
+@story quet-giay
+
+Giờ tự tay thử:
 @sim transform {"a":2,"b":1,"c":1,"d":1,"title":"Khi nào mặt phẳng bị ép thành một đường?"}
 # Bài giảng
 ### Định nghĩa

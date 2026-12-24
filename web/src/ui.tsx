@@ -4,20 +4,21 @@ import markedKatex from 'marked-katex-extension';
 import { api } from './api';
 
 const md = new Marked(markedKatex({ throwOnError: false, nonStandard: true }), { gfm: true });
-const Sim = lazy(() => import('./sims/index'));
+const Sim = lazy(() => import('./sims/index')), Story = lazy(() => import('./stories/index'));
 
 export function Text({ children, inline }: { children: string; inline?: boolean }) {
   const html = useMemo(() => (inline ? md.parseInline(children) : md.parse(children)) as string, [children, inline]);
   return inline ? <span className="text" dangerouslySetInnerHTML={{ __html: html }} /> : <div className="text" dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
-/** Lesson body: Markdown with @sim and @video lines. */
+/** Lesson body: Markdown with @sim, @story and @video lines. */
 export function Body({ children }: { children: string }) {
-  return <>{children.split(/^(@(?:sim|video) .+)$/m).map((s, i) => {
-    const m = s.match(/^@(sim|video) (\S+) ?(.*)$/);
+  return <>{children.split(/^(@(?:sim|video|story) .+)$/m).map((s, i) => {
+    const m = s.match(/^@(sim|video|story) (\S+) ?(.*)$/);
     if (!m) return s.trim() ? <Text key={i}>{s}</Text> : null;
     if (m[1] === 'video') return <video key={i} className="board video" src={`/video/${m[2]}.webm`} controls loop muted playsInline preload="metadata" />;
-    return <Safe key={i}><Suspense fallback={<div className="board loading">Đang lau bảng…</div>}><Sim id={m[2]} config={m[3] ? JSON.parse(m[3]) : {}} /></Suspense></Safe>;
+    const Board = m[1] === 'story' ? Story : Sim;
+    return <Safe key={i}><Suspense fallback={<div className="board loading">Đang lau bảng…</div>}><Board id={m[2]} config={m[3] ? JSON.parse(m[3]) : {}} /></Suspense></Safe>;
   })}</>;
 }
 
