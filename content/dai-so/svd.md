@@ -2,6 +2,8 @@ time: 30
 # Hình dung
 Mọi ma trận, dù méo mó đến đâu, chỉ làm ba việc: **quay**, **kéo giãn theo các trục**, rồi **quay** nữa. Luôn luôn. Đó là SVD. Hình tròn vào, elip ra. Độ dài các bán trục elip là **giá trị kỳ dị**.
 @sim transform {"a":2,"b":1.2,"c":0.3,"d":1,"circle":true,"title":"Hình tròn thành elip: bán trục là giá trị kỳ dị"}
+Xem từng bước quay, kéo, quay trong video này trước khi đọc công thức.
+@video svd
 # Bài giảng
 ### Định nghĩa
 $$A=U\Sigma V^T$$

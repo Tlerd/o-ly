@@ -22,6 +22,9 @@ $e^x$, $\sin x$, $\cos x$, $\dfrac1{1-x}$, $(1+x)^r$. Các chuỗi khác suy ra 
 
 ### Công thức Euler
 Thay $x=i\theta$ vào $e^x$, tách phần chẵn và lẻ: $e^{i\theta}=\cos\theta+i\sin\theta$. Ba hàm tưởng xa lạ hóa ra là một nhà.
+
+Khó hình dung vì cần ba chiều: trục $\theta$, phần thực, phần ảo. Video xoay cái lò xo đó cho bạn xem.
+@video euler
 # Công thức
 - **Taylor**: $f(x)=\displaystyle\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n$.
 - $e^x=\sum\dfrac{x^n}{n!}$; $\sin x=\sum\dfrac{(-1)^nx^{2n+1}}{(2n+1)!}$; $\cos x=\sum\dfrac{(-1)^nx^{2n}}{(2n)!}$.

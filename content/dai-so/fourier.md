@@ -2,6 +2,8 @@ time: 25
 # Hình dung
 Nếm một ly sinh tố và nói được "ba phần xoài, một phần chuối". Chuỗi Fourier làm vậy với tín hiệu: nghe một âm thanh phức tạp, tìm ra nó gồm bao nhiêu phần của từng **nốt thuần**. Mọi sóng lặp lại đều là sinh tố của sin và cos.
 @sim fourier
+Mỗi số hạng $\sin$ là một vòng tròn quay. Cộng các số hạng là gắn vòng này lên vòng kia.
+@video epicycle
 # Bài giảng
 ### Cơ sở gồm toàn sóng
 Trên $[-\pi,\pi]$ với $\langle f,g\rangle=\displaystyle\int_{-\pi}^\pi fg\,dx$, các hàm

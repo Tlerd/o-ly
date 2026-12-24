@@ -1,6 +1,6 @@
 # HANDOFF
 
-STATUS: IN_PROGRESS
+STATUS: DONE
 
 Đọc: `docs/PLAN.md`, `docs/CONTENT.md`, `docs/SYLLABUS.md`. Kiểm tra: `npm run check`. Chạy: `npm start`, mở http://localhost:4321.
 Repo public: https://github.com/Tlerd/o-ly (người dùng yêu cầu tạo và push lên đó, 2026-12-24).
@@ -30,7 +30,13 @@ Bài mẫu để theo giọng văn và độ dài: `content/dai-so/khu-gauss.md`
 - `min`, `max` trong `v:` là cực trị của hàm trên đoạn, không phải `Math.min`.
 - Sau khi sửa `web/`, chạy `npx vite build`; server đang chạy tự lấy bản mới.
 
-## Việc tiếp theo
-1. Viết bài, xen kẽ ba môn theo thứ tự chương (xem `docs/SYLLABUS.md`). Thêm sim khi bài cần.
-2. Video cho phần khó (quay canvas bằng MediaRecorder, máy không có ffmpeg).
-3. Kiểm tra trên trình duyệt, điện thoại; README cách chạy.
+- MediaRecorder không ghi được khung hình trong Chrome chạy ẩn. `scripts/video.mjs` dùng WebCodecs và tự đóng gói WebM.
+- Mã hóa hơn hai video cùng lúc làm nghẽn CPU và quá giờ.
+
+## Video
+Cảnh nằm trong `scripts/video.html`, vẽ theo thời gian `t`. Dựng: `node scripts/video.mjs [id]`. Xem ảnh tĩnh trước: `node scripts/video.mjs --still svd 1,6,11` (ghi vào `data/`).
+Có 5 video: `svd`, `epicycle`, `euler`, `kepler`, `leo-doc`.
+
+## Trạng thái (2026-12-24)
+Xong 129 bài, 904 câu hỏi. Đã mở cả 129 bài ở khổ 1100 và 375 px: không lỗi công thức, mô phỏng hay tràn ngang. Đã nộp thử bài kiểm tra của cả 129 bài qua API.
+Chưa làm: đưa lên máy chủ công khai; đọc soát lời văn từng bài bằng mắt người.

@@ -1,0 +1,112 @@
+<!doctype html><meta charset="utf-8"><title>Quay video</title>
+<style>
+@font-face{font-family:Andika;src:url(/font/latin);unicode-range:U+0000-024F,U+2000-22FF}
+@font-face{font-family:Andika;src:url(/font/latin-ext);unicode-range:U+0100-01A0,U+01B1-024F,U+1E00-1E9F}
+@font-face{font-family:Andika;src:url(/font/vietnamese);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+</style>
+<script>
+const report = (m) => fetch('/save' + location.search + '&error=' + encodeURIComponent(m), { method: 'POST' });
+onerror = (m, f, line) => { report(m + ' line ' + line); }; onunhandledrejection = (e) => { report(String(e.reason?.stack ?? e.reason)); };
+</script>
+<script type="module">
+// Lesson videos. Each scene is drawn from the time t in seconds, so a still frame can be checked with ?id=svd&t=5.
+const W = 960, H = 540, BG = '#17483B', K = { chalk: '#F4F7F2', yellow: '#FFD95A', blue: '#8FD3FF', pink: '#FFA9BC', green: '#A5EBB0', dim: 'rgb(244 247 242 / .45)', grid: 'rgb(143 211 255 / .28)' };
+const { sin, cos, PI, sqrt, atan2, hypot, min, max, exp, abs } = Math;
+const ease = (t, a, b) => { const u = min(1, max(0, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
+let x;
+const path = (pts, color, w = 3, fill) => { x.beginPath(); pts.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); if (fill) { x.fillStyle = fill; x.fill(); } if (w) { x.strokeStyle = color; x.lineWidth = w; x.stroke(); } };
+const dot = (a, b, color, r = 7) => { x.beginPath(); x.arc(a, b, r, 0, 2 * PI); x.fillStyle = color; x.fill(); };
+const ring = (a, b, r, color, w = 1.5) => { x.beginPath(); x.arc(a, b, r, 0, 2 * PI); x.strokeStyle = color; x.lineWidth = w; x.stroke(); };
+const text = (s, a, b, color = K.chalk, size = 24, align = 'left') => { x.font = `${size}px Andika`; x.fillStyle = color; x.textAlign = align; x.fillText(s, a, b); };
+const arrow = (a, b, c, d, color, w = 4) => { const q = atan2(d - b, c - a), n = hypot(c - a, d - b); if (n < 3) return; const h = min(14, n / 2); path([[a, b], [c - h * 0.7 * cos(q), d - h * 0.7 * sin(q)]], color, w); path([[c, d], [c - h * cos(q - 0.45), d - h * sin(q - 0.45)], [c - h * cos(q + 0.45), d - h * sin(q + 0.45)]], color, 0, color); };
+const frame = (title, caps, t) => { text(title, 32, 44, K.chalk, 26); const c = caps.findLast(([s]) => t >= s); if (c) { x.fillStyle = 'rgb(0 0 0 / .3)'; x.fillRect(0, H - 62, W, 62); text(c[1], W / 2, H - 23, K.chalk, 24, 'center'); } };
+const seq = (a, b, n, f) => Array.from({ length: n + 1 }, (_, i) => f(a + ((b - a) * i) / n));
+
+const scenes = {
+  svd: { T: 19, draw(t) {
+    const A = [[1.7, 1.0], [0.1, 1.1]], p = A[0][0] ** 2 + A[1][0] ** 2, q = A[0][0] * A[0][1] + A[1][0] * A[1][1], r = A[0][1] ** 2 + A[1][1] ** 2, phi = atan2(2 * q, p - r) / 2;
+    const v1 = [cos(phi), sin(phi)], Av = A.map((m) => m[0] * v1[0] + m[1] * v1[1]), s1 = hypot(...Av), s2 = abs(A[0][0] * A[1][1] - A[0][1] * A[1][0]) / s1, psi = atan2(Av[1], Av[0]);
+    const a = -phi * ease(t, 3, 6), k = ease(t, 7.5, 10.5), b = psi * ease(t, 12, 15), S = 88, cx = W / 2, cy = 268;
+    const M = ([u, w]) => { let X = u * cos(a) - w * sin(a), Y = u * sin(a) + w * cos(a); X *= 1 + (s1 - 1) * k; Y *= 1 + (s2 - 1) * k; return [cx + S * (X * cos(b) - Y * sin(b)), cy - S * (X * sin(b) + Y * cos(b))]; };
+    for (let i = -8; i <= 8; i++) { path([M([i, -8]), M([i, 8])], K.grid, 1); path([M([-8, i]), M([8, i])], K.grid, 1); }
+    path([[0, cy], [W, cy]], K.dim, 1); path([[cx, 0], [cx, H]], K.dim, 1);
+    path(seq(0, 2 * PI, 90, (u) => M([cos(u), sin(u)])), K.chalk, 3.5, 'rgb(255 217 90 / .16)');
+    arrow(...M([0, 0]), ...M(v1), K.yellow); arrow(...M([0, 0]), ...M([-v1[1], v1[0]]), K.pink);
+    if (t > 7.5) { text(`σ₁ = ${s1.toFixed(2)}`, W - 40, 100, K.yellow, 26, 'right'); text(`σ₂ = ${s2.toFixed(2)}`, W - 40, 136, K.pink, 26, 'right'); }
+    if (t > 15.5) { const D = ([u, w]) => [cx + S * (A[0][0] * u + A[0][1] * w), cy - S * (A[1][0] * u + A[1][1] * w)]; x.setLineDash([9, 8]); path(seq(0, 2 * PI, 90, (u) => D([cos(u), sin(u)])), K.green, 5); x.setLineDash([]); }
+    frame('SVD: mọi ma trận chỉ là quay, kéo, rồi quay', [[0, 'Hình tròn và hai hướng vuông góc đặc biệt v₁ (vàng), v₂ (hồng).'], [3, 'Bước 1, Vᵀ: quay hai hướng đó về trùng hai trục.'], [7, 'Bước 2, Σ: kéo theo trục ngang σ₁ lần, theo trục đứng σ₂ lần.'], [11.5, 'Bước 3, U: quay elip tới vị trí cuối cùng.'], [15.5, 'Nét đứt xanh: nhân thẳng với A. Trùng khít. A = U Σ Vᵀ.']], t);
+  } },
+  epicycle: { T: 24, draw(t) {
+    const N = t < 6 ? 1 : t < 12 ? 2 : t < 18 ? 4 : 12, w = 2 * PI / 3, R = 105, cx = 215, cy = 265, X0 = 430, V = 150;
+    const f = (s, n) => { let y = 0; for (let i = 0; i < n; i++) y += (4 / PI / (2 * i + 1)) * sin((2 * i + 1) * w * s); return y; };
+    path([[X0, cy], [W - 20, cy]], K.dim, 1); path(seq(0, 480, 480, (d) => [X0 + d, cy - R * Math.sign(sin(w * (t - d / V)))]), K.dim, 1.5);
+    let a = cx, b = cy; for (let i = 0; i < N; i++) { const k = 2 * i + 1, r = (4 / PI / k) * R; ring(a, b, r, i ? K.blue : K.chalk); const c = a + r * cos(k * w * t), d = b - r * sin(k * w * t); path([[a, b], [c, d]], K.pink, 2.5); a = c; b = d; }
+    path(seq(0, 480, 480, (d) => [X0 + d, cy - R * f(t - d / V, N)]), K.yellow, 3.5); x.setLineDash([6, 6]); path([[a, b], [X0, b]], K.dim, 1.5); x.setLineDash([]); dot(a, b, K.yellow); dot(X0, b, K.yellow);
+    text(`Số vòng tròn: ${N}`, W - 40, 100, K.yellow, 26, 'right');
+    frame('Chuỗi Fourier: vòng tròn cõng vòng tròn', [[0, 'Một vòng quay đều. Độ cao của điểm vàng vẽ ra sóng sin.'], [6, 'Gắn thêm vòng nhỏ quay nhanh gấp 3, bán kính bằng 1/3.'], [12, 'Thêm vòng thứ 5 và thứ 7: đỉnh sóng phẳng dần.'], [18, 'Mười hai vòng tròn: gần như một sóng vuông. Hai mép vẫn vọt lố.']], t);
+  } },
+  euler: { T: 24, draw(t) {
+    // Yaw and pitch of the camera: end view, side view, top view, free view.
+    const yaw = PI / 2 * (1 - ease(t, 6.5, 9)) - 0.3 * ease(t, 18.5, 21), pit = PI / 2 * ease(t, 12.5, 15) - (PI / 2 - 0.42) * ease(t, 18.5, 21), S = 105 - 17 * ease(t, 18.5, 21), cx = W / 2, cy = 265, end = min(4 * PI, (t / 6) * 2 * PI + ease(t, 9, 11) * 2 * PI);
+    const P = (u, re, im) => { const X = (u - 2 * PI) * 0.62, Y = re, Z = im, a = X * cos(yaw) + Y * sin(yaw), d = -X * sin(yaw) + Y * cos(yaw); return [cx + S * a, cy - S * (Z * cos(pit) + d * sin(pit))]; };
+    path([P(0, 0, 0), P(4 * PI, 0, 0)], K.dim, 1.5); path([P(0, -1.3, 0), P(0, 1.3, 0)], K.blue, 1.5); path([P(0, 0, -1.3), P(0, 0, 1.3)], K.pink, 1.5);
+    path(seq(0, end, 240, (u) => P(u, cos(u), sin(u))), K.yellow, 4); arrow(...P(end, 0, 0), ...P(end, cos(end), sin(end)), K.chalk, 3); dot(...P(end, cos(end), sin(end)), K.yellow, 8);
+    if (t > 18.5) { path(seq(0, end, 240, (u) => P(u, cos(u), -1.5)), K.blue, 2.5); path(seq(0, end, 240, (u) => P(u, 1.7, sin(u))), K.pink, 2.5); }
+    frame('Công thức Euler: một lò xo, ba cách nhìn', [[0, 'Nhìn dọc theo trục θ: điểm e^(iθ) chạy trên vòng tròn bán kính 1.'], [6.5, 'Nhìn từ bên cạnh: chỉ thấy phần ảo. Đó là sin θ.'], [12.5, 'Nhìn từ trên xuống: chỉ thấy phần thực. Đó là cos θ.'], [18.5, 'Cùng một lò xo. Hai cái bóng là cos θ (xanh) và sin θ (hồng).']], t);
+  } },
+  kepler: { T: 24, draw(t) {
+    const e = 0.62, a = 270, b = a * sqrt(1 - e * e), cx = W / 2 + 20, cy = 262, T = 12, Q = (E) => [cx + a * cos(E), cy - b * sin(E)], sun = [cx + a * e, cy];
+    const E = (s) => { const M = (2 * PI * s) / T; let u = M; for (let i = 0; i < 30; i++) u -= (u - e * sin(u) - M) / (1 - e * cos(u)); return u; };
+    const col = ['rgb(255 217 90 / .5)', 'rgb(143 211 255 / .5)', 'rgb(255 169 188 / .5)', 'rgb(165 235 176 / .5)'];
+    if (t > 6) for (let i = 0; i < 12; i++) { const s0 = i, s1 = min(t - 6, i + 1); if (s1 <= s0) break; path([sun, ...seq(E(s0), E(s1), 24, Q)], K.chalk, 1.2, col[i % 4]); }
+    path(seq(0, 2 * PI, 160, Q), K.chalk, 3); dot(cx - a * e, cy, K.dim, 4); const p = Q(E(t + (t < 6 ? 6 : 0) - 6 + (t < 6 ? 6 : 0))), sp = hypot(p[0] - sun[0], p[1] - sun[1]);
+    path([sun, p], K.dim, 2); dot(...sun, K.yellow, 20); dot(...p, K.blue, 11); text('Mặt trời', sun[0], sun[1] + 44, K.yellow, 20, 'center');
+    text(`Khoảng cách: ${(sp / a).toFixed(2)}`, W - 30, 100, K.chalk, 22, 'right'); text(`Tốc độ: ${sqrt(2 * a / sp - 1).toFixed(2)}`, W - 30, 130, K.pink, 22, 'right');
+    frame('Luật Kepler: hành tinh đi trên elip', [[0, 'Mặt trời ở một tiêu điểm. Hành tinh chạy nhanh khi gần, chậm khi xa.'], [6, 'Tô phần diện tích mà bán kính quét được trong mỗi tháng.'], [12, 'Gần mặt trời: miếng ngắn mà rộng. Xa mặt trời: miếng dài mà hẹp.'], [18, 'Mười hai miếng có diện tích bằng nhau: diện tích là ½∫r² dθ.']], t);
+  } },
+  'leo-doc': { T: 25, draw(t) {
+    const f = (u, w) => 80 * exp(-(((u - 6.4) / 2.6) ** 2) - ((w - 3.4) / 1.5) ** 2 + 0.25 * (u - 6.4) * (w - 3.4) / 2), S = 88, P = (u, w) => [44 + S * u, 470 - S * w];
+    const g = (u, w) => [(f(u + 1e-4, w) - f(u - 1e-4, w)) / 2e-4, (f(u, w + 1e-4) - f(u, w - 1e-4)) / 2e-4];
+    const runs = []; let u = 2.1, w = 0.9; for (let r = 0; r < 3; r++) { const [a, b] = g(u, w), n = hypot(a, b), pts = [[u, w]]; for (;;) { const q = pts.at(-1), z = [q[0] + (0.42 * a) / n, q[1] + (0.42 * b) / n]; if (f(...z) <= f(...q) || pts.length > 14) break; pts.push(z); } runs.push(pts); [u, w] = pts.at(-1); }
+    const T0 = [2, 9, 15], seen = [[2.1, 0.9]]; runs.forEach((pts, r) => { const k = Math.floor(max(0, t - T0[r] - 2.5) / 0.55); if (t > T0[r] + 2.5) seen.push(...pts.slice(0, k + 1)); });
+    const fog = 1 - ease(t, 21, 23), R = 95;
+    x.save(); if (fog > 0) { x.beginPath(); for (const q of seen) { const [a, b] = P(...q); x.moveTo(a + R, b); x.arc(a, b, R, 0, 2 * PI); } if (fog === 1) x.clip(); }
+    const cell = 12; for (let i = 0; i < W; i += cell) for (let j = 60; j < H - 62; j += cell) { const h = f((i + 6 - 44) / S, (470 - j - 6) / S); x.fillStyle = `hsl(${165 - 1.35 * h} 55% ${26 + 0.4 * h}%)`; x.fillRect(i, j, cell + 0.5, cell + 0.5); }
+    for (let h = 10; h < 80; h += 10) for (let i = 0; i < W; i += 6) for (let j = 60; j < H - 62; j += 6) { const F = (p, q) => f((p - 44) / S, (470 - q) / S) - h, a = F(i, j), b = F(i + 6, j), c = F(i, j + 6); if (a * b < 0 || a * c < 0) { x.fillStyle = 'rgb(244 247 242 / .5)'; x.fillRect(i, j, 2.4, 2.4); } }
+    x.restore(); if (fog < 1 && fog > 0) { x.fillStyle = `rgb(23 72 59 / ${fog})`; x.fillRect(0, 0, W, H - 62); }
+    let best = seen[0]; runs.forEach((pts, r) => { if (t < T0[r]) return; const [a, b] = pts[0], z = 0.36, k = Math.floor((t - T0[r]) / 0.4); [[-z, -z], [z, -z], [-z, z], [z, z]].slice(0, k).forEach(([c, d]) => dot(...P(a + c, b + d), K.blue, 6)); if (t > T0[r] + 1.8) { const [c, d] = g(a, b), n = hypot(c, d); arrow(...P(a, b), ...P(a + c / n, b + d / n), K.pink, 4); } if (t > T0[r] + 2.5) { const m = pts.slice(0, Math.floor((t - T0[r] - 2.5) / 0.55) + 1); path(m.map((q) => P(...q)), K.yellow, 3); m.forEach((q) => dot(...P(...q), K.yellow, 5)); best = m.at(-1); } });
+    dot(...P(...best), K.yellow, 9); text(`Năng suất: ${f(...best).toFixed(1)}`, W - 30, 44, K.yellow, 24, 'right');
+    frame('Leo dốc trong sương mù', [[0, 'Không ai thấy cả ngọn núi. Chỉ biết vùng quanh chỗ đã thử.'], [2, 'Thử 4 điểm quanh chỗ đứng (xanh) để biết hướng dốc nhất (hồng).'], [4.5, 'Bước theo hướng đó cho tới khi năng suất thôi tăng.'], [9, 'Dừng, thử lại 4 điểm, tìm hướng mới, đi tiếp.'], [15, 'Mỗi vòng gần đỉnh hơn, mặt đất phẳng dần, bước ngắn lại.'], [21, 'Tan sương: ta đã ở sát đỉnh mà chỉ thử một phần rất nhỏ của bản đồ.']], t);
+  } },
+};
+
+/** Minimal WebM file: one VP9 track, one cluster per key frame, and cues so that the player can seek. */
+function webm(chunks, ms) {
+  const num = (n, w = Math.max(1, Math.ceil(n.toString(2).length / 8))) => Array.from({ length: w }, (_, i) => Math.floor(n / 256 ** (w - 1 - i)) % 256), str = (t) => [...new TextEncoder().encode(t)];
+  const join = (a) => { const r = new Uint8Array(a.reduce((n, q) => n + q.length, 0)); let o = 0; for (const q of a) { r.set(q, o); o += q.length; } return r; };
+  const el = (tag, ...body) => { const b = join(body), size = num(b.length, 8); size[0] = 1; return join([num(tag), size, b]); }, f64 = (v) => { const b = new Uint8Array(8); new DataView(b.buffer).setFloat64(0, v); return b; };
+  const head = el(0x1a45dfa3, el(0x4286, [1]), el(0x42f7, [1]), el(0x42f2, [4]), el(0x42f3, [8]), el(0x4282, str('webm')), el(0x4287, [2]), el(0x4285, [2]));
+  const info = el(0x1549a966, el(0x2ad7b1, num(1e6)), el(0x4489, f64(ms)), el(0x4d80, str('o-ly')), el(0x5741, str('o-ly')));
+  const tracks = el(0x1654ae6b, el(0xae, el(0xd7, [1]), el(0x73c5, [1]), el(0x83, [1]), el(0x86, str('V_VP9')), el(0xe0, el(0xb0, num(W)), el(0xba, num(H)))));
+  const groups = []; for (const k of chunks) { if (k.key) groups.push([]); groups.at(-1).push(k); }
+  const clusters = groups.map((g) => el(0x1f43b675, el(0xe7, num(g[0].t)), ...g.map((k) => el(0xa3, [0x81], num(k.t - g[0].t, 2), [k.key ? 0x80 : 0], k.d))));
+  // The seek head points at the cues, which come last. Its own length is constant, so it shifts every offset by the same amount.
+  const seek = (pos) => el(0x114d9b74, el(0x4dbb, el(0x53ab, num(0x1c53bb6b)), el(0x53ac, num(pos, 4)))), S = seek(0).length;
+  let at = S + info.length + tracks.length; const cues = el(0x1c53bb6b, ...groups.map((g, i) => { const c = el(0xbb, el(0xb3, num(g[0].t)), el(0xb7, el(0xf7, [1]), el(0xf1, num(at, 4)))); at += clusters[i].length; return c; }));
+  return join([head, el(0x18538067, seek(at), info, tracks, ...clusters, cues)]);
+}
+
+const paint = (id, ctx, t) => { x = ctx; x.fillStyle = BG; x.fillRect(0, 0, W, H); x.lineJoin = x.lineCap = 'round'; scenes[id].draw(t); };
+const canvas = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; document.body.append(c); return c; };
+await Promise.all(['latin', 'aĂđ', 'ạơư'].map((s) => document.fonts.load('24px Andika', s)));
+const q = new URLSearchParams(location.search), id = q.get('id');
+if (q.has('t')) for (const s of q.get('t').split(',')) paint(id, canvas().getContext('2d'), +s);
+else {
+  const c = canvas(), ctx = c.getContext('2d'), { T } = scenes[id], FPS = 30, chunks = []; let fail;
+  const enc = new VideoEncoder({ output: (k) => { const d = new Uint8Array(k.byteLength); k.copyTo(d); chunks.push({ t: Math.round(k.timestamp / 1000), key: k.type === 'key', d }); }, error: (e) => { fail = e; } });
+  enc.configure({ codec: 'vp09.00.31.08', width: W, height: H, framerate: FPS, bitrate: 9e5 });
+  for (let i = 0; i < T * FPS && !fail; i++) { paint(id, ctx, i / FPS); const f = new VideoFrame(c, { timestamp: (i * 1e6) / FPS, duration: 1e6 / FPS }); enc.encode(f, { keyFrame: i % 90 === 0 }); f.close(); while (enc.encodeQueueSize > 8) await new Promise((r) => setTimeout(r, 2)); }
+  if (!fail) await enc.flush();
+  await fetch(`/save?id=${id}${fail ? '&error=' + encodeURIComponent(fail.message) : ''}`, { method: 'POST', body: fail ? '' : webm(chunks, T * 1000) });
+}
+</script>

@@ -16,6 +16,9 @@ Một điểm có **nhiều** tên: $(r,\theta)$, $(r,\theta+2\pi)$, $(-r,\theta
 ### Diện tích
 Không cắt thành cột mà cắt thành **lát pizza**. Một lát góc $d\theta$ có diện tích $\dfrac12r^2d\theta$:
 $$A=\frac12\int_\alpha^\beta r^2\,d\theta$$
+
+Hành tinh dùng đúng công thức này. Trong những khoảng thời gian bằng nhau, nó quét những lát có diện tích bằng nhau.
+@video kepler
 Giữa hai đường: $\dfrac12\displaystyle\int(r_{ngoài}^2-r_{trong}^2)d\theta$.
 
 ### Độ dài
