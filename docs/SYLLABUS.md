@@ -130,33 +130,33 @@ Tệp này do `npm run check` sinh ra.
 
 ### 7. Ánh xạ tuyến tính
 
-- [ ] `dai-so/nhan-anh` Nhân và ảnh (7.1, 7.2)
-- [ ] `dai-so/dang-cau` Đẳng cấu và hợp ánh xạ (7.3)
-- [ ] `dai-so/anh-xa-vi-phan` Ánh xạ tuyến tính trong ODE và truy hồi (7.4, 7.5)
+- [x] `dai-so/nhan-anh` Nhân và ảnh (7.1, 7.2)
+- [x] `dai-so/dang-cau` Đẳng cấu và hợp ánh xạ (7.3)
+- [x] `dai-so/anh-xa-vi-phan` Ánh xạ tuyến tính trong ODE và truy hồi (7.4, 7.5)
 
 ### 8. Trực giao
 
-- [ ] `dai-so/chieu-truc-giao` Phần bù trực giao và Gram-Schmidt (8.1)
-- [ ] `dai-so/cheo-hoa-truc-giao` Chéo hóa trực giao, ma trận xác định dương (8.2, 8.3)
-- [ ] `dai-so/qr` Phân tích QR và tính trị riêng (8.4, 8.5)
-- [ ] `dai-so/svd` SVD và phân tích thành phần chính (8.6, 8.11)
-- [ ] `dai-so/ma-phuc` Ma trận phức và mã sửa lỗi (8.7, 8.8)
-- [ ] `dai-so/toan-phuong` Dạng toàn phương và tối ưu có ràng buộc (8.9, 8.10)
+- [x] `dai-so/chieu-truc-giao` Phần bù trực giao và Gram-Schmidt (8.1)
+- [x] `dai-so/cheo-hoa-truc-giao` Chéo hóa trực giao, ma trận xác định dương (8.2, 8.3)
+- [x] `dai-so/qr` Phân tích QR và tính trị riêng (8.4, 8.5)
+- [x] `dai-so/svd` SVD và phân tích thành phần chính (8.6, 8.11)
+- [x] `dai-so/ma-phuc` Ma trận phức và mã sửa lỗi (8.7, 8.8)
+- [x] `dai-so/toan-phuong` Dạng toàn phương và tối ưu có ràng buộc (8.9, 8.10)
 
 ### 9. Đổi cơ sở
 
-- [ ] `dai-so/ma-tran-anh-xa` Ma trận của ánh xạ và phép đồng dạng (9.1, 9.2)
-- [ ] `dai-so/bat-bien` Không gian con bất biến và tổng trực tiếp (9.3)
+- [x] `dai-so/ma-tran-anh-xa` Ma trận của ánh xạ và phép đồng dạng (9.1, 9.2)
+- [x] `dai-so/bat-bien` Không gian con bất biến và tổng trực tiếp (9.3)
 
 ### 10. Không gian tích trong
 
-- [ ] `dai-so/tich-trong` Tích trong, chuẩn và hệ trực giao (10.1, 10.2)
-- [ ] `dai-so/dang-cu` Chéo hóa trực giao và phép đẳng cự (10.3, 10.4)
-- [ ] `dai-so/fourier` Xấp xỉ Fourier (10.5)
+- [x] `dai-so/tich-trong` Tích trong, chuẩn và hệ trực giao (10.1, 10.2)
+- [x] `dai-so/dang-cu` Chéo hóa trực giao và phép đẳng cự (10.3, 10.4)
+- [x] `dai-so/fourier` Xấp xỉ Fourier (10.5)
 
 ### 11. Dạng chính tắc
 
-- [ ] `dai-so/jordan` Dạng tam giác khối và dạng Jordan (11.1, 11.2)
+- [x] `dai-so/jordan` Dạng tam giác khối và dạng Jordan (11.1, 11.2)
 
 ## Xác suất và thống kê
 
