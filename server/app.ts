@@ -73,8 +73,23 @@ export function createApp(db: Db, now: () => number = Date.now) {
       await all('INSERT INTO tries(name, n, until_at) VALUES(?,1,?) ON CONFLICT(name) DO UPDATE SET n=tries.n+1, until_at=excluded.until_at', key, now() + 300_000);
       throw new Bad(401, 'Tên hoặc mật khẩu không đúng.');
     }
-    await all('DELETE FROM tries WHERE name=?', key); await endSession(c); await startSession(c, u.id);
+    await all('DELETE FROM tries WHERE name=?', key); await adopt(c.get('user'), u.id); await endSession(c); await startSession(c, u.id);
     return c.json({ name: u.name });
+  });
+  /** Give the work of a guest to an account, then remove the empty guest profile. A named profile is never merged. */
+  const adopt = (guest: number, account: number) => db.tx(async (d) => {
+    if (!(await d.all('SELECT id FROM users WHERE id=? AND name IS NULL', guest)).length) return;
+    for (const table of ['tests', 'answers']) await d.all(`UPDATE ${table} SET user_id=? WHERE user_id=?`, account, guest);
+    const rows = (user: number) => d.all('SELECT lesson_id, read_at, best, box, due_at FROM progress WHERE user_id=?', user);
+    const mine = new Map((await rows(account)).map((p) => [p.lesson_id, p]));
+    const top = (x: number | null, y: number | null) => (x == null ? y : y == null ? x : Math.max(x, y));
+    const reviewed = (p: any) => (p.due_at == null ? -1 : p.due_at - BOX_DAYS[p.box - 1] * DAY);
+    for (const g of await rows(guest)) {
+      const p = mine.get(g.lesson_id) ?? g, last = reviewed(g) > reviewed(p) ? g : p; // the latest test sets the review date
+      await d.all(`INSERT INTO progress(user_id, lesson_id, read_at, best, box, due_at) VALUES(?,?,?,?,?,?)
+        ON CONFLICT(user_id, lesson_id) DO UPDATE SET read_at=excluded.read_at, best=excluded.best, box=excluded.box, due_at=excluded.due_at`, account, g.lesson_id, top(p.read_at, g.read_at), top(p.best, g.best), last.box, last.due_at);
+    }
+    await d.all('DELETE FROM users WHERE id=?', guest);
   });
   app.post('/api/logout', async (c) => { await endSession(c); return c.json({ name: null }); });
 
@@ -189,7 +204,7 @@ export function createApp(db: Db, now: () => number = Date.now) {
     const u = c.get('user');
     const [due, tests, weak, marks, last] = await Promise.all([
       all('SELECT l.id, l.title, l.course_id AS course, p.due_at AS "dueAt" FROM progress p JOIN lessons l ON l.id=p.lesson_id WHERE p.user_id=? AND p.due_at<=? AND l.ready=1 ORDER BY p.due_at LIMIT 20', u, now()),
-      all('SELECT id, title, score, created_at AS "createdAt", submitted_at AS "submittedAt" FROM tests WHERE user_id=? ORDER BY id DESC LIMIT 20', u),
+      all('SELECT id, title, score, created_at AS "createdAt", submitted_at AS "submittedAt" FROM tests WHERE user_id=? ORDER BY id DESC LIMIT 200', u),
       all(`SELECT l.id, l.title, CAST(COUNT(*) AS INTEGER) AS total, CAST(SUM(a.correct) AS INTEGER) AS correct FROM answers a JOIN questions q ON q.id=a.question_id JOIN lessons l ON l.id=q.lesson_id
         WHERE a.user_id=? AND a.correct IS NOT NULL GROUP BY l.id, l.title HAVING COUNT(*)>=3 AND AVG(a.correct)<0.7 ORDER BY AVG(a.correct) LIMIT 6`, u),
       all('SELECT at, correct FROM answers WHERE user_id=? AND correct IS NOT NULL AND at>? ORDER BY at', u, now() - 60 * DAY),

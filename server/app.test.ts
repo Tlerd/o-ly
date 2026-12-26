@@ -66,6 +66,31 @@ test(`${kind}: guest progress survives register, logout, login; brute force is s
   for (let i = 0; i < 5; i++) assert.equal((await bad('/login', { name: 'Lan', password: 'sai-mat-khau' })).status, 401);
   assert.equal((await bad('/login', { name: 'Lan', password: 'mat-khau-dai' })).status, 429);
 });
+test(`${kind}: login moves the work of a guest into the account, on every device`, async () => {
+  const s = await setup(), phone = s.client(), pc = s.client(), who = { name: 'Lan', password: 'mat-khau-dai' };
+  const take = async (api: typeof phone, right: boolean) => {
+    const { id } = (await api('/tests', { scope: 'gt/a', count: 5 })).data, answers: any = {};
+    if (right) for (const q of (await api('/tests/' + id)).data.questions) answers[q.id] = q.kind === 'mc' ? [String(q.options.indexOf('Đúng'))] : [String(Number(q.stem.match(/\$(\d+)/)[1]) + 1)];
+    await api(`/tests/${id}/submit`, { answers });
+    return id;
+  };
+  const list = async (api: typeof phone) => (await api('/dashboard')).data.tests.map((t: any) => t.id);
+  await phone('/register', who);
+  const a = await take(phone, false); s.tick(1000);
+  const b = await take(pc, true); await pc('/lessons/gt/a/read', {});
+  assert.equal((await pc('/login', { ...who, password: 'sai-mat-khau' })).status, 401);
+  assert.deepEqual(await list(pc), [b]);
+  await pc('/login', who);
+  assert.deepEqual(await list(pc), [b, a]); assert.deepEqual(await list(phone), [b, a]);
+  assert.equal((await phone('/tests/' + b)).data.score, 10);
+  const l = (await phone('/courses')).data[0].chapters[0].lessons[0];
+  assert.equal(l.best, 10); assert.ok(l.readAt);
+  assert.equal((await s.db.all('SELECT id FROM users')).length, 1);
+  // Changing from one named account to another must not mix them.
+  await s.client()('/register', { name: 'Minh', password: 'mat-khau-dai' });
+  await pc('/login', { name: 'Minh', password: 'mat-khau-dai' });
+  assert.deepEqual(await list(pc), []); assert.deepEqual(await list(phone), [b, a]);
+});
 test(`${kind}: search ignores accents; form posts are refused`, async () => {
   const s = await setup();
   assert.equal((await s.client()('/search?q=dao%20ham')).data[0].id, 'gt/a');

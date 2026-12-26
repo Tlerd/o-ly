@@ -40,7 +40,7 @@ export function useApi<T>(path: string | null) {
   useEffect(() => {
     if (!path) return;
     let live = true;
-    api<T>(path).then((data) => live && set({ path, data }), (e) => live && set({ path, error: e.message }));
+    api<T>(path).then((data) => live && set({ path, data }), (e) => live && set((p) => (p.path === path && p.data ? p : { path, error: e.message })));
     return () => { live = false; };
   }, [path, n]);
   return { ...(s.path === path ? s : {}), reload: () => again((x) => x + 1), set: (data: T) => set({ path, data }) } as { data?: T; error?: string; reload: () => void; set: (d: T) => void };

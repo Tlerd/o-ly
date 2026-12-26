@@ -126,7 +126,7 @@ function Account({ hasWork, onDone }: { hasWork: boolean; onDone: (name: string)
   const pick = (m: typeof mode) => { setMode(m); setErr(undefined); };
   return <section className="account" id="tai-khoan">
     <h2>Tài khoản (không bắt buộc)</h2>
-    <p>Bạn học được ngay mà không cần tài khoản. Tạo tài khoản khi muốn mở lại tiến độ trên điện thoại hoặc máy tính khác.</p>
+    <p>Bạn học được ngay mà không cần tài khoản. Muốn điện thoại và máy tính có chung lịch sử thi thì đăng nhập cùng một tài khoản trên cả hai.</p>
     <div className="switch" role="group" aria-label="Chọn việc cần làm"><button type="button" aria-pressed={isNew} onClick={() => pick('register')}>Tạo tài khoản</button><button type="button" aria-pressed={!isNew} onClick={() => pick('login')}>Đăng nhập</button></div>
     <form onSubmit={send}>
       <label htmlFor="acc-name">Tên đăng nhập</label>
@@ -135,15 +135,22 @@ function Account({ hasWork, onDone }: { hasWork: boolean; onDone: (name: string)
       <label htmlFor="acc-pass">Mật khẩu</label>
       <div className="secret"><input id="acc-pass" name="password" type={plain ? 'text' : 'password'} required minLength={8} maxLength={200} autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete={isNew ? 'new-password' : 'current-password'} aria-describedby={isNew ? 'acc-pass-tip' : undefined} /><button type="button" aria-pressed={plain} onClick={() => setPlain(!plain)}>{plain ? 'Ẩn' : 'Hiện'}</button></div>
       {isNew && <small id="acc-pass-tip">Bạn tự đặt, ít nhất 8 ký tự. Hãy ghi lại, vì chưa có cách lấy lại mật khẩu đã quên.</small>}
-      {!isNew && hasWork && <p className="warn">Tiến độ đang có trên máy này sẽ không gộp vào tài khoản cũ. Muốn giữ nó thì chọn Tạo tài khoản.</p>}
+      {!isNew && hasWork && <p className="warn">Bài đã học và đã thi trên máy này sẽ được gộp vào tài khoản.</p>}
       {err && <p className="notice" role="alert">{err}</p>}
       <button className="main" disabled={busy}>{busy ? 'Đang gửi…' : isNew ? 'Tạo tài khoản' : 'Đăng nhập'}</button>
     </form></section>;
 }
 
-function Mine({ name, setName, courses }: { name: string | null; setName: (n: string | null) => void; courses: Course[] }) {
+function Mine({ name, setName, courses, refresh }: { name: string | null; setName: (n: string | null) => void; courses: Course[]; refresh: () => void }) {
   useTitle('Của tôi');
   const { data: d, error, reload } = useApi<Dashboard>('/dashboard');
+  // Another device may have added work: load again when this page opens and when the reader comes back to it.
+  useEffect(() => {
+    refresh();
+    const back = () => { if (!document.hidden) { reload(); refresh(); } };
+    document.addEventListener('visibilitychange', back);
+    return () => document.removeEventListener('visibilitychange', back);
+  }, []);
   const max = Math.max(1, ...(d?.days.map((x) => x.total) ?? []));
   const books = courses.map((c) => { const ls = lessonsOf(c); return { c, all: ls.length, done: ls.filter((l) => l.readAt || l.best != null).length }; });
   const hasWork = !!d && (d.tests.length > 0 || d.days.length > 0 || books.some((b) => b.done > 0));
@@ -197,7 +204,7 @@ function App() {
   else if (a === 'kiem-tra' && b) page = <TestPage key={b} id={b} refresh={reload} />;
   else if (a === 'phim') page = <FilmPage />;
   else if (a === 'bang') page = <Board />;
-  else if (a === 'so') page = <Mine courses={courses} name={me?.name ?? null} setName={(name) => { set({ name }); reload(); }} />;
+  else if (a === 'so') page = <Mine courses={courses} refresh={reload} name={me?.name ?? null} setName={(name) => { set({ name }); reload(); }} />;
   else page = <div className="page"><h1>Không có trang này</h1><p><A href="/">Về trang đầu</A> để chọn môn học.</p></div>;
   const at = (on: boolean) => (on ? 'page' as const : undefined);
   const tabs: [string, string, boolean, string][] = [

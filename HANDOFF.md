@@ -15,6 +15,8 @@ Repo public: https://github.com/Tlerd/o-ly (người dùng yêu cầu tạo và 
 - Dưới 60rem (điện thoại, máy tính bảng): thanh menu dưới (`.bar`), ô tìm kiếm ở trên, dải mục của bài dính dưới header. Từ 60rem: menu trên header.
 - Từ 56rem: trang môn chia hai cột, trang **Của tôi** có cột tài khoản bên phải. Từ 100rem: chữ to hơn 18%.
 - Tài khoản không bắt buộc. Chưa có cách lấy lại mật khẩu.
+- Đăng nhập gộp hồ sơ khách của máy đó vào tài khoản (`adopt` trong `server/app.ts`): bài thi, câu trả lời, tiến độ. Hai tài khoản có tên không bao giờ gộp với nhau.
+- Trang **Của tôi** tải lại khi mở và khi người dùng quay lại tab, để thấy bài vừa thi trên máy khác. Bài đang làm dở chỉ lưu câu trả lời trong trình duyệt đó.
 
 ## Đã xong
 - `server/`: DB, API, sinh đề, chấm, `mathlib.ts`; 8 test đạt.
