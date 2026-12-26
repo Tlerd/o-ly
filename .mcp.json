@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "o-ly": { "command": "node", "args": ["${CLAUDE_PROJECT_DIR:-.}/server/mcp.ts"] }
+  }
+}

@@ -36,6 +36,20 @@ Mở <http://localhost:4321>. Dữ liệu học tập nằm ở `data/oly.db` tr
 
 Mặc định chỉ máy bạn vào được. Muốn mở cho điện thoại cùng mạng, đặt biến môi trường `HOST=0.0.0.0` trước khi chạy.
 
+## Dùng với Claude (MCP)
+
+Máy chủ MCP cho phép Claude lấy bài học, chuyện đời thường, mô phỏng, phim và câu luyện tập của Ô Ly để giải thích cho bạn. Nếu máy có sách gốc trong `sources/`, Claude đọc được cả sách, kèm ảnh từng trang.
+
+Mở thư mục này bằng Claude Code rồi đồng ý dùng máy chủ `o-ly` (khai báo trong `.mcp.json`). Muốn dùng ở mọi thư mục:
+
+```
+claude mcp add --scope user o-ly -- node "<đường dẫn đầy đủ tới o-ly>/server/mcp.ts"
+```
+
+Sau đó hỏi bình thường, ví dụ: "Giải thích định lý Bayes như cho em bé, đối chiếu sách gốc".
+
+Máy chủ này chỉ chạy trên máy bạn. Repo và web không chứa sách. Ảnh trang sách cần [Poppler](https://poppler.freedesktop.org) (lệnh `pdftoppm`); thiếu nó thì vẫn đọc được phần chữ.
+
 ## Các lệnh khác
 
 | Lệnh | Việc |

@@ -4,6 +4,7 @@ import { Hono } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import type { Db } from './db.ts';
 import { grade, show, type Spec } from './quiz.ts';
+import { plain } from './search.ts';
 
 const DAY = 86_400_000, COOKIE = 'oly', MONTHS6 = 180 * DAY;
 const BOX_DAYS = [1, 3, 7, 14, 30];
@@ -215,7 +216,6 @@ export function createApp(db: Db, now: () => number = Date.now) {
     return c.json({ due, tests, weak, days, last: last ?? null });
   });
 
-  const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase();
   let index: { id: string; title: string; key: string; body: string }[] | null = null;
   app.get('/api/search', async (c) => {
     const words = plain(c.req.query('q') ?? '').split(/\s+/).filter(Boolean).slice(0, 8);

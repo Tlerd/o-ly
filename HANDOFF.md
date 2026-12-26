@@ -18,6 +18,12 @@ Repo public: https://github.com/Tlerd/o-ly (người dùng yêu cầu tạo và 
 - Đăng nhập gộp hồ sơ khách của máy đó vào tài khoản (`adopt` trong `server/app.ts`): bài thi, câu trả lời, tiến độ. Hai tài khoản có tên không bao giờ gộp với nhau.
 - Trang **Của tôi** tải lại khi mở và khi người dùng quay lại tab, để thấy bài vừa thi trên máy khác. Bài đang làm dở chỉ lưu câu trả lời trong trình duyệt đó.
 
+## MCP (2026-12-26)
+- `server/mcp.ts` chạy qua stdio, chỉ trên máy. Không có AI bên trong: ứng dụng nối vào (Claude) tự giải thích. 8 công cụ `oly_*` và prompt `eli5`. Test: `server/mcp.test.ts`.
+- `server/books.ts` đọc `sources/*.txt` (một trang mỗi dấu `\f`, trùng số trang PDF) và chụp trang bằng `pdftoppm`, vì công thức của calc1/calc2 không có trong phần chữ. `server/books.json` là mục lục: số mục, tên mục, trang đầu, trang cuối, lấy từ bookmark của PDF.
+- Không đưa công cụ đọc sách lên web: sách có bản quyền. `server/vercel.ts` không được import `books.ts` hay `mcp.ts`.
+- Thêm video mới thì thêm tên vào `VIDEOS` trong `server/mcp.ts`.
+
 ## Đã xong
 - `server/`: DB, API, sinh đề, chấm, `mathlib.ts`; 8 test đạt.
 - `scripts/check.ts`: kiểm tra nội dung, tính lại đáp án, sinh `docs/SYLLABUS.md`.
